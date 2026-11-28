@@ -1,0 +1,295 @@
+{
+  "version": "1.1.0",
+  "note": "Starting points only. Always add a product-specific concept sentence; never ship a direction unchanged. Each direction lists its own failure mode. v1.1.0: every direction has a motion personality (see references/motion.md §3) with one signature motion and supporting patterns (P1–P13).",
+  "directions": [
+    {
+      "id": "product-forward",
+      "name": "Product-forward",
+      "best_for": [
+        "B2B SaaS",
+        "AI tool with a UI",
+        "early product with real screenshots"
+      ],
+      "palette": "Light, warm off-white background (not pure #fff), near-black text, one brand accent used for primary buttons and key highlights only.",
+      "type": "Confident sans for headings (e.g. a grotesk with character), plain readable body; tabular numbers in UI crops.",
+      "layout": "Left-aligned hero with a large real product window; feature rows alternate text and UI crops; generous whitespace.",
+      "signature_ideas": [
+        "Hero UI that updates (one real interaction on loop, pausable)",
+        "Annotated screenshot callouts drawn in the accent colour"
+      ],
+      "failure_mode": "Becomes a Linear clone. Use the product's own UI language and data, not a generic dark dashboard.",
+      "motion": {
+        "personality": "Precise",
+        "signature": "P1 hero product-UI card performing the real core action, loop 6–12s with Pause",
+        "supporting": [
+          "P2 bento hover on 1 group",
+          "P5 use-case tabs",
+          "P3 group reveal on feature rows only"
+        ]
+      }
+    },
+    {
+      "id": "technical-precise",
+      "name": "Technical / precise",
+      "best_for": [
+        "Dev tool",
+        "API",
+        "infrastructure",
+        "CLI"
+      ],
+      "palette": "Dark or light neutral; one signal colour for success/run states; syntax colours that match the brand.",
+      "type": "Clean sans for prose; monospace only for code, commands and versions.",
+      "layout": "Install command with Copy in the hero; code panels with framework tabs; architecture diagram in 4-7 labelled nodes.",
+      "signature_ideas": [
+        "Terminal that runs the real quickstart",
+        "Request-to-response diagram with real field names"
+      ],
+      "failure_mode": "Near-black + neon + mono everywhere. Keep mono for code, keep colour meaningful.",
+      "motion": {
+        "personality": "Precise",
+        "signature": "Terminal/code panel that runs the real install or API call and streams the real response",
+        "supporting": [
+          "P5 framework tabs",
+          "P8 spotlight on 1–3 dark cards",
+          "P13 instant state changes; no bounce anywhere"
+        ]
+      }
+    },
+    {
+      "id": "editorial-clear",
+      "name": "Editorial / clear",
+      "best_for": [
+        "Writing tools",
+        "research/knowledge products",
+        "products that need explaining"
+      ],
+      "palette": "Paper-like light background, ink text, one restrained accent. Chosen from the brand, not default cream + terracotta.",
+      "type": "Distinctive display face (serif or sans) used large and sparingly; very readable body at 17-19px, 60-75 character lines.",
+      "layout": "Strong typographic hierarchy, narrow text columns next to wide product crops, few boxes.",
+      "signature_ideas": [
+        "Margin notes that explain the product",
+        "A real before/after document"
+      ],
+      "failure_mode": "The 'tasteful AI default': cream + italic serif + accent word. Avoid the italic accent word.",
+      "motion": {
+        "personality": "Calm",
+        "signature": "One statement revealed by line (P7) or a sticky story (P6) for the main argument",
+        "supporting": [
+          "P3 group reveal on 1–2 lists",
+          "P12 reading progress on long pages",
+          "Underline-grow on links"
+        ]
+      }
+    },
+    {
+      "id": "friendly-tactile",
+      "name": "Friendly / tactile",
+      "best_for": [
+        "Consumer app",
+        "education",
+        "health/lifestyle app",
+        "non-technical audience"
+      ],
+      "palette": "Light with 1-2 soft but saturated brand colours; illustrations in the same palette.",
+      "type": "Rounded or humanist sans; larger body text; sentence case everywhere.",
+      "layout": "Phone-framed real app UI, 3 steps, scenario-based sections in the user's words.",
+      "signature_ideas": [
+        "Illustrations of the product's real objects (meals, lessons, calls)",
+        "One playful interactive element tied to the product"
+      ],
+      "failure_mode": "Fuzzy 3D mascot as the only visual, emoji icons, bouncing everything.",
+      "motion": {
+        "personality": "Tactile",
+        "signature": "A product object the visitor can toggle/flip/drag that does the real thing (spring, bounce ≤0.2)",
+        "supporting": [
+          "Press scale .96 on buttons",
+          "P2 bento hover with a tiny in-card micro-animation",
+          "P5 tabs"
+        ]
+      }
+    },
+    {
+      "id": "data-instrument",
+      "name": "Data instrument",
+      "best_for": [
+        "Analytics",
+        "finance",
+        "monitoring",
+        "ops tools"
+      ],
+      "palette": "Neutral greys, a clear positive/negative pair that passes contrast, one brand accent.",
+      "type": "Sans with good tabular figures; numbers are the hero.",
+      "layout": "Dense but calm: real charts with labelled sample data, small multiples, status tables.",
+      "signature_ideas": [
+        "A live-looking board with an 'Example data' label",
+        "A calculator the visitor can use"
+      ],
+      "failure_mode": "Fake metrics presented as real; tiny unreadable dashboards.",
+      "motion": {
+        "personality": "Data-live",
+        "signature": "Dashboard mock whose chart lines draw and values update like the product would (labelled sample data)",
+        "supporting": [
+          "P4 count-up on real numbers only",
+          "P5 metric tabs",
+          "Row highlight on hover"
+        ]
+      }
+    },
+    {
+      "id": "bold-typographic",
+      "name": "Bold typographic",
+      "best_for": [
+        "Strong brand or contrarian positioning",
+        "launches",
+        "single-product sites"
+      ],
+      "palette": "Two or three colours at most, high contrast, large colour fields.",
+      "type": "One very large display face; tight but legible; body stays plain.",
+      "layout": "Few sections, big statements, the product still visible within one scroll.",
+      "signature_ideas": [
+        "Oversized headline that contains the product's key noun",
+        "Type that reacts to one real product event"
+      ],
+      "failure_mode": "All shouting, no product. Keep a real product visual by the second screen.",
+      "motion": {
+        "personality": "Kinetic-editorial",
+        "signature": "One huge typographic statement revealed by line or scaled with scroll (not the H1 LCP)",
+        "supporting": [
+          "P10 timeline draw",
+          "P11 marquee of real items only, pausable",
+          "Hard cuts instead of fades elsewhere"
+        ]
+      }
+    },
+    {
+      "id": "product-world-metaphor",
+      "name": "Product-world metaphor",
+      "best_for": [
+        "Products with a strong central object (calendar, map, desk, board)",
+        "brands with personality"
+      ],
+      "palette": "Taken from the metaphor's real world (paper calendar, transit map, workshop).",
+      "type": "Chosen to fit the metaphor, with plain body text.",
+      "layout": "The metaphor is the navigation or the hero; real product UI still visible within one scroll.",
+      "signature_ideas": [
+        "Site as the product's own object (a calendar, a map, a terminal)",
+        "Navigation drawn as the product's workflow"
+      ],
+      "failure_mode": "Metaphor that isn't the product's real concept; hard to use on phones.",
+      "motion": {
+        "personality": "Tactile",
+        "signature": "The metaphor object performs the product action (e.g. a departures board flipping deploy statuses)",
+        "supporting": [
+          "P6 sticky story through the metaphor",
+          "P1 product mock",
+          "P3 one group reveal"
+        ]
+      }
+    },
+    {
+      "id": "bilingual-local",
+      "name": "Bilingual / local market",
+      "best_for": [
+        "Bangladesh or other local-market SaaS",
+        "Bangla + English sites"
+      ],
+      "palette": "From the brand; avoid pure flag colours unless the brand uses them.",
+      "type": "Bangla: Hind Siliguri, Noto Sans Bengali, Anek Bangla or Tiro Bangla with line-height 1.7+; a Latin face that matches its weight and x-height.",
+      "layout": "Language switch in the nav; local proof (local payment methods only if supported, local phone/WhatsApp support if real); prices in the local currency if real.",
+      "signature_ideas": [
+        "Real local use case in the hero (a shop, a clinic, a school)",
+        "Bangla headline with an English product term kept as people say it"
+      ],
+      "failure_mode": "Machine-translated copy, broken conjuncts from a missing Bangla font, letter-spacing on Bangla text.",
+      "motion": {
+        "personality": "Calm",
+        "signature": "Language switch that crossfades content in place (View Transition) with no layout jump",
+        "supporting": [
+          "P1 product mock with local-language data",
+          "P3 one group reveal",
+          "Long-text sections stay still"
+        ]
+      }
+    },
+    {
+      "id": "founder-ledger",
+      "name": "Founder ledger (one-person website)",
+      "best_for": [
+        "Founder / personal brand",
+        "indie maker with several products",
+        "creator who builds software"
+      ],
+      "palette": "Derived from the person's logo or a place they belong to (e.g. a flag colour), OKLCH neutrals tinted toward it; one accent, a second brand colour only for a live dot.",
+      "type": "A grotesk with character for the identity sentence; mono for years, statuses and domains; plain body.",
+      "layout": "Identity sentence + real portrait block beside it; 'What I'm building' register as the hero visual; flagship spotlight + expandable product ledger; journey timeline; writing/channels list; one big contact button.",
+      "signature_ideas": [
+        "Register card whose rows light up in sequence, flagship row expanding into its live product mock",
+        "Timeline line that draws through real years"
+      ],
+      "motion": {
+        "personality": "Kinetic-editorial (calm base)",
+        "signature": "Flagship product mock performing its real core action inside the ledger",
+        "supporting": [
+          "P10 timeline draw",
+          "P7 philosophy line reveal",
+          "Row hover highlight + arrow nudge",
+          "one real live-status pulse"
+        ]
+      },
+      "failure_mode": "Turns into a SaaS landing page (feature grid, pricing) or a template portfolio (equal cards, skill bars, 'Hi 👋' pill). Keep the person first and the products as an honest ledger."
+    },
+    {
+      "id": "launch-stage",
+      "name": "Launch stage",
+      "best_for": [
+        "launch week / event microsite",
+        "major release page",
+        "pre-launch with a date"
+      ],
+      "palette": "One bold brand colour at scale on a neutral ground; event-only accent allowed for the duration.",
+      "type": "Big display face for the launch name; mono for dates/schedule.",
+      "layout": "Countdown or day-by-day schedule as the structure; each day/feature a section with its own demo.",
+      "signature_ideas": [
+        "Day cards that unlock by date (real dates)",
+        "One cinematic product reveal"
+      ],
+      "motion": {
+        "personality": "Kinetic-editorial",
+        "signature": "One cinematic reveal of the launched product (≤ 3s, skippable)",
+        "supporting": [
+          "P6 sticky story per launch day",
+          "P11 marquee of real shipped items",
+          "P4 count-up only on real numbers"
+        ]
+      },
+      "failure_mode": "Becomes a fireworks show: everything animates, nothing is readable. Keep motion to the reveal and the schedule."
+    },
+    {
+      "id": "calm-trust",
+      "name": "Calm trust",
+      "best_for": [
+        "fintech",
+        "health",
+        "legal / compliance",
+        "B2B services for non-technical buyers"
+      ],
+      "palette": "Paper-white with a warm tint, deep ink text, one sober accent (deep green, ink blue, oxblood); semantic colours muted and equal in weight.",
+      "type": "Humanist sans or a quiet serif for headings; generous line-height; tabular numbers.",
+      "layout": "Plain headings, clear sections, real documents and UI crops, trust details close to the CTA.",
+      "signature_ideas": [
+        "Sticky 'how it works' story where one panel changes per step",
+        "A real document/report preview that pages through"
+      ],
+      "motion": {
+        "personality": "Calm",
+        "signature": "Sticky story (P6) through the real workflow, opacity-led, 8–12px travel",
+        "supporting": [
+          "P3 one group reveal",
+          "P5 tabs",
+          "No spring, no tilt, no spotlight"
+        ]
+      },
+      "failure_mode": "Becomes beige and forgettable. Give it one precise, specific product moment and real numbers with sources."
+    }
+  ]
+}

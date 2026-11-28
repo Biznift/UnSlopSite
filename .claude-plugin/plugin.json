@@ -1,0 +1,27 @@
+{
+  "name": "unslopsite",
+  "version": "1.2.0",
+  "description": "Builds, redesigns and reviews SaaS, AI-tool, tech and founder websites so they look professionally designed, not like generic AI output. Plain-language intake for non-coders (English and Bangla), brand-derived colour, purposeful motion, real-feature demos, conversion copy, SEO and speed budgets, a 100-point craft bar, honest content, screenshot and lint checks.",
+  "author": {
+    "name": "Al Amin"
+  },
+  "homepage": "https://github.com/Biznift/UnSlopSite",
+  "repository": "https://github.com/Biznift/UnSlopSite",
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "anti-ai-slop",
+    "bangla",
+    "copywriting",
+    "feature-demo",
+    "landing-page",
+    "motion-design",
+    "non-coder",
+    "personal-website",
+    "redesign",
+    "saas",
+    "seo",
+    "vibe-coding",
+    "web-design"
+  ]
+}

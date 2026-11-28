@@ -1,0 +1,12 @@
+{
+  "name": "unslopsite",
+  "owner": { "name": "Al Amin" },
+  "description": "UnSlopSite: professional SaaS and tech websites from AI coding agents.",
+  "plugins": [
+    {
+      "name": "unslopsite",
+      "source": "./",
+      "description": "Build, redesign or review SaaS and tech websites without the generic AI look."
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+/* unslopsite · motion.css v1.1.0 (MIT)
+   Copy-paste motion layer. Pairs with motion.js (optional) and tokens.css.
+   Rules this file follows:
+   - Content is visible without JS. Hidden start states apply only under html.motion-ok,
+     which motion.js adds when JS runs AND the visitor has not asked for reduced motion.
+   - Only transform, opacity, clip-path and filter are animated.
+   - Hover motion is gated to real pointers: @media (hover:hover) and (pointer:fine).
+   - Every pattern has a reduced-motion answer (gentler, not broken).
+   Delete the patterns you do not use. A page should use 2-4 of them, not all. */
+
+:root {
+  /* Durations: UI feedback stays under 300ms; entrances under 700ms; nothing over 800ms except a scripted demo. */
+  --dur-press: 120ms;
+  --dur-fast: 160ms;
+  --dur: 240ms;
+  --dur-enter: 560ms;
+  --stagger: 60ms;               /* 30-80ms between group members */
+  --reveal-distance: 14px;       /* 8-24px; longer paths jump on fast scroll */
+  /* Easings (strong curves; never ease-in on UI). Sources: Emil Kowalski (MIT), Material 3. */
+  --ease-out: cubic-bezier(.23, 1, .32, 1);          /* enter, respond */
+  --ease-in-out: cubic-bezier(.77, 0, .175, 1);      /* move/morph on screen */
+  --ease-drawer: cubic-bezier(.32, .72, 0, 1);       /* sheets, drawers */
+  --ease-standard: cubic-bezier(.2, 0, 0, 1);        /* Material 3 standard */
+  /* Spring approximated with linear(): gentle settle, ~0.2 bounce. Use for playful/tactile brands only. */
+  --ease-spring: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017 20.5%, 1.043 24.5%, 1.035 28.4%, 1.007 41.1%, .998 51.5%, 1);
+}
+
+/* 1. Feedback: buttons and links. Press scale ~.97, never below .9. */
+.btn, [data-press] { transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-fast) ease, color var(--dur-fast) ease, box-shadow var(--dur-fast) ease; }
+.btn:active, [data-press]:active { transform: scale(.97); }
+:where(a, button, [tabindex]):focus-visible { outline: 2px solid var(--accent, currentColor); outline-offset: 3px; border-radius: 6px; }
+
+/* 2. Group reveal (once). Put data-reveal on a GROUP (a row of cards, a list), not on every section.
+      Children with data-reveal-item stagger via --i (set by motion.js). Leave some sections still. */
+.motion-ok [data-reveal]:not(.is-in):not(:has([data-reveal-item])),
+.motion-ok [data-reveal]:not(.is-in) [data-reveal-item] { opacity: 0; transform: translateY(var(--reveal-distance)); }
+[data-reveal], [data-reveal-item] {
+  transition: opacity var(--dur-enter) var(--ease-out), transform var(--dur-enter) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+/* 3. Scroll-driven reveal without JS (Baseline since Oct 2026: Chrome 115, Safari 26, Firefox 159).
+      Use INSTEAD of #2 for simple cases. 1ms duration keeps Firefox happy. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-scroll-reveal] { animation: sc-reveal 1ms linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  }
+}
+@keyframes sc-reveal { from { opacity: 0; transform: translateY(var(--reveal-distance)); } }
+
+/* 4. Reading / scroll progress bar (CSS only). */
+[data-progress] { position: fixed; inset: 0 0 auto 0; height: 2px; background: var(--accent, currentColor); transform-origin: 0 50%; transform: scaleX(0); z-index: 50; pointer-events: none; }
+@supports (animation-timeline: scroll()) { [data-progress] { animation: sc-progress 1ms linear both; animation-timeline: scroll(root); } }
+@supports not (animation-timeline: scroll()) { [data-progress] { display: none; } }
+@keyframes sc-progress { to { transform: scaleX(1); } }
+
+/* 5. Cards with depth + hover micro-interaction (pointer only). Lift 2px max; no scale on cards. */
+[data-card] { transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), border-color var(--dur-fast) ease; }
+@media (hover: hover) and (pointer: fine) {
+  [data-card]:hover { transform: translateY(-2px); }
+  [data-card]:hover [data-card-arrow] { transform: translateX(3px); }
+}
+[data-card-arrow] { display: inline-block; transition: transform var(--dur) var(--ease-out); }
+
+/* 6. Cursor-aware spotlight (motion.js sets --mx/--my). Subtle: brand tint at 8-14% alpha, pointer-events none. */
+[data-spotlight] { position: relative; isolation: isolate; }
+[data-spotlight]::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklch, var(--accent, #888) 12%, transparent), transparent 60%);
+  transition: opacity var(--dur) ease; }
+@media (hover: hover) and (pointer: fine) { [data-spotlight]:hover::before { opacity: 1; } }
+
+/* 7. Tilt (opt-in, max 3deg) — only for a physical-object metaphor (a card, a device). Never on text blocks. */
+[data-tilt] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform var(--dur) var(--ease-out); }
+
+/* 8. Scripted product demo (data-demo): steps get .is-on in order. Style the states in your page CSS. */
+[data-demo] [data-step] { transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), background-color var(--dur) ease; }
+.motion-ok [data-demo] [data-step]:not(.is-on) { opacity: 0; transform: translateY(6px); }
+.motion-ok [data-demo] [data-step][data-step-keep]:not(.is-on) { opacity: .35; transform: none; }
+[data-type-text].is-typing::after { content: ""; display: inline-block; width: 1px; height: 1em; margin-left: 1px; vertical-align: -.15em; background: currentColor; animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+[data-demo-toggle] { font: inherit; cursor: pointer; }
+
+/* 9. Sticky storytelling: [data-sticky-story] > [data-story-media] (sticky) + [data-story-step]*.
+      motion.js sets data-active="n" on the container; style panels with [data-active="2"] .panel-2 {…}. */
+@media (min-width: 900px) { [data-story-media] { position: sticky; top: max(12vh, 80px); } }
+[data-story-panel] { transition: opacity var(--dur-enter) var(--ease-out), transform var(--dur-enter) var(--ease-out); }
+.motion-ok [data-sticky-story] [data-story-panel]:not(.is-active) { opacity: 0; transform: scale(.985); }
+[data-story-step] { transition: opacity var(--dur) ease; }
+.motion-ok [data-sticky-story] [data-story-step]:not(.is-active) { opacity: .45; }
+
+/* 10. Timeline line that draws with scroll (CSS only, falls back to a full line). */
+[data-timeline] { position: relative; }
+[data-timeline]::before { content: ""; position: absolute; left: var(--tl-x, 7px); top: 0; bottom: 0; width: 1px; background: var(--line, currentColor); opacity: .35; }
+[data-timeline]::after { content: ""; position: absolute; left: var(--tl-x, 7px); top: 0; bottom: 0; width: 1px; background: var(--accent, currentColor); transform-origin: 50% 0; }
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  [data-timeline]::after { animation: tl-draw 1ms linear both; animation-timeline: view(); animation-range: cover 10% contain 70%; } } }
+@keyframes tl-draw { from { transform: scaleY(0); } }
+
+/* 11. Text reveal by line — for a section statement, NEVER the H1/LCP. Wrap each line in <span data-line><span>…</span></span>. */
+[data-line] { display: block; overflow: clip; }
+[data-line] > span { display: block; transition: transform var(--dur-enter) var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+.motion-ok [data-reveal]:not(.is-in) [data-line] > span { transform: translateY(105%); }
+
+/* 12. Marquee — only real items you are allowed to show; pauses on hover/focus and with the button; off under reduced motion. */
+[data-marquee] { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+[data-marquee-track] { display: flex; gap: var(--marquee-gap, 3rem); width: max-content; animation: marquee var(--marquee-dur, 40s) linear infinite; }
+[data-marquee]:hover [data-marquee-track], [data-marquee]:focus-within [data-marquee-track], [data-marquee].is-paused [data-marquee-track] { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(calc(-50% - var(--marquee-gap, 3rem) / 2)); } }
+
+/* 13. Live status dot (a real "building now" status). One per page. Loops pause off-screen via .is-offscreen. */
+[data-pulse] { position: relative; }
+[data-pulse]::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid currentColor; animation: pulse 2.4s var(--ease-out) infinite; }
+.is-offscreen [data-pulse]::after, .is-offscreen[data-pulse]::after { animation-play-state: paused; }
+@keyframes pulse { from { transform: scale(.6); opacity: .8; } to { transform: scale(1.6); opacity: 0; } }
+
+/* 14. Cross-page transitions (multi-page sites, progressive enhancement). */
+@view-transition { navigation: auto; }
+
+/* Reduced motion: keep opacity/colour feedback, drop movement and loops. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+  [data-reveal], [data-reveal-item], [data-line] > span, [data-story-panel], [data-card], [data-tilt] { transform: none !important; transition-property: opacity, background-color, border-color, color !important; }
+  [data-marquee-track], [data-pulse]::after, [data-type-text]::after { animation: none !important; }
+  [data-marquee-track] { flex-wrap: wrap; width: auto; }
+  @view-transition { navigation: none; }
+}

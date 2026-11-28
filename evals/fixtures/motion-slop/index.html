@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowPilot — fixture: motion slop (do not ship)</title><meta name="description" content="Test fixture with typical AI motion slop.">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fff;color:#0f172a;cursor:none}
+#preloader{position:fixed;inset:0;background:#0b1020;display:grid;place-items:center;color:#fff;z-index:99;animation:out 1.6s 1.2s forwards}
+@keyframes out{to{opacity:0;visibility:hidden}}
+.cursor-glow{position:fixed;width:300px;height:300px;border-radius:50%;background:radial-gradient(#3b82f655,transparent 70%);pointer-events:none;left:40%;top:30%}
+h1{font-size:56px}.typewriter{border-right:2px solid;white-space:nowrap;overflow:hidden;width:0;animation:type 3s steps(30) forwards}
+@keyframes type{to{width:22ch}}
+section{padding:120px 24px;max-width:1000px;margin:auto}
+.fade-up{opacity:0;transform:translateY(80px);transition:all 1.2s ease-in}
+.fade-up.in{opacity:1;transform:none}
+.btn{display:inline-block;background:#3b82f6;color:#fff;padding:14px 24px;border-radius:10px;transition:all 1s ease-in}
+.btn:hover{transform:scale(1.1)}
+.icon{display:inline-block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.glow{animation:pulse 1.5s infinite}@keyframes pulse{50%{box-shadow:0 0 40px #3b82f6}}
+.spin{animation:spin 6s linear infinite;width:200px;height:200px;border-radius:50%;background:conic-gradient(#3b82f6,#06b6d4,#3b82f6)}@keyframes spin{to{transform:rotate(1turn)}}
+</style></head><body>
+<div id="preloader">Loading…</div><div class="cursor-glow"></div>
+<main>
+<section class="hero"><h1 class="typewriter">Supercharge your workflow</h1><p>The all-in-one platform.</p><a class="btn glow" href="#">Get started</a> <a class="btn" href="#">Learn more</a><div class="spin"></div></section>
+<section class="fade-up" data-aos="fade-up"><h2>Why choose us?</h2><p><span class="icon">⚡</span> Lightning fast</p></section>
+<section class="fade-up" data-aos="fade-up"><h2>Features</h2><p><span class="icon">🔒</span> Secure</p></section>
+<section class="fade-up" data-aos="fade-up"><h2>Integrations</h2><p><span class="icon">🚀</span> Scalable</p></section>
+<section class="fade-up" data-aos="fade-up"><h2>Testimonials</h2><p>Loved by 10,000+ teams</p></section>
+<section class="fade-up" data-aos="fade-up"><h2>Pricing</h2><p>Simple pricing.</p></section>
+<section class="fade-up" data-aos="fade-up"><h2>Get started today</h2><a class="btn" href="#">Get started</a></section>
+</main>
+<script>const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')));document.querySelectorAll('.fade-up').forEach(s=>io.observe(s));</script>
+</body></html>

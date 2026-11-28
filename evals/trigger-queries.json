@@ -1,0 +1,40 @@
+{
+  "note": "Check that the skill's description triggers on should_trigger and not on should_not_trigger. Run each query in a fresh session with the skill installed and record whether the skill loaded.",
+  "should_trigger": [
+    "Build me a landing page for my SaaS",
+    "Make a website for my AI note-taking app",
+    "I need a homepage for my startup, I don't code",
+    "Create a pricing page for my B2B tool",
+    "My website looks like every other AI site, make it look professional",
+    "Redesign my SaaS website, here's the link: https://example.com",
+    "Can you refresh our marketing site? It looks outdated",
+    "Review my landing page and tell me what's wrong",
+    "Roast my website design",
+    "Build a waitlist page for my app launching next month",
+    "Make a site for my developer API with docs links",
+    "I have a PRD, turn it into a website",
+    "আমার SaaS এর জন্য একটা ওয়েবসাইট বানাও",
+    "আমার সাইটটা রিডিজাইন করে দাও, লিংক দিচ্ছি",
+    "আমার ল্যান্ডিং পেজটা দেখে বলো কী ঠিক করতে হবে",
+    "Make my Lovable site look less AI-generated",
+    "Design a homepage for my Chrome extension",
+    "You decide everything, just make me a good website for my invoicing app",
+    "Make my personal founder website look premium, with tasteful animations. I run 5 SaaS products.",
+    "Add motion to my landing page so it feels alive but not cheap or AI-made.",
+    "আমার পার্সোনাল ওয়েবসাইটটা প্রফেশনাল করো, সুন্দর অ্যানিমেশন দিয়ে। আমার কয়েকটা প্রোডাক্ট আছে।"
+  ],
+  "should_not_trigger": [
+    "Fix this TypeScript error in my API route",
+    "Write a SQL query to get monthly active users",
+    "Set up Stripe webhooks in my backend",
+    "Explain how React useEffect works",
+    "Write a blog post about productivity",
+    "Create a logo for my company",
+    "Build a mobile app screen in SwiftUI",
+    "Deploy my Next.js app to Vercel",
+    "Make a slide deck for my investor pitch",
+    "Write unit tests for the checkout service",
+    "আমার পাইথন স্ক্রিপ্টের বাগ ঠিক করো"
+  ],
+  "borderline_note": "E-commerce stores, restaurant or local-business sites, and personal portfolios may trigger. That is acceptable: the skill's process still applies, but its page sets are SaaS-first."
+}

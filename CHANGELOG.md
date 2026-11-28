@@ -1,0 +1,126 @@
+# Changelog
+
+All notable changes to this skill. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
+versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [1.2.0] - 2026-11-29
+### Added
+- `references/feature-demos.md`: show the real logged-in product working.
+  - a gate (use demos only when the content warrants them)
+  - feature extraction from routes, nav, APIs, schema, UI strings and docs into a sourced inventory
+  - picking 3–5 flows and scripting each as a YAML storyboard
+  - a light DOM mock (`aria-hidden` + `inert`) labelled "Illustration · sample data"
+  - reduced-motion / no-JS end state, a ≤ 25 KB budget, honesty rules and a demo-slop table
+- `references/credit.md`: one rotating, honest creator-credit line about Al Amin, only as the last line of the final delivery, in the user's language. Skipped for client or white-label work, or on request.
+- Founder site (`saas-pages.md` §Founder):
+  - proof-first identity and build-time live data
+  - /now and build log, venture mini-demo cards
+  - one primary CTA by visitor type
+  - bilingual URLs + hreflang, ⌘K menu
+  - monthly post-launch check, before/after compare, founder slop list
+- BRIEF template: positioning, H1/CTA options, tagline `[[CONFIRM]]`, feature-demo inventory and flows.
+- Lint (`lint-slop.mjs`), new checks:
+  - long titles and off-length meta descriptions
+  - missing JSON-LD, and JSON-LD ratings to verify
+  - product mocks without a sample-data label
+  - `aria-hidden` mocks with focusable children
+  - more filler phrases
+### Changed
+- `references/copy.md` rewritten:
+  - positioning (5 blanks), buyer's-words mining, three line tests
+  - 8 hero formulas with real examples, a subhead rule, the tagline recipe
+  - CTA rules, a section-by-section job table, homepage order by site type
+  - objections and risk reversal, word lists, rhythm, self-review
+- `references/a11y-perf-seo.md`:
+  - CWV budgets table, LCP/INP/CLS/font/media tactics, perf-safe motion
+  - title/description patterns, a JSON-LD table (FAQ rich results gone since 2026-05-07; no invented ratings)
+  - OG images, crawling, comparison/use-case pages, programmatic-SEO caution
+  - AI search and an honestly framed `llms.txt`
+  - launch checklist additions
+- SKILL.md:
+  - Look builds a feature inventory
+  - Brief writes positioning and the demo decision
+  - Build writes words first, adds demos only when warranted, and builds SEO/speed in
+  - Hand over adds the monthly check offer and the credit line
+- Wiring: `motion.md` P1, `section-patterns.md` (Demo + founder blocks), `qa-checklist.md` and the craft bar lines 6/10/12.
+- Good fixtures now include Organization JSON-LD.
+
+## [1.1.0] - 2026-11-29
+### Added
+- `references/motion.md` rewritten into a **motion system**:
+  - frequency/purpose gate
+  - motion tokens (durations, easings, `linear()` spring)
+  - a matcher (6 motion personalities by product, brand and content)
+  - a per-page budget (one signature moment, 2–4 supporting patterns, ≥ 1/3 still)
+  - a 13-pattern library (P1 animated product-UI card … P13 view transitions), with optional Motion / GSAP / Lottie / WebGL rules
+  - reduced-motion and performance rules
+  - a motion-slop table
+- `assets/motion.css` + `assets/motion.js`: a copy-paste vanilla motion layer. No build step and no dependencies; it works in a single HTML file and is reduced-motion safe. `window.SiteMotion.finish()` is available for screenshots.
+- `references/craft.md`:
+  - hierarchy, density and rhythm
+  - "invisible details" checklist (Rauno-style)
+  - interactive-state matrix
+  - cards with depth
+  - imagery treatment
+  - the **Craft bar, scored out of 100** (hand over at ≥ 90 with an honest score)
+- **Founder / personal-brand subtype** (one-person website) in `saas-pages.md`, `direction.md` and `section-patterns.md`, with a multi-product rule.
+- `directions.json`:
+  - every direction now has a motion personality, a signature motion and supporting patterns
+  - 3 new directions: `founder-ledger`, `launch-stage`, `calm-trust`
+- Intake rule for existing thin reviews and ratings (Mode B).
+- Hand-over step "Serve & share the preview", including local servers, temporary tunnels, and a note for egress-restricted environments.
+- `evals/fixtures/motion-slop/`, a page with typical AI motion slop.
+
+### Changed
+- `references/color-tokens.md` rewritten:
+  - colour sources in order (brand → product world → content → personality)
+  - a full OKLCH palette derived from one brand colour, with tinted neutrals and dark values
+  - semantic colours and a second accent
+  - palettes by personality
+  - when gradients are tasteful
+  - dark-theme rules
+  - a colour-slop table that goes beyond purple
+- `lint-slop.mjs`:
+  - New motion-slop checks:
+    - reveal on (almost) every section
+    - preloader
+    - hidden or typewriter H1 (still hidden after 700ms)
+    - custom cursor
+    - UI transitions over 800ms
+    - no `prefers-reduced-motion`
+    - `transition: all` / layout properties
+    - endless loops without a Pause control
+  - New colour-default notes: Tailwind blue, teal on dark, neon on black, white + slate.
+  - `identical-cards` skips one-column, full-width rows (ledgers, lists) and needs the same structure.
+  - "pill above H1" ignores identity blocks (portrait + name) and elements beside the H1.
+  - Overlay check ignores decorative `pointer-events: none` layers.
+  - Arrows no longer count as emoji.
+- `shoot.mjs`:
+  - The main-button check finds the first prominent hero link or button (incl. Explore, Message, Read, Contact, Visit).
+  - Full-page captures scroll slowly, jump motion to its end state, and report content still invisible after scrolling.
+  - New `--video`, `--reduced-motion` and `--scale` options.
+  - The 2× phone file size is explained in the output.
+- `audit-site.mjs`:
+  - new `--top-level` option
+  - the owner's social profiles (header/footer/contact, `rel="me"`, same handle) are separated from third-party links
+  - share buttons and messaging links (WhatsApp/Telegram) are listed
+- `_lib.mjs` prefers a full `playwright` install over a bare `playwright-core`, so browsers and ffmpeg versions match.
+- `SKILL.md` routes to the new references; the version is now 1.1.0.
+
+## [1.0.0] - 2026-11-29
+### Added
+- `SKILL.md` router with three modes: new build, redesign (Refresh / Rebuild / Reimagine), review only.
+- Plain-language intake: Quick / Guided / Detailed / Decide-everything levels, max 3 questions per message,
+  "You decide" on every question, replies in the user's language (incl. Bangla).
+- "Decide for me" contract: decides choices, never facts; `[[CONFIRM: …]]` placeholders.
+- References: intake, question bank, redesign + review, direction, dated slop tells (2026-11), typography (incl. Bangla),
+  colour tokens, layout, SaaS page sets (6 subtypes), section patterns, copy, visuals, motion, accessibility/speed/SEO
+  floor + launch checklist, QA checklist, glossary (English + Bangla).
+- Assets: BRIEF and DESIGN templates, `tokens.css` starter, `directions.json` (8 starting directions).
+- Scripts: `shoot.mjs` (1440/390 screenshots + overflow/console/broken-image checks), `lint-slop.mjs`
+  (weighted AI-look flags, finish basics, Bangla checks, placeholder list; `--static` mode without a browser),
+  `audit-site.mjs` (read-only redesign inventory + `--compare` old vs new).
+- Evals: trigger queries, intake scenarios, build briefs, rubric, test fixtures.
+- Claude Code plugin + marketplace manifests.
