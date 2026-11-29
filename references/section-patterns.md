@@ -3,6 +3,8 @@
 Every section names its **motion job** or stays still on purpose (`motion.md` §4: one signature moment, 2–4 supporting patterns, ≥ 1/3 still).
 
 Format: **Job** · patterns · do · don't. Pick sections from `saas-pages.md`; vary their layouts.
+**Modern UI:** pick a homepage composition from `ui-modern.md`, build chrome/nav/pricing from `components.md`,
+start markup from `assets/sections/`. Deep **chapters** beat shallow feature-card grids.
 
 ## Nav
 **Job:** orient + one main action. Logo · 5–7 links · Sign in · primary CTA. One-pagers: anchor links (Features, Pricing, FAQ).
@@ -13,22 +15,22 @@ Dev tools: GitHub link with star count and version tag (if real).
 ## Announcement bar
 **Job:** one real, dated news item ("v7 is out →"). **Don't:** fake urgency, an eternal "NEW".
 
-## Hero: pick ONE model
-| Model | For | Must have |
-|---|---|---|
-| Product UI crop beside/under H1 | B2B SaaS, AI tools | One task, realistic data, "Example data" label if not real |
-| The tool *is* the hero (input box, calculator, widget) | micro-SaaS, audits | Works without sign-up, has a sample default |
-| Install command / code | Dev tools | Copy button, Quickstart link |
-| Prompt box with a real answer | AI products | Show an answer, not an empty box |
-| Live demo (call, chat, try it) | Voice/AI | A demo that actually works |
-| Waitlist | Pre-launch | Email field + what happens next + stage label |
-| Number/before-after | Analytics, finance | Numbers real or labelled sample |
-| Product-world metaphor | Strong brands | Real UI within one scroll |
+## Hero: pick ONE model (+ one `ui-modern.md` recipe)
+| Model | For | Must have | Typical recipe |
+|---|---|---|---|
+| Product UI crop beside/under H1 | B2B SaaS, AI tools | One task, realistic data, "Example data" label if not real; product ≥55% visual area | R1 or R2 |
+| The tool *is* the hero (input box, calculator, widget) | micro-SaaS, audits | Works without sign-up, has a sample default | R3 |
+| Install command / code | Dev tools | Copy button, Quickstart link | R2 or R3 |
+| Prompt box with a real answer | AI products | Show an answer, not an empty box | R3 |
+| Live demo (call, chat, try it) | Voice/AI | A demo that actually works | R3 |
+| Waitlist | Pre-launch | Email field + what happens next + stage label | R1 with concept visual |
+| Number/before-after | Analytics, finance | Numbers real or labelled sample | R1 / R7 |
+| Product-world metaphor | Strong brands | Real UI within one scroll | R7 then product |
 
 **Do:** H1 ≤12 words naming the outcome or category; sub ≤25 words (who + how); CTA pair (primary action +
 lower-commitment: "See how it works", "Live demo", "Talk to sales"); risk-reversal line under the CTA (only true
-statements); product visible in the first screen at 1440 *and* 390.
-**Don't:** centred H1 + two buttons + orb; pill + gradient-text H1 + stat strip; stock people; preloaders; overlays covering the hero.
+statements); product visible in the first screen at 1440 *and* 390; use **product window chrome** (`components.md`).
+**Don't:** centred H1 + two buttons + orb; pill + gradient-text H1 + stat strip; stock people; preloaders; overlays covering the hero; a tiny screenshot in a glowing card.
 
 ## Proof strip
 **Real:** logo wall (with permission), sourced count ("30,000+ customers"), GitHub stars, named quote.
@@ -43,8 +45,9 @@ The user's pain in their words + one concrete detail ("Finding a time took a wee
 3 steps (max 4), verb-led, one UI crop per step, link to the demo. Not abstract 01/02/03 with icons only.
 
 ## Features
-Group by user job, 3–5 groups. Patterns: alternating text + UI rows (each a different layout) · product cards · capability tabs ·
-bento only if every tile shows real content · deep-dive with diagram.
+Group by user job, 3–5 **chapters** (preferred) or groups. Patterns: alternating text + UI rows (each a different layout) ·
+sticky story (R5) · capability tabs · uneven bento only if every tile shows real content (`assets/sections/bento.html`) ·
+deep-dive with diagram. Prefer `feature-chapter.html` over equal cards.
 **Don't:** 6 identical icon cards ("Lightning fast / Secure / Scalable"), hover-lift on every card.
 
 ## Demo / interactive

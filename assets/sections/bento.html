@@ -1,0 +1,46 @@
+<!-- Uneven bento — every tile needs real content. One group per page max. -->
+<section class="bento" aria-labelledby="bento-title">
+  <h2 id="bento-title">[[Section heading]]</h2>
+  <p class="bento__lead">[[One short supporting sentence]]</p>
+  <div class="bento__grid">
+    <article class="bento__tile bento__tile--wide">
+      <h3>[[Primary capability]]</h3>
+      <div class="bento__visual"><!-- mini UI or crop --></div>
+    </article>
+    <article class="bento__tile">
+      <h3>[[Metric or fact]]</h3>
+      <p class="bento__num">[[N]]</p>
+      <p class="bento__note">[[source or sample label]]</p>
+    </article>
+    <article class="bento__tile">
+      <h3>[[Secondary]]</h3>
+      <p>[[Concrete line, not "Lightning fast"]]</p>
+    </article>
+    <article class="bento__tile bento__tile--wide">
+      <h3>[[Third capability]]</h3>
+      <div class="bento__visual"><!-- another real fragment --></div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .bento { max-width: var(--container); margin-inline: auto; padding: var(--section-pad) var(--space-5); }
+  .bento__lead { color: var(--muted); max-width: 40rem; }
+  .bento__grid {
+    margin-top: var(--space-6);
+    display: grid; gap: var(--space-4);
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+  .bento__tile {
+    border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface); padding: var(--space-5); min-height: 10rem;
+  }
+  .bento__tile--wide { grid-column: span 2; }
+  .bento__num { font-size: var(--step-3); font-variant-numeric: tabular-nums; margin: var(--space-2) 0; }
+  .bento__note { font-size: var(--step--1); color: var(--muted); }
+  .bento__visual { margin-top: var(--space-4); min-height: 8rem; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); }
+  @media (max-width: 800px) {
+    .bento__grid { grid-template-columns: 1fr; }
+    .bento__tile--wide { grid-column: auto; }
+  }
+</style>

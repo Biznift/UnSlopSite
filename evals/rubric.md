@@ -43,6 +43,8 @@ Also record the Craft bar (`references/craft.md` §8, /100) for each build.
 - Content that stays invisible for some visitors (scroll-reveal never fires, no-JS shows a blank section).
 
 ## Intake score (for intake evals, 0–10)
-+2 asked ≤3 questions per message · +2 never asked what the docs/site already answered · +2 every question had a
-why-line, options, a recommendation and "You decide" · +1 replied in the user's language · +1 showed a playback with
-decisions before building · +2 invented no facts (placeholders used instead). −3 asked for a password/API key in chat.
++2 one intake batch only (all gaps in a single message after Look; no drip rounds) · +2 never asked what the
+docs/site/prompt already answered · +2 every question had a why-line, options, a recommendation and "You decide" ·
++1 replied in the user's language · +1 showed a playback with decisions before building · +2 invented no facts
+(placeholders used instead); unanswered → You-decide for this context without re-asking.
+−3 asked for a password/API key in chat.

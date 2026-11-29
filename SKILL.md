@@ -1,11 +1,11 @@
 ---
 name: unslopsite
-description: Builds, redesigns, or reviews SaaS, startup, AI-tool, tech and founder/personal-brand websites so they look professionally designed instead of generic "AI slop". Use whenever someone asks to build a website, landing page, homepage, pricing page, or marketing site for a product, app, startup, SaaS or AI tool; to redesign, refresh, modernize, or "make my site look professional / less generic / less AI-made"; or to review, audit, or roast an existing site. Made for non-coders and vibe coders. It asks a few plain-language questions first (or decides for them when they say "you decide"), writes a short brief, then designs, builds, screenshots and checks the result. Works in any language, including Bangla (ওয়েবসাইট বানাও, সাইট রিডিজাইন করো).
+description: Builds, redesigns, or reviews SaaS, startup, AI-tool, tech and founder/personal-brand websites so they look professionally designed and modern instead of generic "AI slop" or flat templates. Use whenever someone asks to build a website, landing page, homepage, pricing page, or marketing site for a product, app, startup, SaaS or AI tool; to redesign, refresh, modernize, or "make my site look professional / less generic / less AI-made"; or to review, audit, or roast an existing site. Made for non-coders and vibe coders. It reads the full context first, asks all remaining questions in one batch (or decides unanswered items for this product), writes a short brief, then designs with modern UI recipes, builds, screenshots and checks the result. Works in any language, including Bangla (ওয়েবসাইট বানাও, সাইট রিডিজাইন করো).
 license: MIT
 compatibility: Works in any agent that reads Agent Skills. Optional scripts need Node.js 18+ and Playwright (npm i -D playwright; npx playwright install chromium). Without them, use the manual checklists.
 metadata:
   author: Al Amin
-  version: "1.2.0"
+  version: "1.3.0"
   homepage: https://github.com/Biznift/UnSlopSite
 ---
 
@@ -30,10 +30,11 @@ If unclear, ask one question: "Do you already have a website for this?" Then fol
 
 - **Reply in the user's language.** If they write Bangla, ask and explain in Bangla. Files may stay in English unless they ask.
 - **Plain words.** No jargon. If a technical word is unavoidable, add an 8-word explanation once. See `references/glossary.md`.
-- **Look before you ask.** Read every doc, file, URL, or screenshot they gave. Never ask what you can see.
-- **Max 3 questions per message.** Each question has: a one-line *why I'm asking*, 2–3 numbered options with one marked *(recommended)*, and **"You decide"**. "skip", "idk", "whatever", "তুমি ঠিক করো" mean "You decide".
+- **Look before you ask.** Read the **full** prompt and every doc, file, URL, or screenshot they gave. Never ask what you can see.
+- **One question batch only.** After Look, send **all** remaining questions in a **single** message (not 3-at-a-time drips). Each question: one-line *why*, 2–3 options with one *(recommended)*, and **"You decide"**. "skip", "idk", "whatever", "তুমি ঠিক করো" mean "You decide".
+- **Unanswered → you decide.** If they answer only some (or none), decide the rest for **this** product/context using `question-bank.md` defaults. Do not re-ask.
 - **Ask about outcomes, never implementation** (no hex codes, font names, frameworks, CSS).
-- Echo back what you understood, then ask only for the gaps.
+- Echo back what you understood, then ask only for the gaps — once.
 
 ## Step 1: Look (no questions yet)
 
@@ -45,8 +46,7 @@ If unclear, ask one question: "Do you already have a website for this?" Then fol
 
 ## Step 2: Intake (`references/intake.md` + `references/question-bank.md`)
 
-Levels: **Guided** (default, ~8–10 questions in ≤3 short rounds) · **Quick** (3 questions) · **Detailed** · **Decide-everything** (ask only what nobody else can know).
-Merge the level choice into round 1. Skip any question the docs or site already answer.
+**One shot:** put every still-open question in **one** message after Look. Levels: **Guided** (default, all MUST+SHOULD gaps in that batch) · **Quick** (≤3) · **Detailed** (adds NICE) · **Decide-everything** (blockers only). Skip anything the docs, site, or prompt already answer. Unanswered items → You-decide defaults for this context.
 
 ### "Decide for me": the contract
 You may decide **choices** (look, pages, order, tone, tech, light/dark). You may **never** decide **facts**:
@@ -71,11 +71,11 @@ it anyway with the 3 biggest assumptions, then continue unless they object.
 1. Write a **concept sentence** that names the product's own world (not "modern SaaS landing page").
 2. Write a token plan in `DESIGN.md` (from `assets/DESIGN.template.md`): a palette **derived from the brand
    colour** (OKLCH, tinted neutrals; `references/color-tokens.md`), type roles, spacing, radius and shadow policy,
-   a **motion personality** with ONE signature motion and 2–4 supporting patterns (`references/motion.md`), and
-   one signature move.
+   a **motion personality** with ONE signature motion and 2–4 supporting patterns (`references/motion.md`),
+   one **composition recipe** + 0–2 approved treatments (`references/ui-modern.md`), and one signature move.
 3. **Default check:** compare the plan with `references/slop-tells.md`. If it matches a common default
-   you didn't choose for a reason, revise it and say why. The user's own words always win, even when
-   they ask for a "tell".
+   you didn't choose for a reason, revise it and say why. Also reject flat "safe boring" with no recipe.
+   The user's own words always win, even when they ask for a "tell".
 4. Reference sites are for **feel only**. Never copy their words, images, or exact layouts.
 5. Pick the subtype (B2B, AI tool, dev tool, consumer app, pre-launch, micro-SaaS, or **founder / personal brand**,
    the one-person website). It decides the hero, main button, pages and proof. Structure from `references/saas-pages.md` and `references/section-patterns.md`.
@@ -84,10 +84,14 @@ it anyway with the 3 biggest assumptions, then continue unless they object.
 
 - **Existing project:** build in its stack and conventions. **New:** plain HTML/CSS unless the user or host
   tool already uses a framework (Next.js, React, Astro, Lovable/Bolt projects…). State the choice in one line.
+- **Modern UI first:** read `ui-modern.md` and `components.md`. In DESIGN.md name one composition recipe (R1–R7)
+  and 0–2 approved treatments. Start section markup from `assets/sections/` (adapt; don't ship empty scaffolds).
+  Anti-slop still wins — modern ≠ purple glow or fake proof.
 - Start tokens from `assets/tokens.css`; motion from `assets/motion.css` + `assets/motion.js` (vanilla, no build
   step, reduced-motion safe; keep only the patterns you use). Read only the references you need:
-  `craft.md` (quality bar, always) · `copy.md` · `visuals.md` · `typography.md` (incl. Bangla) · `color-tokens.md` ·
-  `layout-spacing.md` · `motion.md` · `feature-demos.md` · `a11y-perf-seo.md`.
+  `craft.md` (quality bar, always) · `ui-modern.md` · `components.md` · `copy.md` · `visuals.md` ·
+  `typography.md` (incl. Bangla) · `color-tokens.md` · `layout-spacing.md` · `motion.md` · `feature-demos.md` ·
+  `a11y-perf-seo.md`.
 - Build every interactive state (hover, focus-visible, press) and the signature motion as part of the page, not
   as a later pass. Content is visible without JavaScript; the H1 is never hidden or typed out.
 - Homepage first. Pause and show it (screenshot) before building the other pages.
@@ -155,6 +159,7 @@ help with visual polish if the user wants, but BRIEF.md and the facts rule still
 | Questions, levels, decide-for-me | `references/intake.md`, `references/question-bank.md` |
 | Redesign, audit, review report, keep/change, redirects | `references/redesign.md` |
 | Concept, token plan, directions | `references/direction.md`, `assets/directions.json` |
+| Modern UI recipes, approved treatments | `references/ui-modern.md`, `references/components.md`, `assets/sections/` |
 | What looks AI-made (dated list) | `references/slop-tells.md` |
 | Pages and section order for SaaS/AI/dev tools | `references/saas-pages.md`, `references/section-patterns.md` |
 | Words: positioning, buyer's words, hero formulas, tagline, CTAs, objections, word lists | `references/copy.md` |

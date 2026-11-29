@@ -5,6 +5,16 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-11-29
+### Added
+- `references/ui-modern.md`: modern composition recipes (R1–R7), approved treatments (nav blur, brand wash, grain, chrome, dark band), modernity contract (product ≥55% first-screen visual area).
+- `references/components.md`: nav, product frame, hero, chapters, bento, pricing table, CTA, footer anatomies.
+- `assets/sections/`: copy-paste HTML starters (nav, asymmetric/stacked heroes, proof, feature chapter, bento, pricing table, CTA band, footer).
+- Craft bar line **Composition & surface** (+ product frame points); DESIGN/BRIEF fields for recipe and treatments.
+### Changed
+- **Intake is one shot:** read full context, ask all remaining questions in a single message; unanswered → You-decide for this product (`intake.md`, `SKILL.md`, `question-bank.md` M3).
+- `layout-spacing.md`, `section-patterns.md`, `direction.md`, `slop-tells.md`, `color-tokens.md`: modern defaults without reopening slop loopholes (flat "safe boring" called out).
+
 ## [1.2.0] - 2026-11-29
 ### Added
 - `references/feature-demos.md`: show the real logged-in product working.

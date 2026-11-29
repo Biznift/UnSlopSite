@@ -1,0 +1,22 @@
+<!-- Final CTA. Add class="cta-band--dark" for an approved dark band. -->
+<section class="cta-band" aria-labelledby="cta-title">
+  <h2 id="cta-title">[[Short action-oriented line]]</h2>
+  <p>[[Risk reversal if true]]</p>
+  <a class="btn btn--primary" href="/signup">Start free</a>
+</section>
+
+<style>
+  .cta-band {
+    max-width: var(--container); margin-inline: auto;
+    padding: var(--section-pad) var(--space-5);
+    text-align: center; border-top: 1px solid var(--border);
+  }
+  .cta-band p { color: var(--muted); margin: var(--space-3) auto var(--space-6); max-width: 36rem; }
+  .cta-band--dark {
+    max-width: none; padding-inline: var(--space-5);
+    background: oklch(22% 0.02 260); color: oklch(98% 0.01 90);
+    border-top: none;
+  }
+  .cta-band--dark p { color: oklch(75% 0.02 260); }
+  .cta-band--dark .btn--primary { /* keep brand accent */ }
+</style>

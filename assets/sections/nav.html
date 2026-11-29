@@ -1,0 +1,45 @@
+<!-- Nav: solid (default) or add class="nav--blur" for approved light blur. -->
+<header class="nav">
+  <div class="nav__inner">
+    <a class="nav__logo" href="/">ProductName</a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="/product">Product</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/docs">Docs</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--ghost" href="/login">Sign in</a>
+      <a class="btn btn--primary" href="/signup">Start free</a>
+    </div>
+    <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Menu">
+      Menu
+    </button>
+  </div>
+</header>
+
+<style>
+  .nav { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--border); background: var(--bg); }
+  .nav--blur {
+    background: color-mix(in oklch, var(--bg) 78%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  @supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    .nav--blur { background: var(--bg); }
+  }
+  .nav__inner {
+    max-width: var(--container); margin-inline: auto; padding: 0 var(--space-5);
+    min-height: 56px; display: flex; align-items: center; gap: var(--space-5);
+  }
+  .nav__logo { font-weight: 600; color: var(--text); text-decoration: none; }
+  .nav__links { display: flex; gap: var(--space-5); margin-inline-end: auto; }
+  .nav__links a { color: var(--muted); text-decoration: none; }
+  .nav__links a:hover { color: var(--text); }
+  .nav__actions { display: flex; align-items: center; gap: var(--space-3); }
+  .nav__menu { display: none; }
+  @media (max-width: 720px) {
+    .nav__links, .nav__actions .btn--ghost { display: none; }
+    .nav__menu { display: inline-flex; margin-inline-start: auto; }
+    .nav__actions { margin-inline-start: 0; }
+  }
+</style>

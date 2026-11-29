@@ -110,7 +110,7 @@ These are recognisable AI and template defaults. Any of them is fine when the br
 | Neon or acid green on near-black | "Hacker" cliché | Graphite and one restrained signal |
 | Cream, serif and terracotta (beige, off-white, everything centred) | The newer "tasteful AI" default | A ground chosen for this brand and content |
 | Pure #fff with pure #000 text and `slate-*` greys | Unconsidered | Tinted ground and text |
-| Glow and blur on dark (glassmorphism everywhere) | Effect instead of design | Solid surfaces, 1px lines |
+| Glow and blur on dark (glassmorphism everywhere) | Effect instead of design | Solid surfaces, 1px lines. **Exception:** one light sticky-nav blur over a busy hero (`ui-modern.md` §2) with a solid fallback — not glass cards site-wide |
 | Rainbow icon tiles (each card a different pastel) | Template | One accent; differences shown by content |
 | Accent on everything (headings, icons, borders, links) | No hierarchy | Accent at ≤ 5–10% of pixels, on the CTA first |
 

@@ -1,0 +1,37 @@
+<!-- Proof strip: pick ONE — logos, sourced count, or named quote. Omit if nothing real. -->
+<section class="proof" aria-label="Social proof">
+  <!-- Option A: logos (permission only) -->
+  <ul class="proof__logos">
+    <li><img src="" width="120" height="32" alt="Customer name" /></li>
+    <li><img src="" width="120" height="32" alt="Customer name" /></li>
+    <li><img src="" width="120" height="32" alt="Customer name" /></li>
+  </ul>
+
+  <!-- Option B: sourced count
+  <p class="proof__stat"><strong>[[N]]</strong> [[what]] <span class="proof__source">([[source]])</span></p>
+  -->
+
+  <!-- Option C: named quote
+  <blockquote class="proof__quote">
+    <p>“[[Specific outcome]]”</p>
+    <footer>— [[Name]], [[Role]], [[Company]]</footer>
+  </blockquote>
+  -->
+</section>
+
+<style>
+  .proof {
+    max-width: var(--container); margin-inline: auto;
+    padding: var(--space-7) var(--space-5);
+    border-block: 1px solid var(--border);
+  }
+  .proof__logos {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: center; justify-content: center;
+  }
+  .proof__logos img { height: 28px; width: auto; opacity: 0.7; filter: grayscale(1); }
+  .proof__stat { text-align: center; color: var(--muted); margin: 0; }
+  .proof__source { font-size: var(--step--1); }
+  .proof__quote { margin: 0 auto; max-width: 40rem; text-align: center; }
+  .proof__quote footer { margin-top: var(--space-3); color: var(--muted); font-size: var(--step--1); }
+</style>

@@ -1,0 +1,37 @@
+<!-- One deep workflow chapter. Alternate .chapter--flip for media on the left. -->
+<section class="chapter" aria-labelledby="chapter-1-title">
+  <div class="chapter__copy">
+    <h2 id="chapter-1-title">[[Job the user is doing]]</h2>
+    <p>[[One concrete paragraph in the buyer's words]]</p>
+    <a class="chapter__more" href="/docs">See the docs →</a>
+  </div>
+  <div class="chapter__media">
+    <figure class="product-frame">
+      <div class="product-frame__chrome" aria-hidden="true">
+        <span class="product-frame__dots"></span>
+        <span class="product-frame__title">[[Screen name]]</span>
+      </div>
+      <div class="product-frame__stage" style="aspect-ratio: 4 / 3;">
+        <!-- UI proving THIS chapter's claim only -->
+      </div>
+      <figcaption class="product-frame__label">Illustration · sample data</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .chapter {
+    max-width: var(--container); margin-inline: auto;
+    padding: var(--section-pad) var(--space-5);
+    display: grid; grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+    gap: var(--space-7); align-items: center;
+  }
+  .chapter--flip .chapter__copy { order: 2; }
+  .chapter--flip .chapter__media { order: 1; }
+  .chapter__copy p { color: var(--muted); }
+  .chapter__more { display: inline-block; margin-top: var(--space-4); color: var(--text); }
+  @media (max-width: 900px) {
+    .chapter, .chapter--flip { grid-template-columns: 1fr; }
+    .chapter--flip .chapter__copy, .chapter--flip .chapter__media { order: unset; }
+  }
+</style>

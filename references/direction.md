@@ -36,6 +36,8 @@ Sources for the concept: the product's core object (invoice, call, map, deploy, 
   name the ONE signature moment, list the 2–4 supporting patterns (P1–P13) and which sections stay still, plus the
   reduced-motion behaviour. See `motion.md` §3–5.
 - **Craft target:** the Craft bar in `craft.md` §8 (aim ≥ 90/100); note which lines are at risk (e.g. no screenshots yet).
+- **Composition:** one recipe R1–R7 and 0–2 approved treatments from `ui-modern.md`; note them in DESIGN.md.
+  Prefer product-forward modern layouts (`components.md`, `assets/sections/`) over flat centred templates.
 - **Signature move:** ONE memorable thing tied to the concept (e.g. a live status board hero, a hand-drawn margin note,
   a terminal that types the real install). Not three.
 

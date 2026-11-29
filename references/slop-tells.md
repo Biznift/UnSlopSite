@@ -58,7 +58,13 @@ What separated good from bad was **content**, not CSS:
 - **Cream background + serif display + terracotta.** The "tasteful" default that replaced purple.
 - **Blue→purple gradient text + purple glow** (the first-wave tell, still the clearest).
 - **Neon glow on every card; glass cards on purple-black.**
+- **Flat "safe boring" as the only defence against slop:** tiny product shot, no composition recipe, no surface depth,
+  identical section padding forever. Fix with `ui-modern.md` (modern ≠ slop).
 - **Neobrutalist offset shadows** used as a style shortcut.
+
+### Approved treatments (not tells when used once with intent)
+See `ui-modern.md` §2: light sticky-nav blur, one soft brand wash, fine grain, product window chrome, one dark band,
+hairline rules. **Stacking** several of these plus glow = tell again.
 - **Preloaders** and fade-up-on-scroll on every block. Full motion slop list: `motion.md` §7. The opposite failure
   (nothing responds, menus snap) also reads as generated.
 - **Colour defaults beyond purple:** Tailwind blue-500 on white with slate greys, teal/cyan on dark, acid green on

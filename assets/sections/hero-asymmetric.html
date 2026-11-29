@@ -1,0 +1,73 @@
+<!-- Hero R1: asymmetric — copy ~40% / product ~60%, product may bleed right. -->
+<section class="hero hero--asymmetric" aria-labelledby="hero-title">
+  <div class="hero__copy">
+    <h1 id="hero-title">[[H1: specific outcome for a specific person]]</h1>
+    <p class="hero__sub">[[Sub: who + how, ≤25 words]]</p>
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="/signup">Start free</a>
+      <a class="btn btn--secondary" href="#demo">See how it works</a>
+    </div>
+    <p class="hero__risk">[[Risk reversal only if true, e.g. Free while in beta]]</p>
+  </div>
+  <div class="hero__visual">
+    <figure class="product-frame">
+      <div class="product-frame__chrome" aria-hidden="true">
+        <span class="product-frame__dots"></span>
+        <span class="product-frame__title">App · Task name</span>
+      </div>
+      <div class="product-frame__stage">
+        <!-- Real screenshot or HTML mock of ONE task. Readable type. -->
+        <img src="" width="1200" height="800" alt="[[Describe the task shown]]" fetchpriority="high" />
+      </div>
+      <figcaption class="product-frame__label">Example data</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero--asymmetric {
+    max-width: var(--container); margin-inline: auto;
+    padding: var(--section-pad) 0 var(--section-pad) var(--space-5);
+    display: grid; grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr);
+    gap: var(--space-7); align-items: center;
+  }
+  .hero__copy { max-width: 36rem; }
+  .hero__sub { color: var(--muted); margin-block: var(--space-4) var(--space-6); }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .hero__risk { margin-top: var(--space-3); font-size: var(--step--1); color: var(--muted); }
+  .hero__visual { min-width: 0; }
+  /* Optional bleed: let the frame extend past the container on large screens */
+  @media (min-width: 1100px) {
+    .hero--asymmetric { padding-inline-end: 0; }
+    .hero__visual { margin-inline-end: calc(-1 * clamp(0px, 8vw, 96px)); }
+  }
+  @media (max-width: 900px) {
+    .hero--asymmetric {
+      grid-template-columns: 1fr; padding-inline: var(--space-5);
+    }
+    .hero__visual { margin-inline-end: 0; }
+  }
+
+  .product-frame {
+    margin: 0; border: 1px solid var(--border); border-radius: 12px;
+    background: var(--surface); box-shadow: var(--shadow); overflow: hidden;
+  }
+  .product-frame__chrome {
+    display: flex; align-items: center; gap: var(--space-3);
+    height: 40px; padding-inline: var(--space-4);
+    border-bottom: 1px solid var(--border); background: var(--bg);
+  }
+  .product-frame__dots {
+    width: 42px; height: 10px; border-radius: 999px;
+    background: radial-gradient(circle closest-side, var(--border) 90%, transparent) 0/14px,
+                radial-gradient(circle closest-side, var(--border) 90%, transparent) 14px/14px,
+                radial-gradient(circle closest-side, var(--border) 90%, transparent) 28px/14px;
+  }
+  .product-frame__title { font-size: var(--step--1); color: var(--muted); }
+  .product-frame__stage { aspect-ratio: 3 / 2; background: var(--surface); }
+  .product-frame__stage img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .product-frame__label {
+    padding: var(--space-2) var(--space-4); font-size: var(--step--1); color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+</style>

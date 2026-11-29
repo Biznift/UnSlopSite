@@ -1,0 +1,45 @@
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <a class="site-footer__logo" href="/">ProductName</a>
+      <p class="site-footer__tag">[[One-line category]]</p>
+    </div>
+    <nav aria-label="Product">
+      <h3>Product</h3>
+      <a href="/product">Product</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+    </nav>
+    <nav aria-label="Company">
+      <h3>Company</h3>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav aria-label="Legal">
+      <h3>Legal</h3>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+    </nav>
+  </div>
+  <p class="site-footer__copy">© <span data-year>2026</span> [[Company legal name]]</p>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding: var(--space-8) var(--space-5) var(--space-6);
+  }
+  .site-footer__inner {
+    max-width: var(--container); margin-inline: auto;
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: var(--space-6);
+  }
+  .site-footer h3 { font-size: var(--step--1); text-transform: none; letter-spacing: 0; color: var(--muted); margin: 0 0 var(--space-3); }
+  .site-footer nav { display: flex; flex-direction: column; gap: var(--space-2); }
+  .site-footer a { color: var(--text); text-decoration: none; }
+  .site-footer a:hover { text-decoration: underline; }
+  .site-footer__tag, .site-footer__copy { color: var(--muted); font-size: var(--step--1); }
+  .site-footer__copy { max-width: var(--container); margin: var(--space-7) auto 0; }
+  @media (max-width: 700px) {
+    .site-footer__inner { grid-template-columns: 1fr 1fr; }
+  }
+</style>

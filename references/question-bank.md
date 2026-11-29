@@ -19,9 +19,9 @@ Ask: "What is the ONE thing you want a visitor to do?" *Why: the main button and
 1) Sign up / start free · 2) Book a demo / talk to us · 3) Join the waitlist · You decide (R by stage).
 **You decide →** stage rules in `intake.md`; say which stage you assumed.
 
-**M3 · How much should I ask?** (A+B, merge into round 1)
-1) Quick: you decide most things, 3 questions · 2) Guided: the important questions (R) · 3) Detailed. "Decide everything" accepted.
-**You decide →** Guided.
+**M3 · How much should I ask?** (A+B, include in the **single** intake batch if useful)
+1) Quick: you decide most things, ≤3 questions · 2) Guided: all important gaps in one list (R) · 3) Detailed. "Decide everything" accepted.
+**You decide →** Guided. Never drip questions across multiple intake rounds — one batch only (`intake.md`).
 
 **M4 · Where is the current site?** (B, blocker)
 Ask: "Send the link to your current website, or tell me which folder it's in." *Why: I'll read it first so I don't ask what I can see.*

@@ -29,12 +29,14 @@ This skill turns those findings into a process the agent follows every time.
 
 | You say… | The skill… |
 |---|---|
-| "Build a website for my app" | **New build:** reads your docs → asks ≤3 plain questions at a time → writes `BRIEF.md` → picks a design direction for *your* product → builds → screenshots + checks → launch checklist |
+| "Build a website for my app" | **New build:** reads your full context → asks all remaining questions in **one** batch (skips decide for you) → writes `BRIEF.md` → modern UI recipe + direction for *your* product → builds → screenshots + checks → launch checklist |
 | "Redesign my site" / a link | **Redesign:** reads your current site first (nothing changes) → asks what to keep → works on a copy → keeps your words, addresses, logo, forms and tracking unless you say otherwise → shows what changed and what stayed |
 | "Review my site" | **Review only:** screenshots + checks → top 5 fixes in plain words, scores → no changes |
 
 Highlights:
+- **One question batch.** After reading your prompt and docs, it asks everything still needed once. Answer what you want; the rest it decides for this product.
 - **"You decide" on every question.** It decides design choices for you, but **never invents facts** (customers, numbers, prices, reviews). Missing facts become visible `[[CONFIRM: …]]` notes.
+- **Modern UI recipes (v1.3):** composition patterns (asymmetric hero, workflow chapters, sticky story, uneven bento), product window chrome, approved treatments (light nav blur, one brand wash, grain) — without AI-slop stacks. Starters in `assets/sections/`.
 - **Speaks your language.** Bangla in, Bangla out, with proper Bangla fonts and spacing on the site.
 - **Checks its own work:** screenshots at 1440px and 390px, a deterministic "AI-look" lint, accessibility, speed and SEO basics.
 - **SaaS-aware:** different page plans for B2B SaaS, AI tools, developer tools, consumer apps, pre-launch waitlists, solo micro-SaaS and **founder / personal-brand sites** (the one-person website with several products).
@@ -46,7 +48,7 @@ Highlights:
 - **Colour from your brand (v1.1):**
   - A full palette is derived from your brand colour in OKLCH, with tinted neutrals and a dark theme.
   - It avoids the AI colour defaults beyond purple: Tailwind blue, teal on dark, neon on black, cream + terracotta.
-- **A 100-point craft bar (v1.1):** hierarchy, interactive states, invisible details and imagery are scored honestly before hand-over.
+- **A 100-point craft bar:** hierarchy, **composition & surface**, interactive states, invisible details and imagery are scored honestly before hand-over.
 - **Your real features, in motion (v1.2):** reads your app's routes, menus, APIs and docs, picks 3–5 real flows, and shows each one as a small animated copy of your app (click → type → result), labelled "Illustration · sample data". Only when your content calls for it.
 - **Copy that sells (v1.2):** positioning first, your buyers' own words, proven hero formulas, tagline drafts you approve, one clear button, objections answered, a list of AI-sounding words to rewrite.
 - **One-person sites that stay alive (v1.2):** proof-first intro, live GitHub/post/product data, /now and build log, one main button per visitor type, English + বাংলা on separate pages, an optional ⌘K menu and a monthly check-up.
@@ -54,11 +56,9 @@ Highlights:
 
 ## Before / after
 
-> _Screenshots coming soon. Add yours with a pull request!_
-
 | Before (typical AI output) | After (with UnSlopSite) |
 |---|---|
-| `docs/before.png` | `docs/after.png` |
+| [Skreno demo — AI-look starting point](https://www.skreno.ai/r/db13f1e7-7ff1-4ab0-8099-db9a97c6fe5a) | _Demo coming soon — after look will be linked here._ |
 
 ---
 

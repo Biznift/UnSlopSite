@@ -70,18 +70,20 @@ Score each line honestly from screenshots, the lint output and a keyboard pass. 
 
 | # | Area | Points | Full marks when |
 |---|---|---|---|
-| 1 | First screen | 12 | Product or identity is visible and specific; H1 says what or who in plain words; one primary CTA |
-| 2 | Hierarchy | 10 | Squint test passes at 1440 and 390; 3–4 type sizes per screen; accent finds the CTA first |
-| 3 | Colour | 10 | Palette derived from brand, world or content (source written down); tinted neutrals; contrast passes; no colour slop |
-| 4 | Typography | 8 | 1–2 families with a reason; balanced headings; measure 60–75ch; tabular numbers; Bangla rules if relevant |
-| 5 | Layout and density | 8 | Varied section rhythm; consistent spacing scale; grid alignment; no identical-card filler |
-| 6 | Motion (purpose) | 12 | One signature moment that shows the product or person; 2–4 supporting patterns; ≥ 1/3 still; every motion has a named job; feature demos (if used) show real flows, one per section |
-| 7 | Motion (quality) | 6 | Tokens used; UI ≤ 300ms; ease-out; transform/opacity only; reduced-motion variant; loops pausable |
-| 8 | Interactive states | 8 | Every control has hover, focus-visible and press; cards and rows fully clickable; inline feedback |
-| 9 | Invisible details | 6 | ≥ 12 of the 16 items in §3 |
-| 10 | Content truth and copy | 10 | Every claim real or marked `[[CONFIRM]]`; no invented proof; real links; H1/sub pass the copy tests (`copy.md` §18); demo data labelled sample |
-| 11 | Mobile 390 | 5 | No overflow; tap targets ≥ 24px (44 for primary); readable; demo adapts |
-| 12 | Performance, accessibility, SEO | 5 | Within the CWV budgets; no CLS; landmarks, alt, labels; works without JS; unique title/meta, true JSON-LD, OG image |
+| 1 | First screen | 10 | Product or identity is visible and specific; H1 says what or who in plain words; one primary CTA |
+| 2 | Hierarchy | 8 | Squint test passes at 1440 and 390; 3–4 type sizes per screen; accent finds the CTA first |
+| 3 | Colour | 8 | Palette derived from brand, world or content (source written down); tinted neutrals; contrast passes; no colour slop |
+| 4 | Typography | 7 | 1–2 families with a reason; balanced headings; measure 60–75ch; tabular numbers; Bangla rules if relevant |
+| 5 | Layout and density | 7 | Varied section rhythm; consistent spacing scale; grid alignment; no identical-card filler |
+| 6 | **Composition & surface** | **10** | Named `ui-modern.md` recipe; product owns ≥55% of first-screen visual area (or justified R3/R7); ≥3 distinct section layouts; hairline/surface depth; 0–2 approved treatments used with intent — not flat "safe boring", not slop stack |
+| 7 | Motion (purpose) | 10 | One signature moment that shows the product or person; 2–4 supporting patterns; ≥ 1/3 still; every motion has a named job; feature demos (if used) show real flows, one per section |
+| 8 | Motion (quality) | 5 | Tokens used; UI ≤ 300ms; ease-out; transform/opacity only; reduced-motion variant; loops pausable |
+| 9 | Interactive states | 7 | Every control has hover, focus-visible and press; cards and rows fully clickable; inline feedback |
+| 10 | Invisible details | 5 | ≥ 12 of the 16 items in §3 |
+| 11 | Content truth and copy | 10 | Every claim real or marked `[[CONFIRM]]`; no invented proof; real links; H1/sub pass the copy tests (`copy.md` §18); demo data labelled sample |
+| 12 | Mobile 390 | 5 | No overflow; tap targets ≥ 24px (44 for primary); readable; demo adapts |
+| 13 | Performance, accessibility, SEO | 5 | Within the CWV budgets; no CLS; landmarks, alt, labels; works without JS; unique title/meta, true JSON-LD, OG image |
+| 14 | Product frame / imagery | 3 | Chrome or consistent frame; crop to one task; readable UI type; sample label when needed (`components.md` §4) |
 | | **Total** | **100** | |
 
 Write the score table into the hand-over or the `DESIGN.md` "Verify" section, e.g. `Craft 92/100 — lost 4 on

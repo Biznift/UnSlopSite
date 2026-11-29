@@ -1,0 +1,48 @@
+<!-- Prefer a comparison table when plans differ on features. -->
+<section class="pricing" aria-labelledby="pricing-title">
+  <h2 id="pricing-title">Pricing</h2>
+  <p class="pricing__lead">[[One line: who each plan is for]]</p>
+  <div class="pricing__scroller" tabindex="0">
+    <table class="pricing__table">
+      <thead>
+        <tr>
+          <th scope="col">Feature</th>
+          <th scope="col">Free</th>
+          <th scope="col" class="is-featured">Pro</th>
+          <th scope="col">Business</th>
+        </tr>
+        <tr class="pricing__prices">
+          <td></td>
+          <td><span class="price">$0</span></td>
+          <td class="is-featured"><span class="price">$[[n]]</span><span class="period">/mo</span></td>
+          <td><span class="price">$[[n]]</span><span class="period">/mo</span></td>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">[[Feature]]</th>
+          <td>Yes</td>
+          <td class="is-featured">Yes</td>
+          <td>Yes</td>
+        </tr>
+        <!-- more real rows -->
+      </tbody>
+    </table>
+  </div>
+  <p class="pricing__note">[[CONFIRM: real prices and limits]]</p>
+</section>
+
+<style>
+  .pricing { max-width: var(--container); margin-inline: auto; padding: var(--section-pad) var(--space-5); }
+  .pricing__lead { color: var(--muted); }
+  .pricing__scroller { overflow-x: auto; margin-top: var(--space-6); border: 1px solid var(--border); border-radius: 12px; }
+  .pricing__table { width: 100%; border-collapse: collapse; min-width: 640px; }
+  .pricing__table th, .pricing__table td {
+    padding: var(--space-4); text-align: left; border-bottom: 1px solid var(--border); vertical-align: top;
+  }
+  .pricing__table thead th { background: var(--surface); }
+  .pricing__table .is-featured { background: color-mix(in oklch, var(--accent) 6%, var(--surface)); }
+  .price { font-size: var(--step-2); font-variant-numeric: tabular-nums; font-weight: 600; }
+  .period { color: var(--muted); font-size: var(--step--1); }
+  .pricing__note { margin-top: var(--space-4); font-size: var(--step--1); color: var(--muted); }
+</style>

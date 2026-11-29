@@ -1,0 +1,34 @@
+<!-- Hero R2: short copy, then wide product stage (product-dominant). -->
+<section class="hero hero--stacked" aria-labelledby="hero-title">
+  <div class="hero__intro">
+    <h1 id="hero-title">[[H1]]</h1>
+    <p class="hero__sub">[[Sub]]</p>
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="/signup">Start free</a>
+      <a class="btn btn--secondary" href="#demo">Live demo</a>
+    </div>
+  </div>
+  <div class="hero__stage">
+    <figure class="product-frame product-frame--wide">
+      <div class="product-frame__chrome" aria-hidden="true">
+        <span class="product-frame__dots"></span>
+        <span class="product-frame__title">Product</span>
+      </div>
+      <div class="product-frame__stage" style="aspect-ratio: 16 / 9;">
+        <!-- One task, large. Prefer HTML mock for crisp motion. -->
+      </div>
+      <figcaption class="product-frame__label">Illustration · sample data</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero--stacked {
+    max-width: var(--container); margin-inline: auto;
+    padding: var(--section-pad) var(--space-5);
+    display: flex; flex-direction: column; gap: var(--space-7);
+  }
+  .hero__intro { max-width: 40rem; }
+  .hero__stage { width: 100%; }
+  .product-frame--wide { width: 100%; }
+</style>
