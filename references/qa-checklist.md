@@ -37,6 +37,8 @@ Open the 1440 and 390 PNGs and answer honestly:
 8. **Phone:** CTA on first screen, nothing cut off, text readable, nothing overlapping, menu works.
 9. **Overlays:** does any banner/popup cover the H1 or CTA?
 10. **Bangla (if any):** conjuncts render, line-height comfortable, no letter-spacing.
+11. **Product truth** (`product-truth.md`): counts agree everywhere; meta matches live vs planned; auth CTAs correct;
+    full name or safe fallback; nav has no empty/coming-soon items; no duplicate tool lists; content visible with motion off.
 
 ## 3. Finish basics (lint covers most)
 Title · meta description · favicon · OG image · `lang` · one H1 · alt text · canonical · 404 · privacy/terms links ·

@@ -100,13 +100,16 @@ it anyway with the 3 biggest assumptions, then continue unless they object.
 - **Modern UI first:** read `ui-modern.md` and `components.md`. In DESIGN.md name one composition recipe (R1–R7)
   and 0–2 approved treatments. Start section markup from `assets/sections/` (adapt; don't ship empty scaffolds).
   Anti-slop still wins — modern ≠ purple glow or fake proof.
+- **Product truth first when the site has counts, tools, plans, or auth:** one data module for numbers/status;
+  meta matches the page; logged-in vs logged-out CTAs; full names or safe fallbacks; nav sized to working routes
+  (`references/product-truth.md`).
 - Start tokens from `assets/tokens.css`; motion from `assets/motion.css` + `assets/motion.js` (vanilla, no build
   step, reduced-motion safe; keep only the patterns you use). Read only the references you need:
-  `craft.md` (quality bar, always) · `ui-modern.md` · `components.md` · `copy.md` · `visuals.md` ·
-  `typography.md` (incl. Bangla) · `color-tokens.md` · `layout-spacing.md` · `motion.md` · `feature-demos.md` ·
-  `a11y-perf-seo.md`.
-- Build every interactive state (hover, focus-visible, press) and the signature motion as part of the page, not
-  as a later pass. Content is visible without JavaScript; the H1 is never hidden or typed out.
+  `craft.md` (quality bar, always) · `ui-modern.md` · `components.md` · `copy.md` · `copy-tells.md` ·
+  `product-truth.md` · `visuals.md` · `typography.md` (incl. Bangla) · `color-tokens.md` · `layout-spacing.md` ·
+  `motion.md` · `feature-demos.md` · `a11y-perf-seo.md`.
+- Build every interactive state (hover, focus-visible, press) plus empty/loading/error where the UI needs them.
+  Content is visible without JavaScript; the H1 is never hidden or typed out; scroll reveals never leave opacity 0.
 - Homepage first. Pause and show it (screenshot) before building the other pages.
 - **Words first** (`copy.md`): diagnose A/B/C (keep a real voice) → positioning → buyer's words → H1/sub/CTA →
   sections → microcopy. Check against `copy-tells.md`. Declined claims name the evidence that would unlock them.
@@ -187,6 +190,7 @@ help with visual polish if the user wants, but BRIEF.md and the facts rule still
 | Modern UI recipes, approved treatments | `references/ui-modern.md`, `references/components.md`, `assets/sections/` |
 | What looks AI-made: BAN/CAP tiers with fixes, lint ids | `references/slop-tells.md` |
 | Real sites to steer by, what to take from each | `references/reference-sites.md` |
+| Counts, auth CTAs, names, nav size, UI states | `references/product-truth.md` |
 | Copy tells and rewrites (contrast frames, negation runs, default cast…) | `references/copy-tells.md` |
 | SEO copy: intent per page type, keyword placement, templates, scaled-content rules | `references/seo-copy.md` |
 | Screenshot critique loop, gate, waivers | `references/self-critique.md`, `scripts/critique.mjs` |

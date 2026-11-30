@@ -4,6 +4,13 @@ All notable changes to this skill. Format based on [Keep a Changelog](https://ke
 versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- `references/product-truth.md` wired into `SKILL.md` Step 5 and the reference map (one data source, auth CTAs, nav size, states).
+### Changed
+- `copy-tells.md`: explicit three-beat slogan row; `reference-sites.md`: pattern-class table (ledger, pricing, calm trust).
+- `qa-checklist.md`: product-truth failure checks.
+### Removed
+- Duplicate orphans `references/banned-phrases.md` and `references/feel-references.md` (folded into `copy-tells.md` / `reference-sites.md`).
 
 ## [2.0.0] - 2026-11-30
 Why: a site built with v1.x was publicly called out as AI-generated. v1 removed the first-wave tells (purple glow,

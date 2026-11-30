@@ -24,6 +24,7 @@ three in one screen reads as "a model wrote this". Fix the cluster first.
 | Self-answered question / colon reveal [self-answered] | "The result? 3x faster." / "Here's the thing:" | Just say it: "Reports that took a day now take an hour" plus the real customer and date (shape only; use your own case) |
 | ", ensuring / enabling / allowing…" tails [ing-tails] | "We sync your data, ensuring nothing is lost." | End at the claim, or make it a second sentence with a fact |
 | Fragment headings [fragment-headings] | "Fast. Simple. Secure." / "Build. Ship. Repeat." | Plain sentence headings that name what the section holds. One fragment line per page at most |
+| Three-beat slogans [three-beat] | "Ship faster. Sleep better." / "Three steps. The same for every tool." | One concrete sentence, or short line + one longer explanatory sentence — not three equal punches |
 | Template headings [template-headings] | "How It Works", "Why Choose Us", "Everything you need. Nothing you don't." | Name the content: "From photo to filed receipt in three steps" |
 | Title Case Every Heading [title-case] | "Powerful Features For Modern Teams" | Sentence case, unless it's the house style |
 | Em-dash cadence [em-dash-cadence] | an em dash in every second sentence | Commas, colons, full stops |

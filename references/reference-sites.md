@@ -48,6 +48,18 @@ user gave references, those come first.
 | emilkowal.ski | A present-tense "Today" status line; one course banner as the only CTA |
 | rauno.me | A sentence as identity; one playful signature object |
 
+## Pattern classes (when no named site fits)
+Steal the **decision**, not a look. Pair with a real row above when you can.
+
+| Pattern | Take | Leave |
+|---|---|---|
+| Product-first hero (Linear-class) | One promise + one CTA + large real UI; proof after attention | Dark theme by default; scroll theatre when the UI is ugly |
+| Dev clarity (Resend-class) | Category + buyer in a few words; code or docs beside signup | Serif-on-black as costume for non-dev products |
+| Objection-first (Clerk-class) | Headline corrects the buyer's assumption; show a real flow | Looping diagrams that don't match a real route |
+| Editorial / ledger (founder & small tools) | Type + space hierarchy; featured item + quiet list; omit empty nav | Nine equal tiles; "coming soon" sidebars |
+| Comparison-table pricing | Feature diffs people care about; one recommended plan; FAQ beside billing | Three identical cards that only change the price |
+| Calm trust (fintech / health / B2B) | Tinted neutrals, one accent, written empty/error states | Neon accents; stock handshake photos as "trust" |
+
 ## How to use a reference without copying it
 1. Write the quality in one line: "Linear: one huge real product window directly under a plain H1."
 2. Apply it with this product's own subject (`direction.md` §2a): its screen, its scene, its words.
