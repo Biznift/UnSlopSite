@@ -7,13 +7,17 @@
 | `briefs.json` | End-to-end builds/redesigns/reviews to compare **with vs without** the skill |
 | `rubric.md` | AI-look, Quality and Intake scores |
 | `dry-runs.md` | Two simulated non-coder intakes (Bangla new build, English redesign) and the gaps they fixed |
-| `fixtures/` | Sample pages for testing the scripts: `slop/` (many tells), `motion-slop/` (AI motion slop), `good/`, `good-bn/` (Bangla), `old-site/` (redesign audit) |
+| `fixtures/` | Sample pages for testing the scripts: `slop/` (many tells), `motion-slop/` (AI motion slop), `second-wave/` (the 2026 "tasteful" template: cream + serif + terracotta, pill nav, card kit, copy tells), `good/`, `good-bn/` (Bangla), `old-site/` (redesign audit) |
 
 ## Script self-test
 ```bash
 npm i -D playwright && npx playwright install chromium     # once
 node scripts/lint-slop.mjs evals/fixtures/slop     # expect HIGH, ~8 flags, 1 placeholder
 node scripts/lint-slop.mjs evals/fixtures/motion-slop  # expect HIGH; reveal-everything, preloader, hero-motion, no-reduced-motion
+node scripts/lint-slop.mjs evals/fixtures/second-wave  # expect HIGH, 20+ distinct tells; meta-dot-chrome, card-kit, contrast-frame, default-cast
+node scripts/lint-slop.mjs evals/fixtures/slop --static # expect HIGH without a browser
+node scripts/lint-slop.mjs evals/fixtures/good --strict # expect LOW, 0 tells, exit 0
+node scripts/critique.mjs evals/fixtures/second-wave    # writes .unslopsite/critique.md + round-1 screenshots
 node scripts/lint-slop.mjs evals/fixtures/good     # expect LOW, no flags
 node scripts/lint-slop.mjs evals/fixtures/good-bn  # expect LOW; Bangla checks pass
 node scripts/shoot.mjs evals/fixtures/good evals/fixtures/good-bn --out .unslopsite/shots

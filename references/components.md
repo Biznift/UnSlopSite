@@ -47,7 +47,7 @@ The default treatment for screenshots and HTML mocks.
 - Outer: `border: 1px solid var(--border)`, `border-radius` ~12–16px, soft two-layer tinted shadow (`craft.md` §5).
 - Title bar: 36–40px; optional traffic lights (decorative, `aria-hidden`); app label in `--muted`.
 - Inner: `--surface` or product bg; overflow hidden; fixed aspect-ratio to stop CLS.
-- Label below or on-frame: "Example data" / "Illustration · sample data" when not a live authenticated view.
+- Label below or on-frame: "Example data" / "Illustration with sample data" when not a live authenticated view.
 - **Don't:** heavy 3D perspective, blur behind the whole frame, fake OS wallpaper, unreadable full dashboards.
 
 ## 5. Hero (wire to `ui-modern.md` recipes)

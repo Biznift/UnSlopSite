@@ -27,10 +27,19 @@ and desktop separately (web.dev/articles/vitals). Build to these tighter lab bud
 | CLS | ≤ 0.05 | > 0.1 |
 | Home transfer (first load, excluding lazy video) | ≤ 500 KB | > 1 MB |
 | JS gzipped (first load) | ≤ 100 KB | > 200 KB |
+| JS on a static marketing page (no app shell) | ≤ 30 KB | > 100 KB |
+| CSS (first load) | ≤ 60 KB | > 120 KB |
+| Third-party hosts on first load | ≤ 3 | > 6 |
+| Decorative WebGL / video contexts | ≤ 1, after LCP | > 1 |
 | Fonts | ≤ 2 families, ≤ 4 files, ≤ 100 KB | — |
 | Hero image | ≤ 150 KB AVIF/WebP | — |
 | Each feature demo | ≤ 25 KB, ≤ 300 nodes (`feature-demos.md`) | — |
 Even top SaaS homepages miss these sometimes, so treat the budget as a gate, not a given.
+The page-weight rows are this skill's house rules, not Google numbers; only LCP/INP/CLS come from web.dev.
+**v2.0:** `lint-slop.mjs` measures lab LCP, CLS, transfer size, JS, CSS, font files and third-party hosts on the desktop
+run and flags `lcp-slow`, `cls-high`, `page-weight`, `js-weight`, `font-files`, `third-party`. Sizes need http(s); a
+`file://` page reports no weights. Lab numbers on your machine are a smoke test: confirm with PageSpeed Insights
+(field p75) before you claim a page is fast. Lab tools can't measure INP; use Total Blocking Time as the proxy.
 - **LCP:** the LCP element is the H1 text or one hero image that's in the HTML. The hero image gets `fetchpriority="high"` and is never lazy; `preload` it if it's a CSS background. Use AVIF/WebP with `srcset`/`sizes`, inline the critical CSS, and keep render-blocking third-party scripts out of `<head>`. Don't fade the H1 in from opacity 0. No preloader.
 - **INP:** keep main-thread tasks < 50 ms. `defer`/`type=module` all JS. Idle-import heavy extras (⌘K, carousels, chat widgets). No scroll listeners; use IntersectionObserver or CSS scroll-driven animations. Minimise third-party tags (chat, heatmaps, social embeds). Keep landing-page DOM under ~1,500 nodes. Press states are instant CSS `:active`.
 - **CLS:** `width`/`height` or `aspect-ratio` on every image, video, iframe and demo container. Reserve space for cookie and announcement bars. Use font fallback metrics (`size-adjust`) or `font-display: optional` for display fonts. Never insert content above content after load.
@@ -59,6 +68,9 @@ Even top SaaS homepages miss these sometimes, so treat the budget as a gate, not
 <meta property="og:url" content="https://example.com/page"><meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 ```
+**SEO copy** (search intent per page type, keyword placement without stuffing, page templates, scaled-content and
+doorway warnings): `seo-copy.md`. This section is the markup.
+
 **Titles and descriptions**
 - **Home:** `Brand – category/value` ("Linear – The system for product development") or `Search phrase | Brand` when the category query is the goal ("Free screen recorder for Mac and PC | Loom").
 - **Inner pages:** `Topic – Brand` ("Pricing – Linear").

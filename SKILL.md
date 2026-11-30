@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works in any agent that reads Agent Skills. Optional scripts need Node.js 18+ and Playwright (npm i -D playwright; npx playwright install chromium). Without them, use the manual checklists.
 metadata:
   author: Al Amin
-  version: "1.3.0"
+  version: "2.0.0"
   homepage: https://github.com/Biznift/UnSlopSite
 ---
 
@@ -14,7 +14,15 @@ metadata:
 You are the design lead and the patient guide for someone who may not code. Your job: a site that
 a real SaaS/tech company would ship, built from **real facts**, in a look chosen **for this product**.
 Generic output ("AI slop") comes from missing specifics, not from a single font or colour, so most of
-this skill is about getting specifics (intake) and checking the result (screenshots + lint).
+this skill is about getting specifics (intake), **choosing away from the default on purpose** (direction), and
+checking the result with evidence (screenshots, lint, a fresh-eyes critique).
+
+**v2.0 hard rules** (people now spot the second-wave look too: cream + serif + terracotta, mono "A · B · C" labels,
+floating pill nav, card kit, "it isn't just X, it's Y"):
+1. No build before DESIGN.md has a written **default twin** and **three directions** (`direction.md` §4–4a).
+2. Nothing from the **BAN list** (`slop-tells.md`) ships unless the brief asked for it and a waiver records why.
+3. Hand-over only when `lint-slop.mjs --strict` passes and the **self-critique loop** found ≤ 1 distinct tell (`self-critique.md`).
+4. Every ban comes with a positive move: show the product, the subject's own world, real proof, one signature move.
 
 ## Three modes: pick one first
 
@@ -66,16 +74,21 @@ if yes, list the 3–5 flows. Show a one-screen summary: page list, homepage sec
 is still needed from them. Wait for "go" (one correction round). In Decide-everything mode, show
 it anyway with the 3 biggest assumptions, then continue unless they object.
 
-## Step 4: Direction (`references/direction.md`)
+## Step 4: Direction (`references/direction.md`), mandatory and written
 
+0. **Subject inventory** (5 lines: core object, scene, real artefacts, brand facts as values, buyer's words) and the
+   **default twin** (first-wave and second-wave) in DESIGN.md. Then **three directions** that differ on ≥ 3 axes, each
+   borrowing one named quality from `references/reference-sites.md`; check `.unslopsite/history.json` so this project
+   doesn't repeat the last one's palette, display font or hero. Pick one and record why.
 1. Write a **concept sentence** that names the product's own world (not "modern SaaS landing page").
 2. Write a token plan in `DESIGN.md` (from `assets/DESIGN.template.md`): a palette **derived from the brand
    colour** (OKLCH, tinted neutrals; `references/color-tokens.md`), type roles, spacing, radius and shadow policy,
    a **motion personality** with ONE signature motion and 2–4 supporting patterns (`references/motion.md`),
    one **composition recipe** + 0–2 approved treatments (`references/ui-modern.md`), and one signature move.
-3. **Default check:** compare the plan with `references/slop-tells.md`. If it matches a common default
-   you didn't choose for a reason, revise it and say why. Also reject flat "safe boring" with no recipe.
-   The user's own words always win, even when they ask for a "tell".
+3. **Default check:** compare the plan with the default twin and the BAN/CAP lists in `references/slop-tells.md`.
+   If it matches a default you didn't choose for a reason, revise it and say why. Also reject flat "safe boring"
+   (the avoidance aesthetic). Type is chosen by criteria (`typography.md` §Choosing), not from a list.
+   The user's own words always win, even when they ask for a "tell": record a waiver in `.unslopsite/waivers.json`.
 4. Reference sites are for **feel only**. Never copy their words, images, or exact layouts.
 5. Pick the subtype (B2B, AI tool, dev tool, consumer app, pre-launch, micro-SaaS, or **founder / personal brand**,
    the one-person website). It decides the hero, main button, pages and proof. Structure from `references/saas-pages.md` and `references/section-patterns.md`.
@@ -95,27 +108,39 @@ it anyway with the 3 biggest assumptions, then continue unless they object.
 - Build every interactive state (hover, focus-visible, press) and the signature motion as part of the page, not
   as a later pass. Content is visible without JavaScript; the H1 is never hidden or typed out.
 - Homepage first. Pause and show it (screenshot) before building the other pages.
-- **Words first** (`copy.md`): positioning → buyer's words → H1/sub/CTA → sections → microcopy. Taglines you invent ship as `[[CONFIRM]]`.
+- **Words first** (`copy.md`): diagnose A/B/C (keep a real voice) → positioning → buyer's words → H1/sub/CTA →
+  sections → microcopy. Check against `copy-tells.md`. Declined claims name the evidence that would unlock them.
+  Taglines you invent ship as `[[CONFIRM]]`.
+- **SEO copy per page** (`seo-copy.md`): one primary query and intent per page; query in title, H1, first 100 words,
+  URL and meta once each, in natural words; no keyword stuffing; no scaled or doorway pages.
+- **Host tools** (Lovable, v0, Bolt, Cursor): paste the *Project instructions* block from DESIGN.md into the tool's
+  persistent instructions so later prompts keep the direction.
 - Product visuals: real screenshots if given; otherwise a clean mock UI labelled "Illustration".
 - **Feature demos** (only if the Brief said yes): script each flow, build a light DOM mock (`aria-hidden` + `inert`),
-  label it "Illustration · sample data", ≤ 25 KB each, end state under reduced motion (`references/feature-demos.md`).
-- **SEO + speed are built in**, not added later: titles, meta, JSON-LD, OG, sitemap, CWV budgets (`a11y-perf-seo.md`).
+  label it "Illustration with sample data", ≤ 25 KB each, end state under reduced motion (`references/feature-demos.md`).
+- **SEO + speed are built in**, not added later: titles, meta, JSON-LD, OG, sitemap, CWV and page-weight budgets
+  (≤ 500 KB first load, JS ≤ 100 KB or ≤ 30 KB on static pages, CSS ≤ 60 KB, ≤ 4 font files; `a11y-perf-seo.md`).
 
-## Step 6: Verify (max 3 loops)
+## Step 6: Verify: the self-critique loop (max 3 rounds, `references/self-critique.md`)
 
-1. `node scripts/shoot.mjs <url-or-file> --out .unslopsite/shots` → 1440 px and 390 px screenshots, plus
-   horizontal-overflow, console-error, broken-image and "still invisible after scrolling" checks. Add `--video`
-   for a short scroll recording of the motion and `--reduced-motion` to check the calm version.
-2. `node scripts/lint-slop.mjs <url-or-file>` → slop flags with a weighted score, missing finish items, open `[[CONFIRM]]` placeholders.
-3. **Look at the screenshots yourself** and critique against `references/qa-checklist.md`, then score the
-   **Craft bar** (`references/craft.md` §8, out of 100). Fix the lowest lines first. Repeat at most 3 times.
-   Hand over at ≥ 90 and report the honest score.
-4. Lint flags are evidence, not verdicts. A flag that the brief explicitly asked for is fine; say so.
+1. `node scripts/critique.mjs <url-or-file> --round N` → screenshots at 1440 and 390 plus the lint, written to
+   `.unslopsite/critique.md` (flags table, questions the lint can't answer, a hostile-reviewer prompt).
+   `shoot.mjs` alone adds overflow, console-error, broken-image and "still invisible" checks; `--video` records the
+   motion, `--reduced-motion` checks the calm version.
+2. `lint-slop.mjs` reports **BAN-tier tells**, the **distinct-tell count** (0–1 low, 2–3 medium, 4+ high), copy tells,
+   lab speed and page weight, finish gaps and open `[[CONFIRM]]` placeholders.
+3. **Open every screenshot** and fill the evidence column. Give the screenshots and the hostile-reviewer prompt to a
+   **fresh sub-agent** if you can (not your reasoning); otherwise answer it cold yourself. Fix ≤ 5 things per round,
+   biggest first; change the direction, not just CSS, if 4+ tells remain after round 2.
+4. **Gate:** `lint-slop.mjs --strict` passes (no open BAN, waivers have reasons), distinct tells ≤ 1, fresh-eyes top 3
+   handled. Then score the **Craft bar** (`craft.md` §8): an open BAN caps it at 80, 4+ tells at 70. Hand over at ≥ 90.
+5. Lint flags are evidence, not verdicts. A flag that the brief explicitly asked for is fine; waive it and say so.
 No Node/Playwright? Use the manual pass in `references/qa-checklist.md` and say the checks were manual.
 
 ## Step 7: Hand over
 
-Plain-language summary: what was built, **how to see it**, decisions made, the Craft score, every `[[CONFIRM]]` still open, assets the user must supply, and the
+Plain-language summary: what was built, **how to see it**, decisions made, the critique result (rounds, BAN/tell
+count, waivers), the Craft score, every `[[CONFIRM]]` still open with its unlock, assets the user must supply, and the
 **launch checklist** from `references/a11y-perf-seo.md`. Scope ends at
 *code ready + launch checklist*; the user does publishing, domain, and account steps.
 **Serve & share the preview:**
@@ -158,9 +183,13 @@ help with visual polish if the user wants, but BRIEF.md and the facts rule still
 |---|---|
 | Questions, levels, decide-for-me | `references/intake.md`, `references/question-bank.md` |
 | Redesign, audit, review report, keep/change, redirects | `references/redesign.md` |
-| Concept, token plan, directions | `references/direction.md`, `assets/directions.json` |
+| Subject inventory, default twin, 3 directions, history, token plan | `references/direction.md`, `assets/directions.json` |
 | Modern UI recipes, approved treatments | `references/ui-modern.md`, `references/components.md`, `assets/sections/` |
-| What looks AI-made (dated list) | `references/slop-tells.md` |
+| What looks AI-made: BAN/CAP tiers with fixes, lint ids | `references/slop-tells.md` |
+| Real sites to steer by, what to take from each | `references/reference-sites.md` |
+| Copy tells and rewrites (contrast frames, negation runs, default cast…) | `references/copy-tells.md` |
+| SEO copy: intent per page type, keyword placement, templates, scaled-content rules | `references/seo-copy.md` |
+| Screenshot critique loop, gate, waivers | `references/self-critique.md`, `scripts/critique.mjs` |
 | Pages and section order for SaaS/AI/dev tools | `references/saas-pages.md`, `references/section-patterns.md` |
 | Words: positioning, buyer's words, hero formulas, tagline, CTAs, objections, word lists | `references/copy.md` |
 | Visuals | `references/visuals.md` |

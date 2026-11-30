@@ -76,6 +76,9 @@ p { max-width: var(--measure); text-wrap: pretty; }
 img, svg, video { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-underline-offset: 0.2em; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+/* Themed browser surfaces (craft.md §3): generators leave these at defaults. */
+::selection { background: color-mix(in oklch, var(--accent) 22%, transparent); color: var(--text); }
+input, textarea, select { caret-color: var(--accent); accent-color: var(--accent); }
 .container { width: min(100% - 2 * var(--space-5), var(--container)); margin-inline: auto; }
 .section { padding-block: var(--section-pad); }
 .btn {

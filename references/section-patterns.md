@@ -52,7 +52,7 @@ deep-dive with diagram. Prefer `feature-chapter.html` over equal cards.
 
 ## Demo / interactive
 Embedded short video (with captions + poster), sandbox, or "try it in your browser". Caption what to look at; static fallback.
-**Animated product-UI card (P1)** is the default when the content warrants it (`feature-demos.md`: real flows from the codebase, 3–5 per page, one per section, labelled "Illustration · sample data"): HTML mock performing the real workflow once in view, with a Pause control and an end state under reduced motion.
+**Animated product-UI card (P1)** is the default when the content warrants it (`feature-demos.md`: real flows from the codebase, 3–5 per page, one per section, labelled "Illustration with sample data"): HTML mock performing the real workflow once in view, with a Pause control and an end state under reduced motion.
 **Tabs (P5)** for 2–4 use cases; **sticky story (P6)** for a 3–5 step workflow.
 
 ## Use cases / audience

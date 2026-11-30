@@ -1,7 +1,7 @@
 {
   "name": "unslopsite",
-  "version": "1.3.0",
-  "description": "Builds, redesigns and reviews SaaS, AI-tool, tech and founder websites so they look professionally designed and modern, not like generic AI output or flat templates. One-shot plain-language intake for non-coders (English and Bangla), modern UI recipes, brand-derived colour, purposeful motion, real-feature demos, conversion copy, SEO and speed budgets, a 100-point craft bar, honest content, screenshot and lint checks.",
+  "version": "2.0.0",
+  "description": "Builds, redesigns and reviews SaaS, AI-tool, tech and founder websites so they look professionally designed and modern, not like generic AI output or flat templates. One-shot plain-language intake for non-coders (English and Bangla), modern UI recipes, brand-derived colour, purposeful motion, real-feature demos, conversion copy, SEO and speed budgets, a 100-point craft bar, honest content, a mandatory distinctive-direction step, BAN/CAP slop tiers, SEO copy by page type, page-weight budgets, a screenshot self-critique loop and a second-wave slop linter.",
   "author": {
     "name": "Al Amin"
   },

@@ -58,7 +58,7 @@ steps:
   - {t: 2.7, do: click,  target: "Create link"}
   - {t: 2.9, do: result, text: "Link created"}            # the app's real success text
   - {t: 3.2, do: insert, row: {short: "acme.link/launch", clicks: 0}}
-label: "Illustration · sample data"
+label: "Illustration with sample data"
 ```
 Rules:
 - ≤ 8 steps and ≤ 6 s per loop, with one focal change at a time.
@@ -73,7 +73,7 @@ Rules:
   - Put the meaning in **visible text next to it** (the H2/H3 and body describe the flow), so it is accessible and crawlable.
   - Shortcuts go in `<kbd>`.
   - Tabs that switch flows are real `<button role="tab">` elements **outside** the hidden mock.
-- **The label** "Illustration · sample data" (Bangla: "উদাহরণ · নমুনা ডেটা") sits small and visible under or on the mock. `lint-slop.mjs` checks for it.
+- **The label** "Illustration with sample data" (Bangla: "উদাহরণ, নমুনা ডেটা") sits small and visible under or on the mock. `lint-slop.mjs` checks for it.
 - **Sample data:**
   - Fictional, realistic and consistent across sections ("Acme", "Northwind").
   - No real brands, people or logos unless they are real customers who agreed.
@@ -123,7 +123,7 @@ Rules:
 1. Gate decision written in BRIEF.md.
 2. Feature inventory with sources; uncertain items confirmed.
 3. 3–5 flows scored and scripted; each maps to a section H2.
-4. Mock: product tokens, `aria-hidden` + `inert`, visible explaining text, "Illustration · sample data" label.
+4. Mock: product tokens, `aria-hidden` + `inert`, visible explaining text, "Illustration with sample data" label.
 5. Motion: tokens, transform/opacity, ≤ 6 s, pauses (off-screen, hidden tab, hover) plus a Pause button.
 6. Reduced motion and no-JS show the end state.
 7. ≤ 25 KB each, not the LCP element, CLS 0, readable at 390 px.

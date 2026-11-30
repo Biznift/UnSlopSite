@@ -4,6 +4,31 @@
 Order of work: positioning → buyer's words → message hierarchy → H1/sub/CTA → sections → microcopy. Get the
 user's OK on H1 + sub + CTA before designing.
 
+## 0. Diagnose before you write (v2.0)
+Pick one case first (from marketingskills `copywriting` 2.3.6, in our words):
+- **A. Blank or slop:** no copy yet, or copy that fails §3 everywhere. Write from §1 positioning and §2 buyer's words.
+- **B. Real voice exists:** the founder's own words, an old site, a README with personality. **Keep the voice**; fix only
+  clarity, proof and order. Redesigns are often B: rewriting a real voice into "clean SaaS" is how a site starts to
+  sound generated.
+- **C. Point edit:** the user asked for one line or one section. Change only that; leave the rest alone.
+
+**The formula behind every section** (Julian Shapiro, *Landing Page Copywriting*, julian.com/guide/startup/landing-pages):
+"Purchase Rate = Desire - (Labor + Confusion)". Raise desire with a specific claim, cut labour (fewer steps, a working
+demo, a clear price) and cut confusion (say what it is). His header litmus: "If the visitor reads only this text on
+your page, will they know exactly what you sell?" The hook is a bold specific claim, or an answer to the main
+objection. The subhead says how it works or which features make the claim believable. Features tie back to the hero
+promise, each with a picture of the product ("For software, avoid useless abstract imagery").
+
+**Work method for any block:**
+1. **Gate** each line with the three questions in §3 (picture it? prove it false? only us?).
+2. **Decompose and lock:** split the block into its claims, fix the facts (number, source, noun) first, lock them, then
+   write the sentence around them. Facts never change during polishing.
+3. **Ration the punch:** "A page gets one or two punchy moments." The H1 and maybe one section line. Everything else is
+   plain, complete sentences. Fragment drumbeats ("Fast. Simple. Secure.") on every heading are the tell.
+4. **Leave it alone** when a line already passes; polishing good lines into slogans is how voice dies.
+5. **Read the copy tells** (`copy-tells.md`) and run `lint-slop.mjs`; it flags contrast frames, negation runs, virtue
+   words, stock lines and the default cast.
+
 ## 1. Positioning (write first, keep in BRIEF.md)
 Fill five blanks **in this order**, because each depends on the one before (April Dunford's method, in our words):
 1. **Alternative:** what the buyer does today without you (a spreadsheet, WhatsApp + Excel, an agency, a competitor, nothing).
@@ -100,8 +125,13 @@ lock-in (cancel anytime, export, open source) · "is this for me?" (who it's not
 demo without signup, sandbox, money-back guarantee (only if real).
 
 ## 11. Proof and honesty
+- **Declines name their unlock** (marketingskills: "Claims Must Be Supportable — and Declines Must Name Their Unlock").
+  When you drop or placeholder a claim, say what evidence would allow it: `[[CONFIRM: "cuts invoice chasing by half" needs
+  before/after numbers from 3+ customers, or a dated case study]]`. The user gets an action list, not a vague no.
+- Fake or AI-written testimonials and reviews are illegal in the US under the FTC rule 16 CFR Part 465 (in force since
+  2024-10-21), as are fake follower or view counts. Real, attributed, verbatim, or none.
 - Never invent customers, ratings, logos, awards, "as seen in", user counts, partnerships, certifications or quotes.
-- Label anything not real: "Illustration · sample data", "Concept".
+- Label anything not real: "Illustration with sample data", "Concept".
 - Say limits next to claims ("Windows only for now"). Say what happens to data. Show prices.
 - Claims from the user's docs without evidence → ask: "Can I show '10,000 teams'? Where does the number come from?"
 - Honest states are proof too: "Beta", "Sold", "Shut down", "$0/mo" make the real numbers believable.
@@ -115,7 +145,8 @@ demo without signup, sandbox, money-back guarantee (only if real).
 **Words that work, when they're true:**
 - Concrete job verbs: send, book, deploy, ship, fix, track, invoice, sync, record, route, import.
 - Time/size anchors: "in 10 minutes", "in a weekend", "to millions".
-- Contrast frames: "X, not Y" ("Take shortcuts, not detours." Raycast) and "without X".
+- Contrast frames: "X, not Y" ("Take shortcuts, not detours." Raycast) and "without X". **Once per page** at most; the
+  "It's not just X, it's Y" version is a copy tell (`copy-tells.md`).
 - "your" + a concrete noun.
 - Plain category nouns.
 - Honest scope: "beta", "early access", "limited availability".
@@ -157,6 +188,10 @@ More in `typography.md`.
 - No lorem ipsum or template text. © year current.
 
 ## 18. Self-review (before showing the user)
+0. **Julian's reviewer questions** (ask a fresh reader or sub-agent, with the page only): Conversion (would you sign up,
+   and what stopped you?), Interest (where did you get bored?), Clarity (what confused you?), Expansion (what did you want
+   to know more about?), Brevity (what could be cut?), Disbelief ("What triggered your 'Untrue! That's scammy sales
+   speak!' reflex?"). Fix the Disbelief answers first.
 1. Positioning blanks filled. H1 passes the 5-second test, the 3 tests and the swap test. Sub covers what/who/how/without.
 2. One primary CTA per screen; its risk reducer is true.
 3. Every number, logo and quote is real or `[[CONFIRM]]`. Each section has one job. FAQ covers the objections in §10.

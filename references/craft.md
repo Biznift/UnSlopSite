@@ -34,6 +34,11 @@ Most of these come from Rauno Freiberg's Web Interface Guidelines (interfaces.ra
 - [ ] Favicon, `theme-color`, OG image and a 404 page (multi-page) exist.
 - [ ] External links that leave the site show an ↗ and open in the same tab unless there's a reason. Outbound social links have `rel="me noopener"`.
 - [ ] Bangla: `lang="bn"` on the Bangla text, line-height 1.7–1.9, no letter-spacing (see typography.md).
+- [ ] **Browser surfaces themed** (v2.0; generators skip these, Impeccable craft-floor): `::selection`, `:focus-visible`,
+  `caret-color` and `accent-color` on forms, `color-scheme` (+ `<meta name="theme-color">`) matching the theme,
+  `text-wrap: balance` on headings, `text-underline-offset` on links, scrollbar colour on dark sites. The lint reports
+  missing ones as `unthemed-surfaces`.
+- [ ] Never `transition: all`; animate named properties (Vercel Web Interface Guidelines).
 
 ## 4. Interactive states (every control, all of them)
 | State | Button | Link | Card / row | Input | Tab |
@@ -66,7 +71,10 @@ See `saas-pages.md` → Founder subtype. Craft notes:
 - Writing is a list with dates. "Now" is a short dated paragraph. The timeline uses real years.
 
 ## 8. Craft bar: score out of 100
-Score each line honestly from screenshots, the lint output and a keyboard pass. **Hand over at ≥ 90.** At < 90, fix the lowest lines first (max 3 loops), then report the remaining gaps.
+Score each line honestly from screenshots, the lint output and a keyboard pass. **Hand over at ≥ 90.**
+**v2.0 gates on the score:** any open BAN-tier tell from `lint-slop.mjs` (not waived with a reason) caps the total at
+**80**, and 4+ distinct tells cap it at **70**, whatever the other lines say. v1.x let self-scored "92/100" pages ship
+with a recognisable template; the cap stops that. Score after the fresh-eyes critique (`self-critique.md`), not before. At < 90, fix the lowest lines first (max 3 loops), then report the remaining gaps.
 
 | # | Area | Points | Full marks when |
 |---|---|---|---|
@@ -79,7 +87,7 @@ Score each line honestly from screenshots, the lint output and a keyboard pass. 
 | 7 | Motion (purpose) | 10 | One signature moment that shows the product or person; 2–4 supporting patterns; ≥ 1/3 still; every motion has a named job; feature demos (if used) show real flows, one per section |
 | 8 | Motion (quality) | 5 | Tokens used; UI ≤ 300ms; ease-out; transform/opacity only; reduced-motion variant; loops pausable |
 | 9 | Interactive states | 7 | Every control has hover, focus-visible and press; cards and rows fully clickable; inline feedback |
-| 10 | Invisible details | 5 | ≥ 12 of the 16 items in §3 |
+| 10 | Invisible details | 5 | ≥ 14 of the 18 items in §3, browser surfaces themed |
 | 11 | Content truth and copy | 10 | Every claim real or marked `[[CONFIRM]]`; no invented proof; real links; H1/sub pass the copy tests (`copy.md` §18); demo data labelled sample |
 | 12 | Mobile 390 | 5 | No overflow; tap targets ≥ 24px (44 for primary); readable; demo adapts |
 | 13 | Performance, accessibility, SEO | 5 | Within the CWV budgets; no CLS; landmarks, alt, labels; works without JS; unique title/meta, true JSON-LD, OG image |

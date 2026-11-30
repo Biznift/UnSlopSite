@@ -1,6 +1,10 @@
-# Direction: concept → plan → default check
+# Direction: subject → default twin → three directions → plan (mandatory)
 
 Do this **before writing any page code**. Output goes in `DESIGN.md` (from `assets/DESIGN.template.md`).
+v2.0 makes §2a, §4 and §4a **mandatory and written**: a page built without a written default twin and three
+directions is the page people call AI-made. Why: models average what they have seen ("distributional convergence",
+Anthropic, *Improving frontend design through Skills*), and banning a look only moves you to the next default.
+The fix is to write the default down, then choose away from it on purpose.
 
 ## 1. Pick the subtype (decides hero, CTA, nav, pricing, proof)
 
@@ -26,6 +30,17 @@ One sentence that ties the look to **this product's world**, not to "modern SaaS
 Sources for the concept: the product's core object (invoice, call, map, deploy, lesson), its users' world
 (clinic, studio, classroom, terminal), the brand name, and the S1 reference sites (feel only).
 
+## 2a. Subject inventory (mandatory, 5 lines)
+
+Before any look, list what only this product has. Each line must be checkable in the brief or the product:
+1. **Core object** the user handles (invoice, deploy, lesson, shipment, patient file).
+2. **The scene** where it is used (shop counter at night, CI terminal, clinic front desk, phone on a bus).
+3. **Real artefacts** you can show (screens, outputs, code, photos, documents, numbers with a source).
+4. **Brand facts** as values: name, logo, colour as a hex value, typeface, mascot (or "none yet").
+5. **Words the buyer uses** for the problem (from reviews, support tickets, the founder's notes).
+
+If line 3 is empty, the hero becomes a labelled mock of line 1 in the scene of line 2, never decoration.
+
 ## 3. Token plan (write it, then build from it)
 
 - **Colour:** 4–6 named roles: `bg`, `surface`, `text`, `muted`, `accent`, optional `accent-2`/`signal`. One accent used with intent. See `color-tokens.md`.
@@ -41,11 +56,15 @@ Sources for the concept: the product's core object (invoice, call, map, deploy, 
 - **Signature move:** ONE memorable thing tied to the concept (e.g. a live status board hero, a hand-drawn margin note,
   a terminal that types the real install). Not three.
 
-## 4. Default check (the step that removes most slop)
+## 4. Default twin (mandatory; the step that removes most slop)
 
-Write: *"The default I'd produce for any similar product is: ___."* Then compare your plan with it and with
-`slop-tells.md`. For every match you didn't choose for a reason, change it and write why in DESIGN.md.
-Typical swaps:
+Write the **default twin** in DESIGN.md: *"The page any AI tool would make for this prompt is: [layout], [palette],
+[fonts], [hero visual], [section order], [H1]."* Be concrete: "centred H1 with an italic accent word, pill badge,
+violet button + ghost button, glow orb, logo strip, 6 icon cards, 3 testimonials, pricing, FAQ, Inter".
+Also write the **second-wave twin**: "cream #F4F1EA, Instrument Serif headlines, terracotta accent, mono meta labels,
+hairline rules, numbered sections". Your plan must differ from **both** on at least 4 of: layout, palette, type,
+hero subject, section order, surface/shape, motion, voice. Then compare with `slop-tells.md` (BAN list); for every
+match you didn't choose for a reason, change it and write why. Typical swaps:
 
 | If your plan has… | Try instead |
 |---|---|
@@ -61,7 +80,22 @@ Typical swaps:
 | Tailwind blue / teal-on-dark / neon-on-black / cream+terracotta "by default" | Palette derived from the brand colour in OKLCH with tinted neutrals (`color-tokens.md` §2) |
 | Founder site as a SaaS landing page (feature grid, pricing) | Identity → building ledger → journey → writing → contact (`saas-pages.md` §Founder) |
 
-**Override rule:** the user's explicit words win. If they ask for dark + purple, do it well and note it.
+**Override rule:** the user's explicit words win. If they ask for dark + purple, do it well, note it in DESIGN.md and
+add a waiver with the reason to `.unslopsite/waivers.json` so the lint reports it as a choice, not a tell.
+
+## 4a. Three directions, then pick one (mandatory)
+
+Write three short directions (4 lines each: concept sentence, palette, type, hero + signature move). They must differ
+from each other on **at least 3 axes** (layout, palette, type, hero subject, density, shape, motion, voice), and each
+must name the real reference site it borrows a quality from (`reference-sites.md`). Pick one and say why in one line
+(fit to subject, buyer, proof available). In Guided/Detailed mode show all three to the user (§6); otherwise pick and
+record. Three variations of the same template (same layout, different colours) do not count.
+
+**Cross-project history:** read `.unslopsite/history.json` in the project and, when present, `~/.unslopsite/history.json`
+(the agent's own record of earlier projects). Reject a direction that repeats the last project's palette family,
+display font, or hero model. After choosing, append:
+`{"date": "2026-11-30", "project": "name", "direction": "data-instrument", "accent": "#0F6E5C", "display": "font", "body": "font", "hero": "product crop"}`.
+If you can't write to the home folder, keep it in the project only and say so.
 
 ## 5. Directions (starting points, not templates)
 
@@ -70,12 +104,13 @@ friendly-tactile, data-instrument, bold-typographic, product-world-metaphor, bil
 launch-stage, calm-trust), each with "best for", palette and type approach, layout habits, signature-move ideas,
 a **motion personality** with its signature motion, and its own failure mode.
 Pick by subtype + audience + references. Then **make it specific** with the concept sentence.
-Don't reuse the same direction and palette you used for the previous project in this repo. Check DESIGN.md history.
+Don't reuse the same direction and palette you used for the previous project (history check in §4a).
 If the user gave reference sites, describe *what* you take from each (e.g. "Linear: the restraint, one product
-window, no decoration") and what you won't take.
+window, no decoration") and what you won't take. If they gave none, pick 2 from `reference-sites.md` by subtype.
 
 ## 6. Show it before building (Guided/Detailed)
 
-Two lines for the user: concept sentence + "light, warm white, one deep green accent, big product screenshot,
-plain bold headings". Ask "Sound right?" with options **Yes (recommended) · Bolder · Calmer · You decide**.
+Show the three directions from §4a as two lines each (concept sentence + "light, warm white, one deep green accent,
+big product screenshot, plain bold headings"), mark one *(recommended)*, and ask which, with **You decide** as an option.
+Add the default twin in one line so they see what you are steering away from.
 In Quick/Decide-everything mode, include it in the playback instead of asking.

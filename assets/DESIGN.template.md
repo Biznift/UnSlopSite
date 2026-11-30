@@ -1,6 +1,23 @@
 # Design plan
 > Written before building. Updated when the design changes. Keep the history at the bottom.
 
+## Subject inventory (direction.md §2a)
+Core object: … · Scene: … · Real artefacts: … · Brand facts (name, logo, hex, typeface): … · Buyer's words: …
+
+## Default twin (mandatory, direction.md §4)
+First-wave twin (what any AI tool would make): …
+Second-wave twin ("tasteful" default: cream/serif/terracotta, mono meta labels, hairlines): …
+My plan differs on (≥ 4 axes): …
+
+## Three directions (mandatory, direction.md §4a)
+| # | Concept sentence | Palette | Type | Hero + signature move | Borrowed quality (reference-sites.md) |
+|---|---|---|---|---|---|
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+Picked: … because …
+History check (`.unslopsite/history.json`): last project used … → this one differs in …
+
 ## Concept sentence
 …
 
@@ -47,11 +64,32 @@ What I changed and why:
 Tells kept on purpose (user asked / it carries meaning):
 - …
 
+## Waivers (`.unslopsite/waivers.json`)
+| Lint id | Reason from the brief/brand |
+|---|---|
+
+## Project instructions for a host tool (Lovable Knowledge, v0, Bolt, Cursor rules)
+Paste this block into the tool's persistent instructions so every later prompt keeps the direction:
+```
+Design system for <product>: concept "<concept sentence>".
+Colours (hex): bg … surface … text … muted … accent … (accent only on the primary button and 1–2 highlights).
+Type: display … (headings), body … ; mono only for code. Sentence case headings. Radius … ; shadows … .
+Layout: recipe …; product visual owns the first screen; sections vary in shape; no identical card grids.
+Never: purple/indigo unless listed above, gradient text, glow shadows, orbs/blobs, pill badge above the H1,
+uppercase eyebrow labels, coloured card stripes, 01/02/03 numbering, "A · B · C" meta labels, stat banners,
+emoji icons, fade-up on every section, invented testimonials/logos/numbers ([[CONFIRM: …]] instead),
+hype words (unlock, seamless, supercharge, revolutionize), "It's not X, it's Y", "Get Started"+"Learn More".
+```
+
 ## History
 | Date | Change | Why |
 |---|---|---|
 
-## Verify: Craft bar (references/craft.md §8)
+## Verify: critique rounds (references/self-critique.md)
+| Round | BAN open | Distinct tells | Fresh-eyes top issue | Fixed |
+|---|---|---|---|---|
+
+## Verify: Craft bar (references/craft.md §8; open BAN caps at 80, 4+ tells at 70)
 | Area | Score | Missing |
 |---|---|---|
 | Total | __/100 | |

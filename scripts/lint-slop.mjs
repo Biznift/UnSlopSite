@@ -8,10 +8,13 @@
 //   node scripts/lint-slop.mjs <url | file.html | folder> [--json] [--strict]
 //   node scripts/lint-slop.mjs <file.html | folder> --static     (no browser; source-text checks only)
 // Exit: 0 = ran (flags or not) · 1 = page failed to load · 3 = Playwright missing
-//       --strict: also exit 4 if open placeholders or a "high" AI-look level remain (useful before launch).
+//       --strict: also exit 4 if open placeholders, a "high" AI-look level, or any unwaived BAN-tier tell remain.
+// Waivers: .unslopsite/waivers.json  {"flag-id": "reason the brief asked for it"}  (in the cwd or the target folder).
+// v2.0: second-wave tells (scripts/_tells.mjs), copy tells, page-weight budgets, distinct-tell tier (Krebs: 4+ = high).
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadPlaywright, launch, toUrl, parseArgs, settle, INSTALL_HINT } from './_lib.mjs';
+import { BANS, copyTells, visualTellsInPage, scoreVisual, staticVisual, htmlParts, perfInPage, scorePerf, tellTier } from './_tells.mjs';
 
 const args = parseArgs(process.argv.slice(2), ['json', 'strict', 'static', 'help']);
 if (args.help || !args._.length) {
@@ -56,8 +59,6 @@ function staticLint(target) {
   else if (upperTracked >= 3) add('eyebrows', 1, `${upperTracked} uppercase letter-spaced labels. Fine up to 2.`);
   const gradText = count(/background-clip\s*:\s*text|bg-clip-text/gi);
   if (gradText) add('gradient-text', 1, `${gradText} gradient-clipped text rule(s). Fine once as a brand moment; not on headlines by default.`);
-  const purple = count(/#(7c3aed|8b5cf6|a855f7|9333ea|6d28d9|a78bfa|c084fc)|\b(purple|violet|fuchsia)-[4-7]00\b/gi);
-  if (purple >= 3) add('purple-default', 1, `${purple} purple/violet default palette uses (Tailwind-style). Check the colour came from the brand.`);
   const emoji = (visible.match(/\p{Extended_Pictographic}/gu) || []).filter(e => !/[©®™✓✔★☆\u2190-\u21FF\u2934\u2935\u27A1\u2B05-\u2B07]/.test(e)).length;
   if (emoji >= 3) add('emoji-icons', 1, `${emoji} emoji in page text. Use one icon set instead of emoji as icons.`);
   // Motion (source-level)
@@ -89,7 +90,9 @@ function staticLint(target) {
     const h1s = (html.match(/<h1[\s>]/gi) || []).length; if (h1s !== 1) finish.push(`${h1s} <h1> tags (want exactly 1 per page)`);
     const noAlt = (html.match(/<img(?![^>]*\balt=)[^>]*>/gi) || []).length; if (noAlt) finish.push(`${noAlt} <img> without alt`);
   }
-  return { mode: 'static', files: files.length, flags, filler: fill, placeholders, finish };
+  const parts = htmlParts(html || '');
+  for (const f of [...staticVisual(text), ...copyTells(visible, parts.headings, parts.buttons, parts.h1)]) if (!flags.some(x => x.id === f.id)) flags.push(f);
+  return { mode: 'static', files: files.length, flags, filler: fill, placeholders, finish, h1: parts.h1 };
 }
 
 // --------------------------------------------------------------------------------------------
@@ -369,7 +372,7 @@ function score(desk, phone, overflow) {
   if (!f.jsonLd) finish.push('no JSON-LD structured data (Organization/WebSite, or Person for a founder site)');
   if (/aggregateRating|"review"/i.test(f.jsonLd || '')) finish.push('JSON-LD has a rating/review: confirm it is real and visible on the page (never invent ratings)');
   const dm = d.demos || {};
-  if (dm.unlabelled) finish.push(`${dm.unlabelled} product mock(s) without a visible "Illustration · sample data" label nearby (feature-demos.md)`);
+  if (dm.unlabelled) finish.push(`${dm.unlabelled} product mock(s) without a visible "Illustration with sample data" label nearby (feature-demos.md)`);
   if (dm.focusableInside) finish.push(`${dm.focusableInside} aria-hidden mock(s) contain focusable elements: add inert`);
   if (f.year && +f.year < new Date().getFullYear()) finish.push(`footer year © ${f.year} looks stale`);
   if (overflow) finish.push(`phone layout scrolls sideways by ${overflow}px`);
@@ -400,6 +403,9 @@ async function browserLint(target) {
     const r = await page.evaluate(pageChecks, { FILLER, PLACEHOLDER_SRC: PLACEHOLDER_RE.source, PROOF_SRC: PROOF_RE.source });
     r.overflow = await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - innerWidth));
     r.h1HiddenAtStart = !!(early && (early.opacity < 0.05 || (r.h1 && early.len < r.h1.length * 0.5)));
+    r.v2 = await page.evaluate(visualTellsInPage).catch(() => null);
+    r.text = await page.evaluate(() => ({ body: document.body.innerText, headings: [...document.querySelectorAll('h1,h2,h3')].map(h => h.innerText), buttons: [...document.querySelectorAll('a,button')].map(b => b.innerText).filter(t => t && t.length < 40) })).catch(() => ({ body: '', headings: [], buttons: [] }));
+    if (!mobile) r.perf = await page.evaluate(perfInPage).catch(() => null);
     await ctx.close();
     return r;
   };
@@ -407,8 +413,25 @@ async function browserLint(target) {
     const desk = await run(1440, 900, false);
     const phone = await run(390, 844, true);
     const s = score(desk, phone, phone.overflow > 1 ? phone.overflow : 0);
-    return { mode: 'browser', url, ...s, placeholders: desk.placeholders, filler: desk.filler, h1: desk.h1, details: { desktop: desk, phone } };
+    const extra = [...(desk.v2 ? scoreVisual(desk.v2, phone.v2) : []), ...copyTells(desk.text.body, desk.text.headings, desk.text.buttons, desk.h1), ...scorePerf(desk.perf)];
+    for (const f of extra) {
+      if (s.flags.some(x => x.id === f.id)) continue;
+      if (f.id === 'aurora-blobs' && s.flags.some(x => x.id === 'orb')) continue;
+      if (f.id === 'h1-accent-phrase' && s.flags.some(x => x.id === 'default-stack')) f.weight = 1;
+      s.flags.push(f);
+    }
+    s.total = s.flags.reduce((a, f) => a + f.weight, 0);
+    s.level = s.total >= 8 ? 'high' : s.total >= 4 ? 'medium' : 'low';
+    const { text: _t1, ...deskOut } = desk; const { text: _t2, ...phoneOut } = phone;
+    return { mode: 'browser', url, ...s, perf: desk.perf, placeholders: desk.placeholders, filler: desk.filler, h1: desk.h1, details: { desktop: deskOut, phone: phoneOut } };
   } finally { await browser.close(); }
+}
+
+function loadWaivers(target) {
+  const dirs = [process.cwd()];
+  try { const p = path.resolve(target); dirs.push(fs.statSync(p).isDirectory() ? p : path.dirname(p)); } catch { /* url */ }
+  for (const d of dirs) { const f = path.join(d, '.unslopsite', 'waivers.json'); try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { /* none */ } }
+  return {};
 }
 
 let result;
@@ -419,10 +442,18 @@ try {
     result = { ...r, total, level: total >= 8 ? 'high' : total >= 4 ? 'medium' : 'low' };
   } else result = await browserLint(args._[0]);
 } catch (e) { console.error('Could not lint: ' + e.message.split('\n')[0]); process.exit(1); }
+const waivers = loadWaivers(args._[0]);
+for (const f of result.flags) if (waivers[f.id] && f.weight > 0) { f.waived = String(waivers[f.id]); f.weight = 0; f.msg += ` (waived: ${f.waived})`; }
+result.total = result.flags.reduce((a, f) => a + f.weight, 0);
+result.level = result.total >= 8 ? 'high' : result.total >= 4 ? 'medium' : 'low';
+result.tells = result.flags.filter(f => f.weight > 0).map(f => f.id);
+result.tellTier = tellTier(result.tells.length);
+result.bans = result.tells.filter(id => BANS.has(id));
 
 if (args.json) console.log(JSON.stringify(result, null, 2));
 else {
-  console.log(`\nAI-look signals: ${result.level.toUpperCase()} (score ${result.total}; flags, not verdicts)  [${result.mode} mode]`);
+  console.log(`\nGATE: ${result.bans.length ? 'OPEN BANS ' + result.bans.length : 'no BAN-tier tells'} · distinct tells ${result.tells.length} (${result.tellTier.toUpperCase()}; 4+ = high) · weighted ${result.total} (${result.level.toUpperCase()})  [${result.mode} mode]`);
+  if (result.bans.length) console.log(`BAN-tier (fix, or waive with the brief's reason in .unslopsite/waivers.json): ${result.bans.join(', ')}`);
   if (result.h1) console.log(`H1: "${result.h1}"`);
   const shown = result.flags.filter(f => f.weight > 0).sort((a, b) => b.weight - a.weight);
   const notes = result.flags.filter(f => f.weight === 0);
@@ -430,11 +461,12 @@ else {
   for (const f of shown) console.log(`  [${f.weight}] ${f.id}: ${f.msg}`);
   for (const f of notes) console.log(`  [note] ${f.id}: ${f.msg}`);
   if (result.filler?.length && !shown.some(f => f.id === 'default-stack')) console.log(`  [note] words to question: ${result.filler.join(', ')} (ask "what does this specifically mean?")`);
+  if (result.perf) { const p = result.perf; console.log(`\nSpeed (lab, this machine): LCP ${p.lcp ?? '?'} ms · CLS ${p.cls} · ${p.measured ? `~${p.totalKB} KB total, JS ${p.jsKB} KB, CSS ${p.cssKB} KB, images ${p.imgKB} KB` : 'sizes not measurable (file:// or cache); serve over http for weights'} · fonts ${p.fontFiles} file(s)`); }
   console.log(`\nFinish basics: ${result.finish.length ? result.finish.length + ' to fix' : 'all present'}`);
   for (const f of result.finish) console.log(`  - ${f}`);
   console.log(`\nOpen placeholders: ${result.placeholders.length}`);
   for (const p of result.placeholders) console.log(`  - ${p}`);
   console.log('\nA flag the brief explicitly asked for is fine. Say so in DESIGN.md. Always look at the screenshots too.');
 }
-if (args.strict && (result.placeholders.length || result.level === 'high')) process.exit(4);
+if (args.strict && (result.placeholders.length || result.level === 'high' || result.bans.length)) process.exit(4);
 process.exit(0);

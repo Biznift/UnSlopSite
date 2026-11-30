@@ -36,6 +36,9 @@ This skill turns those findings into a process the agent follows every time.
 Highlights:
 - **One question batch.** After reading your prompt and docs, it asks everything still needed once. Answer what you want; the rest it decides for this product.
 - **"You decide" on every question.** It decides design choices for you, but **never invents facts** (customers, numbers, prices, reviews). Missing facts become visible `[[CONFIRM: …]]` notes.
+- **Doesn't look AI-made, including the 2026 look (v2.0):** before any code it writes down the page an AI tool would make for your prompt (the "default twin", including the newer cream-serif-terracotta version), then three directions that differ from it, each borrowing one quality from a real site (Linear, Resend, PostHog, Clerk…). A BAN/CAP list of ~45 tells with a fix for each, a linter that catches the second-wave ones (floating pill nav, "A · B · C" labels, card kit, stat banners, "it isn't just X, it's Y", default names like Priya and Marcus Chen), and a screenshot self-critique loop with a fresh-eyes reviewer and a hard gate before hand-over.
+- **Copy and SEO copy (v2.0):** diagnose the copy first (keep your real voice), Julian Shapiro's structure and reviewer questions, declined claims say what proof would unlock them, and one search intent per page with the keyword placed once in the right places, never stuffed.
+- **Speed budgets measured (v2.0):** the linter reports lab LCP, CLS, page weight, JavaScript, CSS, font files and third-party hosts against the budgets.
 - **Modern UI recipes (v1.3):** composition patterns (asymmetric hero, workflow chapters, sticky story, uneven bento), product window chrome, approved treatments (light nav blur, one brand wash, grain) — without AI-slop stacks. Starters in `assets/sections/`.
 - **Speaks your language.** Bangla in, Bangla out, with proper Bangla fonts and spacing on the site.
 - **Checks its own work:** screenshots at 1440px and 390px, a deterministic "AI-look" lint, accessibility, speed and SEO basics.
@@ -49,7 +52,7 @@ Highlights:
   - A full palette is derived from your brand colour in OKLCH, with tinted neutrals and a dark theme.
   - It avoids the AI colour defaults beyond purple: Tailwind blue, teal on dark, neon on black, cream + terracotta.
 - **A 100-point craft bar:** hierarchy, **composition & surface**, interactive states, invisible details and imagery are scored honestly before hand-over.
-- **Your real features, in motion (v1.2):** reads your app's routes, menus, APIs and docs, picks 3–5 real flows, and shows each one as a small animated copy of your app (click → type → result), labelled "Illustration · sample data". Only when your content calls for it.
+- **Your real features, in motion (v1.2):** reads your app's routes, menus, APIs and docs, picks 3–5 real flows, and shows each one as a small animated copy of your app (click → type → result), labelled "Illustration with sample data". Only when your content calls for it.
 - **Copy that sells (v1.2):** positioning first, your buyers' own words, proven hero formulas, tagline drafts you approve, one clear button, objections answered, a list of AI-sounding words to rewrite.
 - **One-person sites that stay alive (v1.2):** proof-first intro, live GitHub/post/product data, /now and build log, one main button per visitor type, English + বাংলা on separate pages, an optional ⌘K menu and a monthly check-up.
 - **SEO and speed built in (v1.2):** titles, descriptions, honest structured data (no fake ratings), social images, sitemap, comparison pages, an optional `llms.txt`, and Core Web Vitals budgets.

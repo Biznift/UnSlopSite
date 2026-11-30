@@ -13,10 +13,27 @@
 - **No faux styles:** `font-synthesis: none;` to avoid fake bold/italic.
 - **Loading:** self-host or use the provider's `display=swap`; preload only the 1–2 files used above the fold; subset when possible.
 
-## Observed working pairings (examples, not a menu)
-Instrument Serif + system sans · Newsreader + Inter · Fraunces + DM Sans · Bricolage Grotesque + DM Sans · Satoshi ·
-General Sans · Geist · IBM Plex Sans with a serif display · Manrope/Sora for dev tools.
-Don't let a serif/italic accent become automatic. That's the second-wave default.
+## Choosing a face (v2.0: criteria, not a menu)
+
+v1.x listed "observed working pairings". Several of them (Instrument Serif, Fraunces, Bricolage Grotesque, Geist,
+DM Sans, Sora, Space Grotesk) are now the fonts reviewers name when they call a site generated (Krebs, Gesso
+`overused-font-stack`, Slop Patterns A2; The Same Page found Inter as the body face on 23% of 2026 Show HN pages).
+A shared menu becomes the next default, so v2 picks by criteria and records the reason:
+
+1. **Brand first.** If the brand has a typeface, use it. Ask for the file or the name in intake.
+2. **Vernacular of the subject.** What type does this world already use? Shipping labels, lab reports, transit
+   signage, newspapers, receipts, code editors, school books, shop signs in Dhaka. Pick a face with that voice.
+3. **Job of each role.** Display: character at large sizes. Body: x-height, open counters, 2–3 weights, good at 16–18px.
+   Mono: only for code and data.
+4. **Script coverage.** Every language on the site (Bangla, accents, ₹/৳/€), and the digits you will show.
+5. **Licence and weight.** Free for web use, variable or ≤ 4 files total, subsettable.
+6. **History check.** Not the display face of the previous project (`.unslopsite/history.json`, `direction.md` §4a).
+7. **Write it down** in DESIGN.md: "Display: X because [vernacular/brand reason]. Body: Y because [job]."
+
+A face from the flagged list is fine when a written reason exists (brand font, real fit); the lint reports it as a
+CAP-tier `templated-font` note so you look twice. Inter or the system stack is a good body face; "Inter for
+everything at one weight" is the lazy version (`inter-everything`). Don't let a serif or italic accent word in
+the H1 become automatic: that is the second-wave default.
 
 ## Bangla (বাংলা)
 

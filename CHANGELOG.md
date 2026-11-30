@@ -5,6 +5,40 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-11-30
+Why: a site built with v1.x was publicly called out as AI-generated. v1 removed the first-wave tells (purple glow,
+orbs, six cards) but its own advice and starters matched the second wave (cream + serif + terracotta, mono
+"A · B · C" labels, hairlines, a list of now-flagged fonts), and its self-scored Craft bar let recognisable pages ship.
+Research (competitor skills, Slop Patterns, Krebs, Google and FTC primary docs) is in the maintainer's knowledge base, pass 4.
+### Added
+- `references/reference-sites.md`: real benchmarks by subtype, what to take and what not to copy.
+- `references/copy-tells.md`: second-wave copy tells (contrast frames, negation runs, self-answered questions, virtue
+  words, default cast, stock lines, template headings, CTA pairs) with rewrite moves and the over-correction trap.
+- `references/seo-copy.md`: one intent and query per page, placement without stuffing, intent by page type, page
+  templates, Google's scaled-content and doorway rules, trust signals, answer-first blocks (labelled a heuristic).
+- `references/self-critique.md` + `scripts/critique.mjs`: screenshot + lint worksheet, fresh-eyes hostile-reviewer
+  prompt, max 3 rounds, hand-over gate, waivers.
+- `scripts/_tells.mjs`: ~45 deterministic detectors (visual, copy, performance) used by `lint-slop.mjs`.
+- `evals/fixtures/second-wave/`: the 2026 "tasteful" template, expected HIGH.
+### Changed
+- **Breaking: direction is mandatory and written.** `direction.md`: subject inventory, default twin (first and second
+  wave), three directions differing on ≥ 3 axes with a borrowed reference quality, cross-project
+  `.unslopsite/history.json`. DESIGN template gains these, waivers, critique rounds and a pasteable
+  "project instructions" block for Lovable/v0/Bolt/Cursor.
+- **Breaking: `lint-slop.mjs` v2.** BAN/CAP tiers, distinct-tell count (Krebs: 0–1 low, 2–3 medium, 4+ high), second-wave
+  visual tells, copy tells, lab LCP/CLS and page-weight budgets, `.unslopsite/waivers.json`; `--strict` also fails on
+  any unwaived BAN-tier tell. JSON gains `tells`, `tellTier`, `bans`, `perf`.
+- `slop-tells.md` rewritten as BAN/CAP/CONTEXT tables with a fix and a source per tell.
+- `typography.md`: the "observed pairings" list (Instrument Serif, Fraunces, Bricolage, Geist, DM Sans, Sora) replaced
+  by criteria-based choice with a history check.
+- `ui-modern.md`: caps on each approved treatment (no floating pill nav, no hairlines + grain + mono stack).
+- `craft.md`: themed browser surfaces; an open BAN caps the Craft bar at 80, 4+ tells at 70.
+- `copy.md`: A/B/C diagnosis, Julian Shapiro's formula and reviewer questions, decompose-and-lock, ration the punch,
+  declined claims name their unlock, FTC 16 CFR 465.
+- `a11y-perf-seo.md`: static-page JS, CSS, third-party and WebGL budgets; lint measures them.
+- Mock labels "Illustration · sample data" → "Illustration with sample data" (the dot form is template chrome).
+- `SKILL.md`: v2 hard rules, mandatory direction step, critique loop and gate, new references.
+
 ## [1.3.0] - 2026-11-29
 ### Added
 - `references/ui-modern.md`: modern composition recipes (R1–R7), approved treatments (nav blur, brand wash, grain, chrome, dark band), modernity contract (product ≥55% first-screen visual area).

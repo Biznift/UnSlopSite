@@ -4,8 +4,8 @@
 flat white page with a tiny screenshot. This file is the **Do** list. Pair with `components.md`,
 `layout-spacing.md`, and the HTML starters in `assets/sections/`.
 
-**Last reviewed: 2026-11.** Feel sources (never copy words/images/layouts): Linear, Resend, Clerk,
-Attio, Vercel, Cursor, Railway, PostHog — and the product's own UI language.
+**Last reviewed: 2026-11-30 (v2.0 caps added).** Feel sources (never copy words/images/layouts): Linear, Resend, Clerk,
+Attio, Vercel, Cursor, Railway, PostHog, and the product's own UI language. What to take from each: `reference-sites.md`.
 
 ## 1. The modernity contract
 
@@ -33,6 +33,17 @@ They are *not* defaults to pile on.
 | **Product window chrome** | Any screenshot / mock | Top bar + traffic lights *or* app title; hairline; soft two-layer shadow | 3D tilt + glow blob behind |
 | **Dark band** | One mid-page chapter or final CTA | Full-bleed dark section with its own tokens; rest stays light (or reverse) | Whole site near-black + acid accent by default |
 | **Hairline rules** | Between sections / in ledgers | 1px `var(--border)`, full container width | Thick decorative dividers, emoji rules |
+
+**v2.0 caps (each treatment also has a second-wave slop version):**
+- **Total 0–2 treatments per site**, chosen from the concept, never "all the tasteful ones". Nav blur + hairlines +
+  grain + mono labels + dark band together *is* the 2026 template (Anthropic `frontend-design`: "broadsheet hairlines",
+  "template chrome").
+- **Nav blur:** full-width bar only; not a detached floating pill (`floating-pill-nav`, Slop Patterns A92).
+- **Hairlines:** a ledger or table habit, not every section boundary plus every card plus zero radius everywhere.
+- **Grain:** only on large empty grounds; never with a cream + serif + terracotta palette by default.
+- **Window chrome:** traffic lights or app title, not both plus a fake URL plus "LIVE" dots.
+- **Dark band:** one per page; text in it ≥ 4.5:1 (no mid-grey on near-black).
+- **Labels on mocks:** a quiet plain label ("Illustration with sample data"), never "A · B · C" dot chrome.
 
 **Still forbidden as defaults:** purple→blue gradient text, orb heroes, six identical icon cards,
 floating fake-stat chips, glow on every card, neobrutalist offset shadows as a style shortcut.

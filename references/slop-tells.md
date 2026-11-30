@@ -1,6 +1,6 @@
 # What makes a site look AI-made (dated list)
 
-**Last reviewed: 2026-11.** These defaults change as AI tools change. Re-check every few months
+**Last reviewed: 2026-11-30 (v2.0).** These defaults change as AI tools change. Re-check every few months
 and update the date (see CONTRIBUTING.md).
 
 Basis: a review in Nov 2026 of 68 AI-built SaaS/tech sites and 20 human-built SaaS benchmarks (Linear,
@@ -31,50 +31,87 @@ What separated good from bad was **content**, not CSS:
 4. **One signature move, not a stack** of effects.
 5. **Finished basics:** meta description, favicon, OG image, legal pages, pricing in the nav.
 
-## Tells to avoid (or justify)
+## v2 severity tiers (read this first)
 
-### Content tells (worst, fix first)
-- **Generic hero visual:** glowing orb, robot head, abstract network art, purple twilight scenery, silk/fluid 3D, a stock photo, a mascot used as a placeholder. Any product could use it.
-- **Invented proof:** "Trusted by 10,000+ teams", avatar stack with 5 stars and no source, logos without permission, "as seen in", fake case studies, made-up percentages.
-- **Swap-test headlines:** "Unlock new possibilities", "The platform to ship faster", "AI that understands your business". If a competitor's name fits, rewrite.
-- **Name-only H1** ("ACME") with no claim.
-- **Template remnants:** "Built on Replit. Update this description…", "Made in Framer" badge, "SaaS Service Project" in the nav, lorem ipsum, "© 2023".
-- **Unlabelled mock data** presented as real customers or metrics.
-- **Hero stat strip with unsourced numbers** ("2.4M saved · 14,999+ users · 86 tons").
+- **BAN**: one occurrence reads as generated. Remove it unless the user or the real brand asked for it; then waive it
+  in `.unslopsite/waivers.json` with the reason (`{"purple-accent": "brand colour is #6B4EFF since 2021"}`).
+- **CAP**: fine once with intent, a tell when repeated or stacked. The cap is written next to it.
+- **CONTEXT**: counts only together with others.
+- **Count distinct tells, not points** (Adrian Krebs' scale for 1,590 Show HN pages): 0–1 low, 2–3 medium, 4+ high.
+  `lint-slop.mjs` prints the count; the hand-over target is **0 open BAN and ≤ 1 CAP**.
+- **Every ban has a positive move.** "Ban a look and you don't get originality. You get the next default."
+  (Stan Vojtko, Monstric, 2026-11-10). So each row below says what to do instead, and `direction.md` makes you choose
+  a direction before the bans can pull you to the next average.
 
-### Layout tells
-- **Eyebrow stacking:** a tiny uppercase label above every heading ("FEATURES", "HOW IT WORKS", "01 — ABOUT").
-- **Pill badge above the H1** that isn't a real, dated fact ("✨ AI-powered", "#1 platform").
-- **The default stack:** centred H1 + two buttons + gradient orb + pill + 3-stat strip.
-- **Six identical cards** (icon + title + one line) for features, often "Lightning fast / Secure / Scalable".
-- **Floating UI chips** around the hero ("+30% growth", "7-day streak") that are decoration, not facts.
-- **FAQ + full pricing on the homepage** of a multi-page product.
-- **Overlays on first load** covering the H1/CTA (cookie wall + popup + install bar).
-- **Three equal-weight buttons** with no clear primary.
+Sources (read 2026-11-30, details in the KB pass 4): Anthropic `frontend-design` skill (A), Adrian Krebs, design-slop-cop (K),
+Slop Patterns taxonomy v1.9.0 by Pavithra Lamahewa (SP, codes like A92), Impeccable craft-floor (I), Gesso anti-slop (G),
+taste-skill copy-tells (T), marketingskills copywriting (M), and community threads (r/ClaudeAI 2026-03-29, r/web_design 2026-07-17).
 
-### Visual tells (second wave: common since 2025–26)
-- **Accent-word H1:** the last word(s) in a colour, italic serif or highlight (22/68). OK only if that phrase *is* the positioning the buyer must remember.
-- **Near-black + one acid accent** (lime, orange, electric blue) on everything. OK if it's the brand, not a default.
-- **Cream background + serif display + terracotta.** The "tasteful" default that replaced purple.
-- **Blue→purple gradient text + purple glow** (the first-wave tell, still the clearest).
-- **Neon glow on every card; glass cards on purple-black.**
-- **Flat "safe boring" as the only defence against slop:** tiny product shot, no composition recipe, no surface depth,
-  identical section padding forever. Fix with `ui-modern.md` (modern ≠ slop).
-- **Neobrutalist offset shadows** used as a style shortcut.
+## Visual and layout tells
 
-### Approved treatments (not tells when used once with intent)
-See `ui-modern.md` §2: light sticky-nav blur, one soft brand wash, fine grain, product window chrome, one dark band,
-hairline rules. **Stacking** several of these plus glow = tell again.
-- **Preloaders** and fade-up-on-scroll on every block. Full motion slop list: `motion.md` §7. The opposite failure
-  (nothing responds, menus snap) also reads as generated.
-- **Colour defaults beyond purple:** Tailwind blue-500 on white with slate greys, teal/cyan on dark, acid green on
-  black, untinted pure white + pure black. Full list: `color-tokens.md` §8.
-- **Mono font everywhere as decoration;** fake terminals with only macOS dots.
-- **Emoji as icons** in feature cards and buttons.
+| Tell | Tier | Lint id | Do this instead | Seen in |
+|---|---|---|---|---|
+| Indigo/violet accent or gradient (hue ~240–295°) on buttons, hero, text | BAN unless brand | `purple-accent` | Accent from the brand or the subject, written as a hex value. One accent. | K, SP A1, G, Reddit |
+| Gradient-clipped headline text | BAN | `gradient-text` | Solid high-contrast H1; emphasis by words, size or weight | K, SP A10, G, I |
+| One word or phrase in the H1 in another colour, italic or serif | BAN | `h1-accent-phrase` | Plain H1. If the serif is the brand, give it every headline | A, K, SP A9 |
+| Pill badge above the H1 ("✨ AI-powered", "New") | BAN unless a real dated release | `hero-badge` | Delete. A real release goes in a slim bar with date and link | K, SP, G |
+| Tiny uppercase letter-spaced label over every section | BAN at ≥ 2 per page | `eyebrow-stacking` | Headings carry themselves; at most one sentence-case label that adds information | A, I, SP A23, our corpus 34/68 vs 3/20 |
+| Three/six identical icon-topped feature cards | BAN as page structure | `identical-cards` | 3–5 feature rows with different layouts, each with its own product crop; or one table | K, SP A3, G |
+| The SaaS card kit: every block a white rounded card with the same soft shadow | BAN | `card-kit` | Mix surfaces: plain text on the page, rows, a table, a product frame, one tinted band | A, SP |
+| Coloured stripe on a card's left/top edge | BAN | `accent-stripe` | Full 1px border, a tint, or a leading icon | K, I, G |
+| Conveyor-belt order (logos → features → how it works → testimonials → pricing → FAQ → CTA) | CAP | `conveyor-belt` | Order by this buyer's questions; drop sections with no real content | SP A13 |
+| Same padding and the same section template everywhere | BAN | `uniform-rhythm` | Tight groups, generous separations; vary at least 3 section shapes | SP A105 |
+| Glowing orbs, aurora blobs, radial halo behind the hero | BAN | `orb`, `aurora-blobs` | A real subject: product, photo, diagram, or plain type on a flat surface | SP A6/A61 |
+| Coloured glow shadows (neon dark SaaS) | BAN | `colored-glow` | Neutral shadows or a 1px lighter border on dark | K, SP A20, G |
+| Glass panels on gradient grounds | CAP (nav blur OK) | `glass-panels` | Solid surfaces; blur only where content scrolls under a bar | K |
+| Floating pill navbar detached from the top | CAP | `floating-pill-nav` | Full-width bar or a plain header | SP A92 |
+| Dot/line grid wallpaper behind the hero | CAP | `grid-wallpaper` | Flat surface or a real diagram | SP |
+| Stat banner of round numbers (10K+ · 99.9% · 4.9★) | BAN unless real and sourced | `stat-banner` | One real number inside the sentence it proves, with its source | K, SP A5, G |
+| Floating "+24%" chips around the hero | BAN | `floating-chips` | Real annotations of the real product only | SP A108, G |
+| Decorative 01/02/03 numbering | BAN unless a real sequence | `decorative-numbering` | Number only steps a user follows | A, K, SP A77 |
+| Template chrome: "A · B · C" meta strings, "WORD — fragment", "→" after every link, fake LIVE clocks | BAN | `meta-dot-chrome` | Plain labels that carry information; arrows only on links that advance | A, SP A101, G |
+| Monospace as costume (small mono labels outside code) | CAP | `mono-costume` | Mono for code, data, keyboard keys | A, I |
+| Perma-dark with mid-grey body text | CAP | `perma-dark-grey` | Theme from the use scene; body ≥ 4.5:1 (aim 7:1); set `color-scheme` | K, SP A7 |
+| Template fonts by default (Inter everywhere; Space Grotesk, Instrument Serif, Fraunces, Geist, Syne, Sora, Bricolage, DM Sans) | CAP | `templated-font`, `inter-everything` | Choose by criteria in `typography.md` §1 and record why; never reuse the last project's pair | K, G, SP A2 |
+| Second-wave "tasteful" defaults: cream #F4F1EA + serif + terracotta; near-black + acid accent; broadsheet hairlines with zero radius | CAP | (screenshot) | Palette from the brand hue in OKLCH with tinted neutrals (`color-tokens.md`) | A, SP A21/A94 |
+| Fake dashboards ("Total Revenue $12,345"), gradient-initial avatars, placeholder image services | BAN | `fake-dashboard`, `gradient-avatars`, `placeholder-images` | Real screenshot, or a labelled mock built from the product's own objects | SP A29/A69/A80, G |
+| Emoji as icons or bullets | BAN | `emoji-icons` | One drawn icon set at one stroke weight, or no icons | K, SP A44, G, I |
+| Fade-up on every section, preloader, typewriter H1 | BAN | `reveal-everything`, `preloader`, `hero-motion` | One orchestrated moment; motion that answers actions (`motion.md`) | A, T |
+| Browser surfaces left default (selection, focus ring, `color-scheme`, `text-wrap`) | CONTEXT | `unthemed-surfaces` | Theme them (`craft.md` §3) | I |
+| Builder leftovers: `.lovable.app` links, "Vite + React" title, generator meta, "Made with" badge | BAN | `builder-leftovers` | Remove before launch | checkanysite.com |
+| The avoidance aesthetic: every tell removed, nothing put in their place | BAN | (screenshot) | Commit one signature move tied to the concept (`direction.md`) | SP A110 |
 
-### Copy tells
-See `copy.md`. Hype superlatives with no proof, "Why choose us?", "Everything you need. Nothing you don't.",
-"Learn more" as the main CTA, four different CTA labels on one page.
+## Copy tells (details and rewrites: `copy-tells.md`)
+
+| Tell | Tier | Lint id |
+|---|---|---|
+| Weightless H1 ("Build faster. Ship smarter.", "Unlock your potential") | BAN | `weightless-h1` |
+| Hype verbs: unlock, elevate, empower, supercharge, seamless, revolutionize, cutting-edge, game-changing, leverage | BAN at ≥ 2 | `hype-words` |
+| "It's not X, it's Y" / "isn't just about X. It's about Y" | CAP 1 | `contrast-frame` |
+| Negation run ("No setup. No code. No hassle.") | CAP 1 | `negation-run` |
+| Self-answered question / colon reveal ("The result? 3x faster.") | BAN | `self-answered` |
+| ", ensuring / enabling / allowing …" tails | CAP | `ing-tails` |
+| Virtue words about ourselves: genuinely, truly, passionate about, thoughtfully | BAN | `virtue-words` |
+| Stock lines: "Whether you're…", "In today's fast-paced world", "the future of", "work smarter" | BAN | `stock-phrases` |
+| Default cast: Priya, Marcus Chen, Elara, Sarah J., Acme | BAN | `default-cast` |
+| "Made with ❤️" footer | BAN | `love-footer` |
+| Em-dash cadence in short copy | CAP | `em-dash-cadence` |
+| Two-fragment headings ("Fast. Simple. Secure.") | CAP 1 | `fragment-headings` |
+| Template section headings ("How It Works", "Why Choose Us") | CAP | `template-headings` |
+| Title Case Every Heading | CONTEXT | `title-case` |
+| "Get Started" + "Learn More" pair | CAP | `generic-cta-pair` |
+
+### Older content tells (still the worst; fix first)
+- **Generic hero visual:** orb, robot head, network art, stock photo. Any product could use it.
+- **Invented proof:** "Trusted by 10,000+ teams", 5-star avatar stacks with no source, unlicensed logos. Also illegal for
+  testimonials in the US: FTC rule 16 CFR Part 465, in force since 2024-10-21.
+- **Name-only H1** with no claim; **template remnants** (lorem ipsum, "© 2023"); **unlabelled mock data**.
+- **FAQ + full pricing on the homepage** of a multi-page product; **overlays on first load** covering the H1/CTA;
+  **three equal-weight buttons**.
+
+### Approved treatments (not tells when used once, with intent)
+See `ui-modern.md` §2 and its caps: light sticky-nav blur, one soft brand wash, fine grain, product window chrome, one dark
+band, hairline rules. **Stacking** several of these is the second-wave template again.
 
 ## When a "tell" is fine
 - The user asked for it. Their brief wins; note it in DESIGN.md.
@@ -84,6 +121,7 @@ See `copy.md`. Hype superlatives with no proof, "Why choose us?", "Everything yo
 ## How to use this file
 1. **Before building:** run the default check in `direction.md`.
 2. **After building:** `scripts/lint-slop.mjs` + your own look at the screenshots.
-3. **Judge combinations.** High concern = generic visual + invented/unsourced proof + identical cards + eyebrow stacking.
-   One blur or one centred H1 means nothing.
-4. In review mode, say "has patterns common in AI-generated sites", never "this is AI-made".
+3. **Judge combinations.** Count distinct tells (0–1 low, 2–3 medium, 4+ high). One blur or one centred H1 means nothing.
+4. **Look at the screenshots.** The lint can't see the second-wave palette, the avoidance aesthetic or a generic photo;
+   `self-critique.md` covers those.
+5. In review mode, say "has patterns common in AI-generated sites", never "this is AI-made" (only ~2% of pages carry builder markup; The Same Page, Slop Patterns).
