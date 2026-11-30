@@ -6,9 +6,11 @@ versions follow [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 ### Added
 - `references/product-truth.md` wired into `SKILL.md` Step 5 and the reference map (one data source, auth CTAs, nav size, states).
+- `assets/readme-cover.svg`: GitHub-safe cover for the repository homepage.
 ### Changed
 - `copy-tells.md`: explicit three-beat slogan row; `reference-sites.md`: pattern-class table (ledger, pricing, calm trust).
 - `qa-checklist.md`: product-truth failure checks.
+- `README.md`: clearer first screen, badges, mode table, collapsed install paths, shorter v2 highlights.
 ### Removed
 - Duplicate orphans `references/banned-phrases.md` and `references/feel-references.md` (folded into `copy-tells.md` / `reference-sites.md`).
 
