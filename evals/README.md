@@ -2,12 +2,13 @@
 
 | File | What it tests |
 |---|---|
+| `routing.json` | v3.0: does the router pick the right mode (build, idea, redesign, audit, polish, copy) from plain words, asking at most one plain question? |
 | `trigger-queries.json` | Does the skill load for the right requests (EN + Bangla) and stay out of unrelated ones? |
 | `intake-scenarios.json` | Does the intake ask few, plain questions, respect "you decide", stay in the user's language, and refuse to invent facts? |
 | `briefs.json` | End-to-end builds/redesigns/reviews to compare **with vs without** the skill |
 | `rubric.md` | AI-look, Quality and Intake scores |
 | `dry-runs.md` | Two simulated non-coder intakes (Bangla new build, English redesign) and the gaps they fixed |
-| `fixtures/` | Sample pages for testing the scripts: `slop/` (many tells), `motion-slop/` (AI motion slop), `second-wave/` (the 2026 "tasteful" template: cream + serif + terracotta, pill nav, card kit, copy tells), `good/`, `good-bn/` (Bangla), `old-site/` (redesign audit), `pale-empty/` (v2.1: the "too empty" founder page: no focal object, pale-on-pale, a brief leak) |
+| `fixtures/` | Sample pages for testing the scripts: `slop/` (many tells), `motion-slop/` (AI motion slop), `second-wave/` (the 2026 "tasteful" template: cream + serif + terracotta, pill nav, card kit, copy tells), `good/`, `good-bn/` (Bangla), `old-site/` (redesign audit), `pale-empty/` (v2.1: the "too empty" founder page: no focal object, pale-on-pale, a brief leak), `copy/` (v3.0: `slop.md` and `good.md` copy decks for `copy-lint.mjs`) |
 
 ## Script self-test
 ```bash
@@ -27,6 +28,12 @@ node scripts/shoot.mjs evals/fixtures/good evals/fixtures/good-bn --out .unslops
 node scripts/audit-site.mjs evals/fixtures/old-site --out .unslopsite/audit-old
 node scripts/audit-site.mjs evals/fixtures/good --out .unslopsite/audit-new
 node scripts/audit-site.mjs --compare .unslopsite/audit-old/site-audit.json .unslopsite/audit-new/site-audit.json
+# v3.0
+node scripts/copy-lint.mjs evals/fixtures/copy/slop.md --strict   # expect exit 4: unsourced-proof, hype-words, stock-phrases, contrast-frame, default-cast, generic-cta-pair
+node scripts/copy-lint.mjs evals/fixtures/copy/good.md --strict   # expect exit 0, 1 open placeholder
+node scripts/kept.mjs --before evals/fixtures/old-site && node scripts/kept.mjs --after evals/fixtures/old-site   # expect passed, exit 0
+node scripts/kept.mjs --after evals/fixtures/good       # expect exit 4: form, email field, GA script and tracking ID missing
+node scripts/audit-report.mjs evals/fixtures/second-wave # expect AI-look HIGH, P1 list of BAN tells, AUDIT.md written
 ```
 
 ## Comparing with and without the skill

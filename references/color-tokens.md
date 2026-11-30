@@ -5,7 +5,7 @@ A palette is a set of roles working together: ground, surfaces, text, muted text
 colours. Swapping only the hue of the button looks like the same template in a different shirt.
 
 ## 1. Where the colour comes from (in this order)
-1. **The existing brand** (Mode B, or a logo the user has). Read the logo, favicon and current CSS (`audit-site.mjs` lists colours). Keep the brand hue and extend it; don't replace it.
+1. **The existing brand** (Redesign, or a logo the user has). Read the logo, favicon and current CSS (`audit-site.mjs` lists colours). Keep the brand hue and extend it; don't replace it.
 2. **The product's world.** Take it from a material, place or object the product touches: ledger paper and banker's green (accounting), terminal phosphor (CLI), ink and newsprint (writing), the flag or the local landscape (a local brand), the colour of the thing being made (food, textiles).
 3. **The content.** Photos and screenshots the site will show. Sample 2–3 colours from them so the UI and the imagery belong together.
 4. **Personality** (table in §4) only when 1–3 give nothing.

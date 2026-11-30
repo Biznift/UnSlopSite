@@ -5,6 +5,45 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-01
+Why: Al Amin asked for one skill that can redesign, rebuild, build from scratch, audit, write web copy and turn a bare idea
+into a researched site, after a deep read of Impeccable, Superdesign, "hawlmark" (Hallmark, Nutlope/hallmark) and the other
+top skills. He chose the structure: ONE router skill with mode files, automatic mode choice for non-technical users, low
+token use. Research (per-skill strengths, weaknesses, licences, packaging) is in the maintainer's knowledge base, pass 6.
+Packaging evidence: the `skills` CLI installs only a repo's root SKILL.md; taste-skill 2.1.x consolidated to "one repo, one
+skill" so agents stop picking the wrong one; Impeccable and Hallmark ship one skill with verbs.
+### Added
+- `modes/`: `build.md`, `idea.md`, `redesign.md`, `audit.md`, `polish.md`, `copy.md`. Each lists only the references it loads.
+- Idea mode: time-boxed web research (buyers' words, 5–10 competitors, feature matrix, pricing as shown, search intent, how
+  the category's sites look) with URL + date for every fact, observed vs inferred, untrusted-input rule, `RESEARCH.md` and a
+  site plan, then ONE approval checkpoint before building (`assets/RESEARCH.template.md`).
+- Audit mode + `scripts/audit-report.mjs`: one command runs lint + screenshots and writes `.unslopsite/audit/AUDIT.md` with
+  the AI-look verdict, eight 0–10 scores (measured where possible), P0/P1/P2 fixes with evidence, judged checks and a
+  recommended level.
+- Copy mode + `scripts/copy-lint.mjs` (no browser, no dependencies) + `assets/COPY.template.md` + fixtures `evals/fixtures/copy/`.
+- Polish mode: scope-sovereign verbs mapped from plain words (bolder, quieter, distill, typeset, colour, motion/calm,
+  de-slop, harden, section).
+- Redesign: `scripts/kept.mjs --before/--after` records and checks links, forms, fields, handlers, test hooks, scripts and
+  tracking IDs (FAIL) plus titles, headings, ids, images (WARN); `.unslopsite/dropped.json` for deliberate drops; the fresh
+  reviewer answers "what did the old page do better?". Idea credited to Hallmark (MIT), independent code.
+- `references/page-anatomy.md`: where the action sits and how the page ends per visitor job (sign up, install, try,
+  download, waitlist, hire, follow, buy, visit), the signature, the ~80-word screen budget, page jobs.
+- `direction.md` §4b: surface type (Persuade/Operate/Read/Show), the mirror test, a six-axis plan critique before code.
+- `self-critique.md`: hero-first stage with a cold hero review; reviewer first word ship/fix/rebuild/recapture.
+- `premium-craft.md` §10: floor CSS (overflow-x clip, `minmax(0,1fr)`, capped container, tokens, instant focus ring).
+- `slop-tells.md`: "shared menus become the next default", with the ui-ux-pro-max homepage as the worked example.
+- `evals/routing.json` (21 routing cases incl. Bangla) and 8 new trigger queries.
+### Changed
+- `SKILL.md` is now a lean router (≈ 90 lines): mode picking from the situation, shared rules, per-mode gates, hand-over and
+  the creator credit for every mode. The old Steps 1–7 moved to `modes/build.md` (hero first, screen budget, variants).
+- `references/redesign.md` keeps levels and the keep/change matrix; review content moved to `modes/audit.md`.
+- `critique.mjs`: mirror and screen-budget questions; the hostile-reviewer prompt starts with a one-word verdict.
+- `lint-slop.mjs`: shared word lists and regexes moved to `_tells.mjs` (used by `copy-lint.mjs` too); output unchanged.
+- Mode A/B/C wording replaced by mode names in `intake.md`, `color-tokens.md`, `rubric.md`, `audit-site.mjs`, evals.
+- README: six-mode table, one-skill install note, new examples, credits; plugin and marketplace manifests 3.0.0.
+### Unchanged
+- `references/credit.md` (byte-identical); the never-invent and `[[CONFIRM]]` rules.
+
 ## [2.1.0] - 2026-12-01
 Why: pages built with v2.0 passed the slop lint but still looked like a careful template. Al Amin's verdict on the
 v2.0 showcase was "the UI isn't that good", and the plain v2.0 test page was too empty. An audit found the cause: the

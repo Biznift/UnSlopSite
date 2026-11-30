@@ -3,12 +3,12 @@
 </p>
 
 <p align="center">
-  <strong>An Agent Skill that makes coding agents build SaaS and tech sites that look carefully designed — not like generic AI output.</strong>
+  <strong>One Agent Skill, six modes: build, research an idea, redesign, audit, polish and write websites that look carefully designed — not like generic AI output.</strong>
 </p>
 
 <p align="center">
   <a href="https://github.com/Biznift/UnSlopSite/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-0d9488?style=flat-square" alt="MIT License"></a>
-  <a href="https://github.com/Biznift/UnSlopSite/blob/main/VERSION"><img src="https://img.shields.io/badge/version-2.1.0-0f766e?style=flat-square" alt="Version 2.1.0"></a>
+  <a href="https://github.com/Biznift/UnSlopSite/blob/main/VERSION"><img src="https://img.shields.io/badge/version-3.0.0-0f766e?style=flat-square" alt="Version 3.0.0"></a>
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/format-Agent%20Skills-111827?style=flat-square" alt="Agent Skills format"></a>
   <a href="#install"><img src="https://img.shields.io/badge/install-one%20command-14b8a6?style=flat-square" alt="One-command install"></a>
 </p>
@@ -37,28 +37,38 @@ UnSlopSite turns that into a process the agent follows every time — including 
 
 ---
 
-## Three modes
+## Six modes, picked for you
 
-| You say | The skill |
-|---|---|
-| “Build a website for my app” | **New build** — reads context → one question batch → `BRIEF.md` → distinctive direction → build → screenshots + lint + critique → launch checklist |
-| “Redesign my site” / a URL | **Redesign** — audits first → keep/change → works on a **copy** → keeps words, URLs, logo, forms, tracking unless you say otherwise |
-| “Review / roast my site” | **Review only** — top 5 fixes in plain words + scores · **no file changes** |
+You never type a mode name. Say what you want in plain words (English or Bangla) and the skill picks the mode from your
+request and what you gave it (a link, files, a doc, or just an idea). If two modes fit, it asks one plain question.
+
+| You say | Mode | What happens |
+|---|---|---|
+| “Build a website for my app” (+ docs) | **Build** | reads everything → one question batch → `BRIEF.md` → distinctive direction → **hero first, cold review** → full page → lint + screenshot critique + taste benchmark → launch checklist |
+| “I want to build a content-writing tool” | **Idea → site** | researches buyers, 5–10 competitors, features, pricing and search intent **with sources** → `RESEARCH.md` + plan → **one approval** → builds the site |
+| “Redesign my site” / a link | **Redesign** | records every link, form and tracking ID first → works on a **copy** → refresh / rebuild / reimagine → proves nothing was lost (`kept.mjs`) → before/after |
+| “Review / roast my site” | **Audit** | scored report: AI-look verdict, 8 scores, **P0/P1/P2 fixes with evidence**, what works · no file changes |
+| “Make the hero bolder” / “too busy” | **Polish** | one named change (bolder, quieter, cleaner, type, colour, motion, de-slop, mobile) · everything else stays |
+| “Write my homepage copy” | **Copy** | positioning → buyer’s words → H1/sub/CTA options → sections → SEO titles and meta → `COPY.md` + copy lint |
+
+Built after reading the top skills from source (Impeccable, Hallmark, Superdesign, taste-skill, Anthropic frontend-design,
+Vercel guidelines, marketingskills) and keeping what works, rejecting what makes sites look alike. See *Credits* below.
 
 ---
 
-## What you get (v2.0)
+## What you get
 
 - **One question batch** after reading your prompt and docs. Unanswered items → sensible defaults for *this* product.
 - **“You decide” on choices** — never invented facts. Missing proof becomes `[[CONFIRM: …]]`.
-- **Mandatory distinctive direction** — default twin written down, then three directions that borrow one quality from a real site (Linear, Resend, PostHog, Clerk…).
-- **BAN/CAP slop list + second-wave linter** — ~45 tells with fixes; hard gate before hand-over.
-- **Self-critique loop** — desktop + phone screenshots, fresh-eyes review, max 3 rounds.
-- **Modern UI recipes** — asymmetric hero, chapters, sticky story, bento · starters in `assets/sections/`.
+- **Mandatory distinctive direction** — default twin, three directions, a **mirror test** and a six-axis plan critique before any code.
+- **Built from the visitor’s job** — where the main action sits and how the page ends, per site type; a screen budget of ~80 words.
+- **Hero first** — the first screen is built alone and reviewed cold before the rest exists.
+- **BAN/CAP slop list + linter** — ~50 tells with fixes; hard gate before hand-over; copy lint without a browser.
+- **Premium craft values** — exact type, spacing, edges, floor CSS; a side-by-side benchmark against real top sites.
 - **Product truth** — one source for counts/prices/status; auth-aware CTAs; nav sized to what actually works.
-- **Copy + SEO copy** — buyer language, punch rationed, one search intent per page (no stuffing).
-- **Motion with a job** · **colour from your brand (OKLCH)** · **100-point craft bar** · **Bangla-aware type**.
-- **Optional scripts** — `shoot.mjs`, `lint-slop.mjs`, `critique.mjs`, `audit-site.mjs` (Node + Playwright). Without them, the manual checklist still runs.
+- **Copy + SEO copy** — buyer language, one search intent per page (no stuffing).
+- **Motion with a job** · **colour from your brand (OKLCH)** · **speed budgets** · **Bangla-aware type**.
+- **Optional scripts** — `audit-report`, `kept`, `copy-lint`, `lint-slop`, `critique`, `shoot`, `benchmark`, `audit-site`. Your agent’s own browser tool is enough without them.
 
 ---
 
@@ -81,6 +91,8 @@ npx skills add Biznift/UnSlopSite          # this project
 npx skills add Biznift/UnSlopSite -g       # all projects
 npx skills add Biznift/UnSlopSite -a cursor   # pick an agent
 ```
+
+It is **one skill**: all six modes come with it, so there is nothing else to pick or install.
 
 <details>
 <summary><strong>Claude Code</strong></summary>
@@ -190,6 +202,14 @@ Redesign https://mysite.com. Keep my text and links, make it look modern and tru
 Review my landing page and tell me the top 5 things to fix. Don't change anything.
 ```
 
+```text
+I want to build a content-writing tool for small agencies. Research it and make the website.
+```
+
+```text
+The hero on my site looks weak. Make it bolder, keep the rest.
+```
+
 **বাংলায়:**
 
 ```text
@@ -198,6 +218,10 @@ Review my landing page and tell me the top 5 things to fix. Don't change anythin
 
 ```text
 আমার সাইটটা রিডিজাইন করো: https://mysite.com। লেখা আর লিংক একই রাখো।
+```
+
+```text
+আমি একটা কনটেন্ট রাইটিং টুল বানাতে চাই। রিসার্চ করে ওয়েবসাইট বানিয়ে দাও।
 ```
 
 **What happens next**
@@ -215,10 +239,11 @@ Tips: say “you decide” when unsure · send 1–3 sites you like · never pas
 
 ```text
 unslopsite/
-├── SKILL.md              # router the agent reads first
-├── references/           # loaded on demand (intake, slop, copy, motion, SEO, critique…)
-├── assets/               # BRIEF/DESIGN templates, tokens, motion, section starters, README cover
-├── scripts/              # shoot · lint-slop · critique · audit-site (optional)
+├── SKILL.md              # lean router: picks the mode, shared rules, gates
+├── modes/                # build · idea · redesign · audit · polish · copy (one loaded per task)
+├── references/           # shared core, loaded on demand (direction, anatomy, craft, slop, copy, SEO, critique…)
+├── assets/               # BRIEF/DESIGN/COPY/RESEARCH templates, tokens, motion, section starters
+├── scripts/              # audit-report · kept · copy-lint · lint-slop · critique · shoot · benchmark · audit-site (optional)
 ├── evals/                # triggers, briefs, fixtures, rubric
 └── .claude-plugin/       # Claude Code marketplace manifests
 ```
@@ -227,13 +252,25 @@ unslopsite/
 
 ## Limits (honest)
 
-- Optimised for **SaaS, tech, and founder** sites. Shops/restaurants work, but page plans are SaaS-first.
+- Optimised for **SaaS, tech, and founder** sites. Shops, local businesses and events work (page anatomy covers them), but examples are SaaS-first.
+- Idea mode needs an agent with web search; without it, research is limited to links you give.
 - Lint gives **flags, not verdicts** — good human sites trip some signals too. Screenshots still matter.
 - Doesn’t publish, buy domains, or connect accounts. Stops at **code ready + launch checklist**.
 - Legal drafts are drafts, not advice.
 - Research sample is dated **Nov 2026** — see `references/slop-tells.md`.
 
 ---
+
+## Credits and inspiration
+
+v3.0 adapts ideas (rewritten, no code or text copied) from: [Hallmark](https://github.com/Nutlope/hallmark) (MIT) for
+page anatomy by visitor job, the mirror test, hero-first cold review, the screen budget and the redesign "kept" check;
+[Impeccable](https://github.com/pbakaus/impeccable) (Apache-2.0) for command-per-file routing, surface modes, scope-sovereign
+polish verbs and P-severity audits; [Superdesign](https://github.com/superdesigndev/superdesign-skill) (MIT) for side-by-side
+variants; [marketingskills](https://github.com/coreyhaines31/marketingskills) (MIT) for sourced competitor research;
+[taste-skill](https://github.com/Leonxlnx/taste-skill), Anthropic's
+[frontend-design](https://github.com/anthropics/skills) and Vercel's
+[Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) as in v2.
 
 ## Contributing
 

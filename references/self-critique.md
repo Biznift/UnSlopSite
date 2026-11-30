@@ -1,10 +1,22 @@
-# Self-critique loop (v2.0, taste benchmark and slices added in v2.1)
+# Self-critique loop (v2.0; slices and taste benchmark v2.1; hero review and reviewer verdict v3.0)
 
 v1.x scored its own Craft bar and handed over at ≥ 90. Pages still shipped that strangers recognised as generated,
 because the builder grades its own homework. v2 adds a loop with **evidence, fresh eyes and a hard gate**.
 Adopted from: Anthropic `frontend-design` (screenshot critique against "the generic default you would produce"),
 Impeccable (critique assessment by a sub-agent), taste-skill (a gate that blocks hand-over, waivers with reasons),
 superdesign (critique-and-fix over named tells), Krebs (count distinct tells). Max **3 rounds**.
+
+## Hero review (v3.0, before anything below the first screen exists)
+Build the nav and hero only, screenshot at 1440×900, 1280×800 and 390, then give a fresh reviewer (a sub-agent with no
+transcript, or yourself cold after other work) only the screenshots, the signature line from DESIGN.md and this prompt:
+> First word: **ship**, **fix** or **rebuild**. Then at most 5 findings, most costly first, each with where it is.
+> Are the headline, one sentence and the main action all visible without scrolling? Does one real object own the screen,
+> big enough that deleting it would change what the screen says? Does anything read as a template: a centred stack, a
+> pill or label above the headline, a glow, an empty box where a picture should be, two filled buttons side by side?
+> Would you expect an AI to make exactly this for this prompt? If so, what gives it away?
+`rebuild` → change the composition, not the CSS. `fix` → fix, re-shoot, score each finding resolved/partial/unresolved
+yourself. Build the rest of the page only after `ship` or all findings are resolved. Idea adapted from Hallmark's hero
+review (github.com/Nutlope/hallmark, MIT).
 
 ## Each round
 1. **Shoot and lint in one command:**
@@ -14,7 +26,9 @@ superdesign (critique-and-fix over named tells), Krebs (count distinct tells). M
 2. **Open every screenshot** (Read the PNG files). Fill the *evidence* column: confirm or reject each flag from what
    you see. A flag you can't see in the shot gets "not visible; check code".
 3. **Fresh eyes.** If your agent can start a sub-agent, give it only the screenshots and the hostile-reviewer prompt
-   from `critique.md`, not your reasoning or the brief. If it can't, wait until you have done other work, then
+   from `critique.md`, not your reasoning or the brief. Its **first word** is `ship`, `fix`, `rebuild` (the first screen
+   fails the idea) or `recapture` (a screenshot is blank or wrong: retake it; this round doesn't count). On a redesign also
+   give it the old site's screenshots and ask: *what did the old page do better?* If it can't, wait until you have done other work, then
    answer the prompt yourself as if you had never seen the page. Write the answers in `critique.md`.
 4. **Answer the 8 questions** in `critique.md` (squint test, default twin, subject, rhythm, copy, proof, type/colour,
    phone). Each answer says yes/no and *where* on the page.

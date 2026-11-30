@@ -1,6 +1,6 @@
 # Scoring rubric
 
-Use for review mode (Mode C), for before/after comparisons, and for evals. Score from the 1440 and 390 screenshots
+Use for Audit mode, for before/after comparisons, and for evals. Score from the 1440 and 390 screenshots
 plus the page outline. Differences under 1 point are noise.
 
 ## AI-look (0–10, lower is better)

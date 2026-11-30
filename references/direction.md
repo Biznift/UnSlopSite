@@ -106,6 +106,28 @@ display font, or hero model. After choosing, append:
 `{"date": "2026-11-30", "project": "name", "direction": "data-instrument", "accent": "#0F6E5C", "display": "font", "body": "font", "hero": "product crop"}`.
 If you can't write to the home folder, keep it in the project only and say so.
 
+## 4b. Surface, mirror test and plan critique (mandatory, v3.0)
+
+**Surface type** sets how much expression the page can carry (idea from Impeccable's surface modes, rewritten):
+*Persuade* (landing, pricing, launch: full commitment, one bold signature) · *Operate* (app screens, dashboards: precision
+and familiar patterns beat expression) · *Read* (docs, blog, changelog: comprehension first) · *Show* (portfolio, founder
+work: the work leads, the interface recedes). Pick it per page, not per product: a dev tool's docs are *Read*.
+
+**Mirror test** (idea from Hallmark, rewritten): imagine the neighbouring prompt ("a landing page for another invoicing
+tool"). Would it get this same hero shape, palette family, section order and signature? If yes, change at least one
+decision and write which one and why in DESIGN.md.
+
+**Plan critique** before any code. Score the written plan 1–5 on six axes; anything below 3 is revised first. Name the
+weakest axis and the fix. Never invent a weakness to fill the field.
+| Axis | 3 | 5 |
+|---|---|---|
+| Argument | has a tone | says something a visitor could disagree with |
+| Hierarchy | needs a second look | one focal object wins the squint test |
+| Execution | a few loose details | exact values for type, space, edges and states are written |
+| Specificity | fits the category | could belong to no other product (the signature uses this product's real material) |
+| Restraint | one decoration too many | removed something you liked |
+| Variety | differs from history on 3 axes | shares almost nothing with the last three projects |
+
 ## 5. Directions (starting points, not templates)
 
 `assets/directions.json` lists 11 directions (product-forward, technical-precise, editorial-clear,

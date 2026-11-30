@@ -47,7 +47,7 @@ then one new batch is OK; still not a drip of single questions.
 
 ## Single-batch flow
 
-1. **Look** (Step 1 in `SKILL.md`) — write *"What I found"*.
+1. **Look** (Step 1 in `modes/build.md`) — write *"What I found"*.
 2. **Build the question list** from `question-bank.md`: include only unanswered MUST (and SHOULD /
    NICE per level). Drop anything the prompt/docs/site already answered.
 3. **Send one message:** echo + full numbered list + "Answer any you want; skip the rest and I'll
@@ -57,7 +57,7 @@ then one new batch is OK; still not a drip of single questions.
 
 ### Mode hints (what to include if still unknown)
 
-| Mode A (new) | Mode B (redesign) |
+| Build (new) | Redesign |
 |---|---|
 | M1 if unknown · M2 · M3 · S1 · M10 · M8 as a proposal · M9 · S7 · S8 · S9 · S4/S5/S6 if relevant | M4 · M5 · M6 · M7 · S1 · M8/S11 · M9 · S12 · S9 · S10 |
 
@@ -80,7 +80,7 @@ that still aims for a **modern, product-forward** UI (`ui-modern.md`), not a fla
 - **In a redesign:** dropping content, page addresses, brand identity, forms or tracking.
 - **The look by default:** "you decide" on look still goes through `direction.md` + `ui-modern.md`. It is not permission to use the common AI default.
 
-**Existing proof (Mode B):** thin reviews or ratings (fewer than 3, no names, one-word) are left out by default and
+**Existing proof (Redesign):** thin reviews or ratings (fewer than 3, no names, one-word) are left out by default and
 named in the playback. See `redesign.md` → "Existing thin reviews". Never upgrade them in copy.
 
 ## Defaults by stage
@@ -96,7 +96,7 @@ Infer stage from words like "waitlist", "beta", "coming soon", "launched", a pri
 Audience defaults: **developers** → sharp, technical, code visible, dark is acceptable; **business teams** → calm,
 clear, light; **consumers** → friendly and simple. These are starting points. The concept in `direction.md` decides.
 
-## Reading the user's docs (Mode A)
+## Reading the user's docs (Build and Idea)
 
 Order: any doc they named → README/pitch/one-pager → pricing → existing copy → repo (`package.json`, routes).
 Extract: name · one-liner · audience · top 3 problems solved · features · differentiators · stage · pricing
@@ -108,7 +108,7 @@ Conflicting docs: ask one clarifying item **inside the same batch**, and say whi
 ## Playback (always, even in Decide-everything)
 
 Show on one screen (after intake answers / decisions — not as a second question drip):
-1. Page list (and, in Mode B, what's kept vs changed).
+1. Page list (and, in Redesign, what's kept vs changed).
 2. Homepage section outline, a short text sketch, one line per section.
 3. Composition recipe from `ui-modern.md` (R1–R7) in one line.
 4. *Decisions I made* (top 5–8).

@@ -1,12 +1,15 @@
 {
   "name": "unslopsite",
-  "owner": { "name": "Al Amin" },
-  "description": "UnSlopSite: professional SaaS and tech websites from AI coding agents.",
+  "owner": {
+    "name": "Al Amin"
+  },
+  "description": "UnSlopSite: build, research, redesign, audit, polish and write websites that don't look AI-made.",
   "plugins": [
     {
       "name": "unslopsite",
       "source": "./",
-      "description": "Build, redesign or review SaaS and tech websites without the generic AI look."
+      "description": "One skill, six modes: build, idea-to-site, redesign, audit, polish and web copy for SaaS, tech and founder sites, without the generic AI look.",
+      "version": "3.0.0"
     }
   ]
 }

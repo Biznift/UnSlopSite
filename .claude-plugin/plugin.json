@@ -1,7 +1,7 @@
 {
   "name": "unslopsite",
-  "version": "2.1.0",
-  "description": "Builds, redesigns and reviews SaaS, AI-tool, tech and founder websites so they look professionally designed and modern, not like generic AI output or flat templates. One-shot plain-language intake for non-coders (English and Bangla), modern UI recipes, brand-derived colour, purposeful motion, real-feature demos, conversion copy, SEO and speed budgets, a 100-point craft bar, honest content, a mandatory distinctive-direction step, BAN/CAP slop tiers, SEO copy by page type, page-weight budgets, a screenshot self-critique loop and a second-wave slop linter, plus v2.1 premium-craft values, a mandatory focal object, named compositions and a side-by-side taste benchmark against real top sites.",
+  "version": "3.0.0",
+  "description": "One skill, six modes picked automatically from plain words: build, idea-to-site (sourced market and competitor research, one approval, then build), redesign (kept-wiring check, before/after), audit (AI-look verdict, scores, P0/P1/P2 with evidence), polish (bolder, quieter, cleaner, type, colour, motion, de-slop, mobile) and web copy (copy deck + copy lint). For SaaS, AI-tool, tech and founder websites that look professionally designed, not like generic AI output. Plain-language intake for non-coders (English and Bangla), never invents facts, distinctive direction with a mirror test, page anatomy by visitor job, hero-first cold review, premium craft values, BAN/CAP slop linter, taste benchmark against real top sites, SEO copy and speed budgets.",
   "author": {
     "name": "Al Amin"
   },
@@ -11,13 +11,17 @@
   "icon": ".claude-plugin/icon.png",
   "keywords": [
     "anti-ai-slop",
+    "audit",
     "bangla",
+    "competitor-research",
+    "copy",
     "copywriting",
     "feature-demo",
     "landing-page",
     "motion-design",
     "non-coder",
     "personal-website",
+    "polish",
     "redesign",
     "saas",
     "seo",

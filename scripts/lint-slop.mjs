@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadPlaywright, launch, toUrl, parseArgs, settle, INSTALL_HINT } from './_lib.mjs';
+import { FILLER, PLACEHOLDER_RE, PROOF_RE } from './_tells.mjs';
 import { BANS, copyTells, visualTellsInPage, scoreVisual, staticVisual, htmlParts, perfInPage, scorePerf, tellTier } from './_tells.mjs';
 import { craftInPage, scoreCraft, briefLeak } from './_craft.mjs';
 
@@ -24,12 +25,6 @@ if (args.help || !args._.length) {
   process.exit(args.help ? 0 : 2);
 }
 
-const FILLER = ['seamless', 'seamlessly', 'effortless', 'effortlessly', 'unlock', 'supercharge', 'revolutionize', 'revolutionise',
-  'revolutionary', 'elevate', 'empower', 'cutting-edge', 'next-gen', 'next-generation', 'game-changer', 'game-changing',
-  'leverage', 'streamline', 'transform your', 'all-in-one', 'unprecedented', 'unleash', 'skyrocket',
-  'frictionless', 'best-in-class', 'state-of-the-art', 'reimagined', 'turbocharge', "in today's fast-paced", 'ever-evolving landscape', 'one-stop shop'];
-const PLACEHOLDER_RE = /\[\[\s*CONFIRM[^\]]*\]\]|\[\s*PLACEHOLDER[^\]]*\]|\[PRICE TBD\]|lorem ipsum|update this description|your company name|company name here|example\.com\/your/gi;
-const PROOF_RE = /\b(trusted|loved|used|chosen|relied on)\s+by\s+(over\s+)?[\d,.]+\s*[km]?\+?\s*(teams|users|customers|companies|developers|businesses|people|founders|creators|brands)\b|\b[\d,.]+\s*[km]?\+\s*(happy\s+)?(users|customers|teams|companies|developers|downloads)\b|\b[45](\.\d)?\s*\/\s*5\b|★★★★★|\b\d{2}(\.\d)?%\s+(faster|more|increase|boost|less)\b/gi;
 
 // --------------------------------------------------------------------------------------------
 // Static mode: read source files, no browser.

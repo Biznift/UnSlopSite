@@ -123,3 +123,14 @@ A 4-row mock with large empty space inside it is the most common "AI showcase" l
 
 Personal sites of famous designers (paco.me, leerob.com) are almost text-only. **That works because the visitor already
 knows them.** An unknown founder needs a focal object; copying their minimalism produces the "too empty" page.
+
+## 10. Floor CSS (v3.0; every page, never waived)
+- `html, body { overflow-x: clip; }`: never `overflow: hidden` on the page and never `width: 100vw` (both cause sideways
+  scroll or broken sticky headers).
+- Grid tracks that hold images or long words use `minmax(0, 1fr)`; display headings get `overflow-wrap: break-word; min-width: 0`.
+- The container is capped (e.g. `max-width: 1200–1280px; margin-inline: auto`): at 1920 the gutters grow, the measure doesn't.
+- Every colour and font goes through a token in `:root`; no literal colours past the token block.
+- `:focus-visible` on every interactive element, instant (no transition on the ring).
+- One primary button style, one container width, one radius per nesting level per page.
+- Labels, tags and table heads are the body face a step smaller, sentence case, untracked (no tracked capitals).
+Floor items adapted from Hallmark's Floor (github.com/Nutlope/hallmark, MIT) and the Vercel Web Interface Guidelines.

@@ -65,12 +65,16 @@ ${rows.join('\n') || '| (none) | | | | |'}
 9. Focal: does ONE specific object own the first screen, dense and honest (premium-craft.md §6)? Or is it small, sparse or decorative?
 10. Empty: is any stretch of the page (a slice) mostly empty background with one line of text?
 11. Leaks: does any sentence talk about the page, the brief or the process instead of the subject ("not an agency", "this page is")?
-12. Taste: run \`node scripts/benchmark.mjs ${target} --round ${round}\` and score against two references (taste-benchmark.md).
+12. Mirror: would a neighbouring prompt in this category get this same hero, palette and section order (direction.md §4b)?
+13. Screen budget: does any screen carry more than ~80 words of body copy (page-anatomy.md §3)?
+14. Taste: run \`node scripts/benchmark.mjs ${target} --round ${round}\` and score against two references (taste-benchmark.md).
 
 ## Hostile reviewer prompt (give this to a fresh sub-agent with the screenshots, not your reasoning)
 > You are a designer who posts "this site is AI-generated" call-outs. Look only at these screenshots.
-> List every detail that gives it away, most damning first, each with where it is on the page.
-> Then name the 3 changes that would make you unsure it was generated. No praise.
+> First word: ship, fix, rebuild (the first screen fails as a whole) or recapture (a screenshot is blank or wrong).
+> Then list every detail that gives it away, most damning first, each with where it is on the page (at most 8).
+> Name any heading that would pass unchanged on a competitor's page. Then name the 3 changes that would make you
+> unsure it was generated. On a redesign, also answer: what did the old page do better? No praise.
 
 ## Verdict for this round
 - Open BAN-tier tells: ${lint.bans.length} (must be 0, or waived with the brief's reason in .unslopsite/waivers.json)

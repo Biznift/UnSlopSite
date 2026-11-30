@@ -4,6 +4,14 @@
 // Every check reports a FLAG with evidence, not a verdict. Single signals appear on human sites too.
 
 /** Flags that are BAN-tier: one occurrence is a tell unless the brief/brand asked for it (waive with a reason). */
+// Shared with lint-slop.mjs and copy-lint.mjs.
+export const FILLER = ['seamless', 'seamlessly', 'effortless', 'effortlessly', 'unlock', 'supercharge', 'revolutionize', 'revolutionise',
+  'revolutionary', 'elevate', 'empower', 'cutting-edge', 'next-gen', 'next-generation', 'game-changer', 'game-changing',
+  'leverage', 'streamline', 'transform your', 'all-in-one', 'unprecedented', 'unleash', 'skyrocket',
+  'frictionless', 'best-in-class', 'state-of-the-art', 'reimagined', 'turbocharge', "in today's fast-paced", 'ever-evolving landscape', 'one-stop shop'];
+export const PLACEHOLDER_RE = /\[\[\s*CONFIRM[^\]]*\]\]|\[\s*PLACEHOLDER[^\]]*\]|\[PRICE TBD\]|lorem ipsum|update this description|your company name|company name here|example\.com\/your/gi;
+export const PROOF_RE = /\b(trusted|loved|used|chosen|relied on)\s+by\s+(over\s+)?[\d,.]+\s*[km]?\+?\s*(teams|users|customers|companies|developers|businesses|people|founders|creators|brands)\b|\b[\d,.]+\s*[km]?\+\s*(happy\s+)?(users|customers|teams|companies|developers|downloads)\b|\b[45](\.\d)?\s*\/\s*5\b|★★★★★|\b\d{2}(\.\d)?%\s+(faster|more|increase|boost|less)\b/gi;
+
 export const BANS = new Set([
   'purple-accent', 'gradient-text', 'h1-accent-phrase', 'hero-badge', 'eyebrow-stacking', 'identical-cards',
   'orb', 'aurora-blobs', 'colored-glow', 'accent-stripe', 'stat-banner', 'unsourced-proof', 'floating-chips',

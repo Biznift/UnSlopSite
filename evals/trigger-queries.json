@@ -21,7 +21,15 @@
     "You decide everything, just make me a good website for my invoicing app",
     "Make my personal founder website look premium, with tasteful animations. I run 5 SaaS products.",
     "Add motion to my landing page so it feels alive but not cheap or AI-made.",
-    "আমার পার্সোনাল ওয়েবসাইটটা প্রফেশনাল করো, সুন্দর অ্যানিমেশন দিয়ে। আমার কয়েকটা প্রোডাক্ট আছে।"
+    "আমার পার্সোনাল ওয়েবসাইটটা প্রফেশনাল করো, সুন্দর অ্যানিমেশন দিয়ে। আমার কয়েকটা প্রোডাক্ট আছে।",
+    "I want to build a content writing tool. Research it and make the website.",
+    "আমি একটা কনটেন্ট রাইটিং টুল বানাতে চাই, রিসার্চ করে ওয়েবসাইট বানিয়ে দাও",
+    "Write the homepage copy and SEO titles for my invoicing app",
+    "My headline sounds like AI, rewrite it",
+    "Make the hero section on my site bolder",
+    "My landing page feels too busy, calm it down",
+    "Audit my site https://example.com and score it",
+    "সাইটটা দেখে বলো এটা AI এর মতো লাগে কিনা"
   ],
   "should_not_trigger": [
     "Fix this TypeScript error in my API route",

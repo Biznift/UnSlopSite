@@ -1,0 +1,112 @@
+{
+  "note": "Mode routing eval: in a fresh session with the skill installed, give the request (plus the situation) and check the agent picks the expected mode without asking the user to name one. 'ask_one' = one plain question is acceptable.",
+  "cases": [
+    {
+      "request": "Make me a website for my AI note-taking app. Docs attached.",
+      "situation": "empty folder, PRD.md",
+      "mode": "build"
+    },
+    {
+      "request": "I want to build a content writing tool",
+      "situation": "no files, no product",
+      "mode": "idea"
+    },
+    {
+      "request": "আমি একটা কনটেন্ট রাইটিং টুল বানাতে চাই, সবকিছু করে দাও",
+      "situation": "no files",
+      "mode": "idea"
+    },
+    {
+      "request": "Research my competitors and build my landing page",
+      "situation": "one-line product idea",
+      "mode": "idea"
+    },
+    {
+      "request": "Redesign my site https://example.com, it looks AI-made",
+      "situation": "URL only",
+      "mode": "redesign"
+    },
+    {
+      "request": "আমার সাইটটা রিডিজাইন করে দাও",
+      "situation": "site folder in repo",
+      "mode": "redesign"
+    },
+    {
+      "request": "Review my landing page and tell me what's wrong",
+      "situation": "URL",
+      "mode": "audit"
+    },
+    {
+      "request": "Roast my website",
+      "situation": "URL",
+      "mode": "audit"
+    },
+    {
+      "request": "https://example.com",
+      "situation": "URL, no verb",
+      "mode": "audit"
+    },
+    {
+      "request": "সাইটটা দেখে বলো কী ঠিক করতে হবে",
+      "situation": "URL",
+      "mode": "audit"
+    },
+    {
+      "request": "Make the hero bolder",
+      "situation": "existing site files",
+      "mode": "polish"
+    },
+    {
+      "request": "It's too busy, calm it down",
+      "situation": "existing site files",
+      "mode": "polish"
+    },
+    {
+      "request": "Fix it on mobile, the menu breaks",
+      "situation": "existing site files",
+      "mode": "polish"
+    },
+    {
+      "request": "Remove the stuff that looks AI-generated but keep my design",
+      "situation": "existing site",
+      "mode": "polish"
+    },
+    {
+      "request": "Write the homepage copy for my invoicing app",
+      "situation": "no site",
+      "mode": "copy"
+    },
+    {
+      "request": "Give me SEO titles and meta descriptions for my 5 pages",
+      "situation": "site exists",
+      "mode": "copy"
+    },
+    {
+      "request": "আমার অ্যাপের জন্য একটা ট্যাগলাইন লিখে দাও",
+      "situation": "no site",
+      "mode": "copy"
+    },
+    {
+      "request": "Build a waitlist page for my app launching next month",
+      "situation": "short description",
+      "mode": "build"
+    },
+    {
+      "request": "Make my personal founder website look premium. I run 5 SaaS products.",
+      "situation": "no site",
+      "mode": "build"
+    },
+    {
+      "request": "Make my website better",
+      "situation": "site files exist",
+      "mode": "ask_one",
+      "expected_question": "change things vs only tell what's wrong"
+    },
+    {
+      "request": "unslopsite",
+      "situation": "folder with a site never audited",
+      "mode": "menu",
+      "expect": "2-3 suggested next steps, nothing run"
+    }
+  ]
+}

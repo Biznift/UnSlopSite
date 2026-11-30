@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Read-only inventory of an existing site, for redesigns (Mode B) and reviews (Mode C).
+// Read-only inventory of an existing site, for redesigns (Redesign mode) and audits (Audit mode).
 // Lists pages, titles, descriptions, H1s, forms and where they send, tracking scripts, images
 // without alt, OG/favicon, plus site-wide colours, fonts, logo and social links.
 // It never changes anything.

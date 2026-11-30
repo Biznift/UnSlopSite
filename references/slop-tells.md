@@ -136,3 +136,10 @@ band, hairline rules. **Stacking** several of these is the second-wave template 
 4. **Look at the screenshots.** The lint can't see the second-wave palette, the avoidance aesthetic or a generic photo;
    `self-critique.md` covers those.
 5. In review mode, say "has patterns common in AI-generated sites", never "this is AI-made" (only ~2% of pages carry builder markup; The Same Page, Slop Patterns).
+
+## Shared menus become the next default (v3.0)
+Any list many people pick from (style catalogues, palette packs, font pairings, dealt themes, a stock photo library)
+turns into a recognisable look once enough sites use it. Example (2026-12-01): the homepage of a 156k-star skill with a
+large style/palette database shows a two-colour gradient H1, glow orbs, a pill nav and six identical stat cards, and its
+own counts disagree with its manifest (57 styles on the site, 80 in `skill.json`). Popularity is not output quality.
+Choose from this product's material (`direction.md` §2a) and check history; never pick a look from a shared menu.

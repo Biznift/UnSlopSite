@@ -31,3 +31,8 @@ Semantic versioning: **patch** (1.0.1) = wording fixes, small lint tweaks · **m
 modes that don't change how people use it · **major** (2.0.0) = renamed files/commands or changed behaviour users rely on.
 On release, bump the version in **three places**: `SKILL.md` (`metadata.version`), `.claude-plugin/plugin.json`, and `VERSION`.
 Then move `[Unreleased]` notes to the new version in `CHANGELOG.md`, tag `vX.Y.Z`, and publish a GitHub release.
+
+## Modes (v3.0)
+UnSlopSite is one skill. A new mode is a file in `modes/` plus one row in `SKILL.md` §1 (situation → mode) and cases in
+`evals/routing.json`. Keep `SKILL.md` lean: shared rules only; a mode lists the references it loads. Don't split the repo
+into several skills: the `skills` CLI installs only the root `SKILL.md`, and overlapping skills make agents pick the wrong one.

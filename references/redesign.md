@@ -1,4 +1,6 @@
-# Redesign (Mode B) and Review (Mode C)
+# Redesign reference: levels, keep/change matrix, procedure
+
+Used by `modes/redesign.md`. Reviews and audits live in `modes/audit.md`.
 
 ## Three levels
 
@@ -51,7 +53,7 @@ K = keep exactly · I = improve, keep meaning · C = change freely · A = ask fi
    Keep redirects for at least a year, and update internal links and the sitemap.
 5. **Work on a copy** (new folder or git branch). The old site stays as it is until the user approves.
 6. **Homepage first**, show it, then the rest.
-7. **Compare before handing over** (`audit-site.mjs` on old and new, then diff the two JSON files): same pages and
+7. **Compare before handing over** (`kept.mjs --after` for the wiring, `audit-site.mjs` on old and new, then diff the two JSON files): same pages and
    addresses (or redirects), same forms and destinations, same tracking IDs, titles/descriptions kept or
    changes listed, favicon + OG image + 404 present. Output **What changed / what stayed**.
 8. **Never in the same step:** change domain, change host/builder, and change design. One at a time.
@@ -91,23 +93,4 @@ Edited text: "Solutions" → "Product" in the menu (you approved)
 Still needed: [[CONFIRM]] items: 2 (see list)
 ```
 
----
-
-## Review mode (Mode C): audit only, change nothing
-
-1. Audit + screenshots (1440, 390) + `node scripts/lint-slop.mjs <url>`.
-2. Look at the screenshots yourself. Score with `evals/rubric.md` (*AI-look* 0–10, lower is better; *Quality* 0–10).
-3. Report in plain language, in the user's language:
-
-```
-## Quick verdict (2 lines)
-## What already works (3 bullets, be specific)
-## Top 5 fixes, biggest impact first
-   1. Problem (what a visitor feels) → Fix (plain words) → Effort: small/medium/large
-## AI-look signals found (from lint + your eyes; explain each in plain words)
-## Basics check: phone layout · speed hints · Google basics · accessibility basics (pass/fix)
-## My suggestion: Refresh / Rebuild / Reimagine, and why
-```
-4. Offer: "Want me to do this as a redesign? I'll work on a copy." Don't change any files in this mode.
-Lint flags are signals, not proof. Well-designed sites trip some of them too. Never call a site
-"AI-made" as a fact; say "has patterns common in AI-generated sites".
+Review-only requests: follow `modes/audit.md` (scored report, P0/P1/P2, no file changes).
