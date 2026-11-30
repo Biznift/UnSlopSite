@@ -11,10 +11,12 @@
 //       --strict: also exit 4 if open placeholders, a "high" AI-look level, or any unwaived BAN-tier tell remain.
 // Waivers: .unslopsite/waivers.json  {"flag-id": "reason the brief asked for it"}  (in the cwd or the target folder).
 // v2.0: second-wave tells (scripts/_tells.mjs), copy tells, page-weight budgets, distinct-tell tier (Krebs: 4+ = high).
+// v2.1: premium-craft checks (scripts/_craft.mjs): small-focal, thin-focal, pale-on-pale, flat-hierarchy, poster-h1, brief-leak.
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadPlaywright, launch, toUrl, parseArgs, settle, INSTALL_HINT } from './_lib.mjs';
 import { BANS, copyTells, visualTellsInPage, scoreVisual, staticVisual, htmlParts, perfInPage, scorePerf, tellTier } from './_tells.mjs';
+import { craftInPage, scoreCraft, briefLeak } from './_craft.mjs';
 
 const args = parseArgs(process.argv.slice(2), ['json', 'strict', 'static', 'help']);
 if (args.help || !args._.length) {
@@ -91,7 +93,7 @@ function staticLint(target) {
     const noAlt = (html.match(/<img(?![^>]*\balt=)[^>]*>/gi) || []).length; if (noAlt) finish.push(`${noAlt} <img> without alt`);
   }
   const parts = htmlParts(html || '');
-  for (const f of [...staticVisual(text), ...copyTells(visible, parts.headings, parts.buttons, parts.h1)]) if (!flags.some(x => x.id === f.id)) flags.push(f);
+  for (const f of [...staticVisual(text), ...copyTells(visible, parts.headings, parts.buttons, parts.h1), ...briefLeak(visible)]) if (!flags.some(x => x.id === f.id)) flags.push(f);
   return { mode: 'static', files: files.length, flags, filler: fill, placeholders, finish, h1: parts.h1 };
 }
 
@@ -163,7 +165,7 @@ function pageChecks({ FILLER, PLACEHOLDER_SRC, PROOF_SRC }) {
   }
 
   // Product / real visual in the first screen
-  const firstVisual = [...document.querySelectorAll('img,svg,video,canvas,picture,pre,code,table,figure,iframe,input,textarea,[role=img]')].find(el => {
+  const firstVisual = [...document.querySelectorAll('img,svg,video,canvas,picture,pre,code,table,figure,iframe,input,textarea,[role=img],[data-focal]')].find(el => {
     const r = el.getBoundingClientRect(); if (el.closest('nav,header') && r.height < 80) return false;
     const big = (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') ? r.width >= 220 : (r.width >= 240 && r.height >= (/^(TABLE|PRE|CODE|FIGURE)$/.test(el.tagName) ? 80 : 120));
     return big && r.top < vh && r.bottom > 0 && visibleEl(el);
@@ -312,7 +314,7 @@ function score(desk, phone, overflow) {
   const add = (id, weight, msg) => flags.push({ id, weight, msg });
   const d = desk;
   // Content signals (strongest in the review)
-  if (!d.visualInFirstScreen) add('no-product-visual', 3, 'No product visual (screenshot, mock UI, code, working input) in the first screen at 1440px. The strongest anti-slop move is showing the product.');
+  if (!d.visualInFirstScreen) add('no-product-visual', 3, 'No focal visual (product UI, mock, code, working input, real photo, or a declared data-focal composition) in the first screen at 1440px. The strongest move is showing the product or person (compositions.md §1).');
   if (phone && !phone.visualInFirstScreen && d.visualInFirstScreen) add('no-product-visual-phone', 1, 'Product visual is not in the first screen on phone (390px).');
   if (d.proof.length) add('unsourced-proof', 3, `Proof-style claims, check each is real and has a source: ${d.proof.join(' | ')}`);
   if (d.eyebrows >= 5) add('eyebrow-stacking', 3, `${d.eyebrows} tiny uppercase letter-spaced labels (e.g. ${d.eyebrowSamples.join(', ')}). Seen on 34/68 AI-built vs 3/20 human-built sites. Keep 0–2.`);
@@ -406,6 +408,7 @@ async function browserLint(target) {
     r.v2 = await page.evaluate(visualTellsInPage).catch(() => null);
     r.text = await page.evaluate(() => ({ body: document.body.innerText, headings: [...document.querySelectorAll('h1,h2,h3')].map(h => h.innerText), buttons: [...document.querySelectorAll('a,button')].map(b => b.innerText).filter(t => t && t.length < 40) })).catch(() => ({ body: '', headings: [], buttons: [] }));
     if (!mobile) r.perf = await page.evaluate(perfInPage).catch(() => null);
+    if (!mobile) r.craft = await page.evaluate(craftInPage).catch(() => null);
     await ctx.close();
     return r;
   };
@@ -413,7 +416,7 @@ async function browserLint(target) {
     const desk = await run(1440, 900, false);
     const phone = await run(390, 844, true);
     const s = score(desk, phone, phone.overflow > 1 ? phone.overflow : 0);
-    const extra = [...(desk.v2 ? scoreVisual(desk.v2, phone.v2) : []), ...copyTells(desk.text.body, desk.text.headings, desk.text.buttons, desk.h1), ...scorePerf(desk.perf)];
+    const extra = [...(desk.v2 ? scoreVisual(desk.v2, phone.v2) : []), ...copyTells(desk.text.body, desk.text.headings, desk.text.buttons, desk.h1), ...scorePerf(desk.perf), ...scoreCraft(desk.craft), ...briefLeak(desk.text.body)];
     for (const f of extra) {
       if (s.flags.some(x => x.id === f.id)) continue;
       if (f.id === 'aurora-blobs' && s.flags.some(x => x.id === 'orb')) continue;

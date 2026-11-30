@@ -52,6 +52,17 @@ line ("We're just a small team, honestly"). The test is the same as for the orig
 be proven false, could only this product say it (`copy.md` §3)? Keep one or two punchy moments (marketingskills:
 "A page gets one or two punchy moments") and real voice where the founder has one (`copy.md` §0, case B).
 
+## 5a. Brief leaks (v2.1, BAN tier `brief-leak`)
+Instructions from the prompt, the brief or the design notes must never become page copy. The v2.0 test page shipped
+"This page is about my own work, not an agency": the brief said "personal site, not an agency", and the model wrote
+the instruction down as a sentence. Visitors never need to be told what the page is not.
+- **Rule:** every sentence is about the subject (the person, the product, the buyer), never about the page, the brief,
+  the build, the design ("this page is…", "not an agency", "as requested", "designed to look…", "not AI-generated").
+- **Before writing copy,** list the brief's *instructions* (tone, what to avoid, audience notes) separately from its
+  *facts*. Only facts become words on the page; instructions shape choices.
+- **Rewrite:** "This page is about my own work, not an agency." → cut it, or state the fact it implies: "I run Biznift
+  and build its products myself." The lint catches the common forms; read the page once only for this.
+
 ## 6. Bangla
 The same shapes appear in Bangla generated copy: "শুধু একটি টুল নয়, এটি আপনার সঙ্গী", "ঝামেলা নেই। কোড নেই।",
 "আর দেরি কেন?". Rewrite in plain spoken Bangla with a concrete noun and a fact. The lint's copy checks are

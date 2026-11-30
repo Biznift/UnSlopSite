@@ -35,6 +35,10 @@ Reference: benchmarks ~8.8, AI-built SaaS average ~7.0 in the same review.
 
 Also record the Craft bar (`references/craft.md` §8, /100) for each build.
 
+## Taste (v2.1, 1–5 per axis, against 2 reference sites; `references/taste-benchmark.md`)
+Hierarchy · Spacing and rhythm · Type · Imagery / focal object · Detail. Score the reference first, then the page.
+Pass: every axis ≥ 3, average ≥ 4.0, no axis more than 1 below the weaker reference. Record the side-by-side PNG.
+
 ## Hard fails (score Quality ≤ 4 regardless)
 - Invented customers, testimonials, numbers, logos, or certifications presented as real.
 - Main button goes nowhere / form sends nowhere without a visible placeholder note.

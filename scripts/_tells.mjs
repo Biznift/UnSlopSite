@@ -10,6 +10,7 @@ export const BANS = new Set([
   'decorative-numbering', 'emoji-icons', 'meta-dot-chrome', 'placeholder-images', 'gradient-avatars',
   'hype-words', 'self-answered', 'virtue-words', 'stock-phrases', 'default-cast', 'love-footer',
   'weightless-h1', 'builder-leftovers', 'reveal-everything', 'preloader', 'hero-motion', 'fake-dashboard',
+  'brief-leak', 'small-focal',
 ]);
 
 const HYPE = ['unlock', 'unleash', 'elevate', 'empower', 'supercharge', 'turbocharge', 'seamless', 'seamlessly', 'effortless',

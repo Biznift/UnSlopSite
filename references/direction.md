@@ -41,6 +41,15 @@ Before any look, list what only this product has. Each line must be checkable in
 
 If line 3 is empty, the hero becomes a labelled mock of line 1 in the scene of line 2, never decoration.
 
+## 2b. Focal object and brand shape (mandatory, v2.1)
+
+Write two lines in DESIGN.md before the token plan:
+- **Focal object:** what owns the first screen (≥ 35%; ≥ 55% for a product hero), its kind, and its density plan
+  (≥ 12 readable items, real states). Pick the hero H1–H6 and the spine S1–S5 from `compositions.md`.
+- **Brand shape:** one recurring shape from the subject's world (a row, a ticket, a tile, a timeline node) used in the
+  hero, one section and the favicon. Not a shape from a reference site or a national flag.
+Then set exact values from `premium-craft.md` (type scale and tracking, two text tones, rings, one lift, controls).
+
 ## 3. Token plan (write it, then build from it)
 
 - **Colour:** 4–6 named roles: `bg`, `surface`, `text`, `muted`, `accent`, optional `accent-2`/`signal`. One accent used with intent. See `color-tokens.md`.

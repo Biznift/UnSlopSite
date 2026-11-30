@@ -4,13 +4,42 @@ All notable changes to this skill. Format based on [Keep a Changelog](https://ke
 versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [2.1.0] - 2026-12-01
+Why: pages built with v2.0 passed the slop lint but still looked like a careful template. Al Amin's verdict on the
+v2.0 showcase was "the UI isn't that good", and the plain v2.0 test page was too empty. An audit found the cause: the
+skill was mostly bans plus self-graded checks, with few exact positive values, no composition for a founder without a
+portrait, no measure of focal-object size or density, and no comparison against real top sites. Measurements from
+linear.app, vercel.com, stripe.com, raycast.com, resend.com, framer.com, rauno.me, paco.me, leerob.com and
+brittanychiang.com (2026-12-01) are in `premium-craft.md` §9 and the maintainer's knowledge base, pass 5.
 ### Added
+- `references/premium-craft.md`: exact values for type scale, display tracking, H1:body ratio, two text tones, container
+  and section spacing, rings, the layered lift, radii, controls, the focal object's density, atmosphere, a detail
+  checklist, and the measured reference table.
+- `references/compositions.md`: the mandatory focal-object rule, the brand-shape step, named heroes H1–H6 (incl. the
+  *Split workbench* for founders without a portrait) and page spines S1–S5.
+- `references/taste-benchmark.md` + `scripts/benchmark.mjs`: screenshot the first screen next to two reference sites,
+  measure the same craft values on each, build a side-by-side PNG and a 5-axis scoring worksheet with a gate.
+- `scripts/_craft.mjs`: lint flags `small-focal` (BAN), `thin-focal`, `pale-on-pale`, `flat-hierarchy`, `poster-h1`,
+  `brief-leak` (BAN), and notes `loose-display`, `font-cdn`.
+- `shoot.mjs --slices` (one shot per screen height; `critique.mjs` uses it) and an ffprobe check for `--video` recordings.
+- Founder partials: `assets/sections/founder-workbench-hero.html`, `founder-ventures.html`, `founder-path.html`,
+  `founder-links.html`. Premium tokens in `tokens.css` (`--surface-raised`, `--text-2`, `--faint`, `--ring`, `--lift`,
+  `--highlight`, display tracking, zeroed for Bangla).
+- Fixture `evals/fixtures/pale-empty/` (the "too empty" founder page with a brief leak).
 - `references/product-truth.md` wired into `SKILL.md` Step 5 and the reference map (one data source, auth CTAs, nav size, states).
 - `assets/readme-cover.svg`: GitHub-safe cover for the repository homepage.
 ### Changed
+- `SKILL.md`: v2.1 rules 5–8 (focal object, exact values, no brief leaks, taste benchmark), Direction §2b, the benchmark
+  in the gate, the Craft bar capped at 85 when the benchmark average is below 4.0.
+- `self-critique.md` and `critique.mjs`: open slices, craft measurements and four new questions (focal, empty, leaks, taste).
+- `typography.md` §Loading: self-host or inline subset fonts, fallback metric overrides for CLS, offline hand-over.
+- `copy-tells.md` §5a: brief leaks. `direction.md` §2b, `saas-pages.md` (founder without a portrait), `craft.md`,
+  `slop-tells.md`, `qa-checklist.md`, `reference-sites.md`, `DESIGN.template.md`, `evals/rubric.md`, `evals/README.md`.
+- `evals/fixtures/good` and `good-bn`: the hero mock is now a dense, larger focal object (the old 3-row mock fails v2.1).
 - `copy-tells.md`: explicit three-beat slogan row; `reference-sites.md`: pattern-class table (ledger, pricing, calm trust).
 - `qa-checklist.md`: product-truth failure checks.
-- `README.md`: clearer first screen, badges, mode table, collapsed install paths, shorter v2 highlights.
+- `README.md`: clearer first screen, badges, mode table, collapsed install paths, shorter v2 highlights; version badge 2.1.0.
 ### Removed
 - Duplicate orphans `references/banned-phrases.md` and `references/feel-references.md` (folded into `copy-tells.md` / `reference-sites.md`).
 

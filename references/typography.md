@@ -11,7 +11,7 @@
 - **Case:** sentence case for headings and buttons. Tiny uppercase letter-spaced labels: 0–2 per page.
 - **Numbers:** `font-variant-numeric: tabular-nums` in tables, pricing, stats.
 - **No faux styles:** `font-synthesis: none;` to avoid fake bold/italic.
-- **Loading:** self-host or use the provider's `display=swap`; preload only the 1–2 files used above the fold; subset when possible.
+- **Loading:** self-host (see §Loading below); preload only the 1–2 files used above the fold; subset when possible.
 
 ## Choosing a face (v2.0: criteria, not a menu)
 
@@ -34,6 +34,26 @@ A face from the flagged list is fine when a written reason exists (brand font, r
 CAP-tier `templated-font` note so you look twice. Inter or the system stack is a good body face; "Inter for
 everything at one weight" is the lazy version (`inter-everything`). Don't let a serif or italic accent word in
 the H1 become automatic: that is the second-wave default.
+
+## Loading (v2.1): self-host, subset, and match the fallback
+
+A Google Fonts `<link>` costs an extra connection, blocks on a third party, fails offline (a downloaded `index.html`
+falls back to Arial and looks cheap) and swaps late, which shifts layout. Defaults:
+1. **Self-host** the woff2 files next to the page (`/fonts/…`), one variable file per family when it exists.
+   For a single-file hand-over, inline a **latin subset** as a base64 `data:` URL (≈ 40–60 KB per family; keep the page
+   ≤ 500 KB). Bangla needs the Bengali subset too; keep it as a separate file with `unicode-range`.
+2. **Subset** to the scripts you use: `pyftsubset font.ttf --unicodes="U+0000-00FF,U+2013-201D,U+2026,U+2192" --flavor=woff2`
+   (needs `pip install fonttools brotli`). Google's `css2` API already serves per-script woff2 files you can download.
+3. `font-display: swap` plus **fallback metric overrides**, so the swap doesn't move text:
+   ```css
+   @font-face { font-family: "Body Fallback"; src: local("Arial"); size-adjust: 104%; ascent-override: 92%;
+                descent-override: 24%; line-gap-override: 0%; }
+   body { font-family: "Your Body", "Body Fallback", system-ui, sans-serif; }
+   ```
+   Get the numbers from the font's metrics (Fontaine, `next/font` or `capsize` compute them) or tune until the fallback
+   screenshot and the real one line-wrap the same.
+4. `<link rel="preload" as="font" type="font/woff2" crossorigin>` for the 1–2 files above the fold only.
+The lint reports a third-party font CDN as `font-cdn` (note) and layout shift as `cls-high`.
 
 ## Bangla (বাংলা)
 

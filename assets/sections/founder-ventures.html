@@ -1,0 +1,26 @@
+<!-- Founder spine S3: uneven ventures bento (compositions.md §4). 7/5 then 4/4/4 on 12 columns, 16px gaps.
+     The flagship tile is dark with a live widget; every tile shows something real. No icon-only tiles, no lorem.
+     Unknown descriptions: leave them out or use [[CONFIRM: one line on what X does]]. -->
+<section class="fv" id="work" aria-labelledby="fv-title">
+  <div class="fv__head"><h2 id="fv-title">[[One company, a handful of products.]]</h2><p>[[One muted sentence about how they work]]</p></div>
+  <div class="fv__grid">
+    <article class="fv__card fv__card--flag"><span class="fv__role">[[Role]]</span><h3>[[Company]]</h3><p>[[Fact]]</p><!-- live widget: a working toggle, a mini run --></article>
+    <article class="fv__card fv__card--wide"><span class="fv__role">[[Role]]</span><h3>[[Product]]</h3><!-- 3–4 sample rows of the product's object --></article>
+    <article class="fv__card"><i class="fv__tile" style="background:oklch(55% .13 250)" aria-hidden="true">[[I]]</i><span class="fv__role">[[Role]]</span><h3>[[Venture]]</h3></article>
+    <article class="fv__card"><i class="fv__tile" style="background:oklch(60% .15 40)" aria-hidden="true">[[C]]</i><span class="fv__role">[[Role]]</span><h3>[[Venture]]</h3></article>
+    <article class="fv__card"><i class="fv__tile" style="background:oklch(50% .10 300)" aria-hidden="true">[[T]]</i><span class="fv__role">[[Role]]</span><h3>[[Venture]]</h3></article>
+  </div>
+</section>
+<style>
+.fv{max-width:var(--container);margin:0 auto;padding:128px 32px}
+.fv__head{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:end;margin-bottom:56px}
+.fv__head h2{font-size:clamp(2rem,1.3rem + 2vw,3rem);letter-spacing:var(--tracking-h2);line-height:1.06;margin:0}.fv__head p{color:var(--muted);margin:0}
+.fv__grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.fv__card{grid-column:span 4;background:var(--surface-raised);border-radius:12px;box-shadow:var(--ring);padding:24px;min-height:168px;display:flex;flex-direction:column;justify-content:flex-end}
+.fv__card--flag{grid-column:span 7;min-height:300px;background:oklch(20% .02 262);color:oklch(96% .005 262);box-shadow:none;justify-content:flex-start}
+.fv__card--wide{grid-column:span 5;justify-content:flex-start}
+.fv__role{font-size:13px;color:var(--muted)}.fv__card--flag .fv__role{color:oklch(72% .015 262)}
+.fv__card h3{font-size:26px;letter-spacing:-.025em;margin:6px 0 0}.fv__card--flag h3{font-size:40px}
+.fv__tile{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:600;margin-bottom:auto;box-shadow:var(--highlight)}
+@media (max-width:920px){.fv__head{grid-template-columns:1fr;gap:16px}.fv__grid>*{grid-column:1/-1!important}.fv{padding:88px 20px}}
+</style>

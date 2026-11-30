@@ -24,8 +24,11 @@ const run = (script, extra) => {
   catch (e) { if (e.status === 3) { console.error(e.stdout || e.stderr); process.exit(3); } if (e.status === 4 || e.status === 0) return e.stdout; if (e.stdout) return e.stdout; console.error('Failed: ' + (e.stderr || e.message).split('\n')[0]); process.exit(1); }
 };
 const lint = JSON.parse(run('lint-slop.mjs', ['--json']));
-run('shoot.mjs', ['--out', shotsDir]);
-const shots = fs.readdirSync(shotsDir).filter(f => /\.png$/.test(f)).map(f => path.relative(process.cwd(), path.join(shotsDir, f)));
+run('shoot.mjs', ['--out', shotsDir, '--slices']);
+const allShots = fs.readdirSync(shotsDir).filter(f => /\.png$/.test(f)).sort();
+const shots = allShots.filter(f => !/-slice-/.test(f)).map(f => path.relative(process.cwd(), path.join(shotsDir, f)));
+const slices = allShots.filter(f => /-slice-/.test(f)).map(f => path.relative(process.cwd(), path.join(shotsDir, f)));
+const c = lint.details?.desktop?.craft || null;
 
 const rows = lint.flags.filter(f => f.weight > 0 || f.waived).map(f => `| ${f.id} | ${f.waived ? 'waived' : lint.bans.includes(f.id) ? 'BAN' : 'CAP'} | ${f.msg.replace(/\|/g, '/').slice(0, 180)} | _what you see in the shot_ | _the fix, from slop-tells.md_ |`);
 const md = `# Critique, round ${round}
@@ -36,6 +39,14 @@ H1: "${lint.h1 || ''}"
 
 ## Screenshots (open every one before writing a word)
 ${shots.map(s => `- ${s}`).join('\n') || '- (none written; check shoot.mjs output)'}
+
+## Slices at real size (v2.1: open these; the full-page shot is a thumbnail)
+${slices.map(s => `- ${s}`).join('\n') || '- (none)'}
+
+## Craft measurements (premium-craft.md targets in brackets)
+${c ? `- H1: ${Math.round(c.h1?.size || 0)}px, tracking ${c.h1?.trackingEm}em [−0.02 to −0.045], ${c.h1?.lines} lines [2–4], H1:body ${c.ratio} [≥ 3.3]
+- Focal object: ${c.focal ? `${c.focal.tag} (${c.focal.kind}), ${Math.round(c.focal.share * 100)}% of the first screen [≥ 35%; ≥ 55% product hero], ${c.focal.textItems ?? '–'} readable items [≥ 12 in a mock]` : 'none found'}
+- Small detail text in the first screen: ${c.smallTextFirstScreen} · 1px rings: ${c.rings} · darkest large surface L=${c.surfaces?.minLum} · dark share ${Math.round((c.surfaces?.darkShare || 0) * 100)}%` : '- (browser mode only)'}
 
 ## Lint flags (confirm each against the screenshot; a flag is a lead, not a verdict)
 | id | tier | lint says | evidence in the shot | fix |
@@ -51,6 +62,10 @@ ${rows.join('\n') || '| (none) | | | | |'}
 6. Proof: is every number, logo, quote and name real and sourced, or a [[CONFIRM]] placeholder?
 7. Type and colour: are the fonts and accent from DESIGN.md with a written reason, or from habit?
 8. Phone: at 390px, is anything cramped, clipped, overlapping or hidden?
+9. Focal: does ONE specific object own the first screen, dense and honest (premium-craft.md §6)? Or is it small, sparse or decorative?
+10. Empty: is any stretch of the page (a slice) mostly empty background with one line of text?
+11. Leaks: does any sentence talk about the page, the brief or the process instead of the subject ("not an agency", "this page is")?
+12. Taste: run \`node scripts/benchmark.mjs ${target} --round ${round}\` and score against two references (taste-benchmark.md).
 
 ## Hostile reviewer prompt (give this to a fresh sub-agent with the screenshots, not your reasoning)
 > You are a designer who posts "this site is AI-generated" call-outs. Look only at these screenshots.

@@ -8,9 +8,11 @@
 <link rel="stylesheet" href="../../../assets/tokens.css">
 <style>
 :root{--accent:oklch(42% 0.09 165)}
-.hero{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center;padding-block:72px}
-.mock{border:1px solid var(--border);border-radius:var(--radius);background:#fff;padding:16px;font-size:14px}
-.mock table{width:100%;border-collapse:collapse}.mock td{padding:8px;border-top:1px solid var(--border)}
+.hero{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center;padding-block:56px}
+h1{letter-spacing:-0.035em;line-height:1.04}
+.mock{margin:0;border:1px solid var(--border);border-radius:var(--radius);background:#fff;padding:16px 18px;font-size:14px;box-shadow:0 1px 2px rgb(20 40 30/.05),0 24px 48px -16px rgb(20 40 30/.18)}
+.mock-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:600}
+.mock table{width:100%;border-collapse:collapse}.mock th{text-align:left;font-size:12px;font-weight:500;color:var(--muted);padding:6px 8px}.mock td{padding:9px 8px;border-top:1px solid var(--border)}
 .tag{font-size:12px;color:var(--muted)}
 nav{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
 nav a{margin-left:12px;display:inline-flex;align-items:center;min-height:32px;padding:0 4px}
@@ -25,10 +27,15 @@ nav a{margin-left:12px;display:inline-flex;align-items:center;min-height:32px;pa
 <p>Ledgerly sends polite reminders on day 1, 7 and 14, and shows who owes you what. For freelancers and two-person studios.</p>
 <p><a class="btn btn-primary" href="#start">Start free</a> <a class="btn btn-secondary" href="#how">See how it works</a></p>
 <p class="tag">Free for 5 clients · No card needed</p></div>
-<figure class="mock" aria-label="Example invoice list"><div class="tag">Example data</div>
-<table><tr><td>Studio Nord</td><td class="num">€1,200</td><td>Reminder 2 sent</td></tr>
+<figure class="mock" aria-label="Example invoice list"><div class="mock-head"><span>Invoices · November</span><span class="tag">Example data</span></div>
+<table><tr><th>Client</th><th>Amount</th><th>Status</th></tr>
+<tr><td>Studio Nord</td><td class="num">€1,200</td><td>Reminder 2 sent</td></tr>
 <tr><td>Kite &amp; Co</td><td class="num">€640</td><td>Paid</td></tr>
-<tr><td>Pine Labs</td><td class="num">€2,050</td><td>Due in 3 days</td></tr></table></figure>
+<tr><td>Pine Labs</td><td class="num">€2,050</td><td>Due in 3 days</td></tr>
+<tr><td>Oda Print</td><td class="num">€380</td><td>Reminder 1 sent</td></tr>
+<tr><td>Marsh Audio</td><td class="num">€1,760</td><td>Paid</td></tr>
+<tr><td>Fieldwork</td><td class="num">€920</td><td>Overdue 4 days</td></tr>
+<tr><td>Halden Books</td><td class="num">€410</td><td>Draft</td></tr></table></figure>
 </section>
 <section class="container section" id="how"><h2>From sent to paid, without awkward emails</h2>
 <p>Connect your invoices, pick a tone, and Ledgerly follows up on schedule. You see every reminder before it goes.</p></section>

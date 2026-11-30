@@ -81,6 +81,17 @@ taste-skill copy-tells (T), marketingskills copywriting (M), and community threa
 | Builder leftovers: `.lovable.app` links, "Vite + React" title, generator meta, "Made with" badge | BAN | `builder-leftovers` | Remove before launch | checkanysite.com |
 | The avoidance aesthetic: every tell removed, nothing put in their place | BAN | (screenshot) | Commit one signature move tied to the concept (`direction.md`) | SP A110 |
 
+### v2.1 craft flags (the "careful template" look; `premium-craft.md`, `compositions.md`)
+| Tell | Tier | Lint id | Fix |
+|---|---|---|---|
+| Biggest first-screen visual covers < 20% of the screen | BAN | `small-focal` | One focal object ≥ 35% (≥ 55% product hero), dense and labelled |
+| Focal mock with < 10 readable items (4 rows and white space) | CAP | `thin-focal` | ≥ 12 items, real states, counters that agree |
+| Whole page light-on-light, no dark band, imagery or strong fill | CAP | `pale-on-pale` | Focal object, one dark band, or real imagery |
+| H1 under 2.4× the body size | CAP | `flat-hierarchy` | H1:body ≥ 3.3 |
+| H1 wraps to 5+ lines at 1440 | CAP | `poster-h1` | 2–4 lines: shorter words or smaller size |
+| Brief or process words on the page ("not an agency", "this page is") | BAN | `brief-leak` | Cut, or state the fact (`copy-tells.md` §5a) |
+| Untracked display type, third-party font CDN | note | `loose-display`, `font-cdn` | −0.02 to −0.045em; self-host (`typography.md` §Loading) |
+
 ## Copy tells (details and rewrites: `copy-tells.md`)
 
 | Tell | Tier | Lint id |

@@ -66,6 +66,9 @@ dated) · Contact (or a contact section) · Shop/Services only if real · Legal 
    identity block (name, role, place), placed beside the H1 and never as a pill above it. The primary CTA leads to the work
    ("Explore my products"); the secondary leads to the person ("Read my story" / "Message me"). The signature visual is
    the **"What I'm building" register**: a live-looking ledger of products with status, *not* an abstract shape.
+   **No real portrait (v2.1):** don't fall back to a text-only hero (too empty) or a decorative shape beside a poster H1.
+   Use `compositions.md` H1 *Split workbench*: the flagship product as a dense, labelled window (≥ 35% of the first
+   screen) with the other ventures in its sidebar, so identity and work share one focal object.
 2. **Products / portfolio ledger.** Apply the multi-product rule below.
 3. **Journey / timeline** with real years. Draw it with P10.
 4. **About + philosophy.** A short paragraph, one statement (a P7 line reveal is allowed here), interests.

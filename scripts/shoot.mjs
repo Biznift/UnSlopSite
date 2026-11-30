@@ -4,7 +4,9 @@
 //
 // Usage:
 //   node scripts/shoot.mjs <url | file.html | folder> [more targets...] [--out .unslopsite/shots]
-//        [--widths 1440,390] [--no-full] [--wait 1200] [--json] [--scale 2] [--reduced-motion] [--video]
+//        [--widths 1440,390] [--no-full] [--wait 1200] [--json] [--scale 2] [--reduced-motion] [--video] [--slices]
+//   --slices           also save one screenshot per screen height (<name>-<w>-slice-NN.png, max 12). Full-page shots
+//                      shrink to a thumbnail when you look at them; slices show detail at real size (self-critique.md).
 //   --scale N          device scale for phone widths (default 2, like a real phone). 390px shots are therefore
 //                      780px wide on disk; that is expected. Use --scale 1 for 390px-wide files.
 //   --reduced-motion   emulate prefers-reduced-motion: reduce (files get a "-reduced" suffix).
@@ -15,13 +17,23 @@
 // anything that is still invisible: that is content some visitors may never see.
 // Needs: Node 18+ and Playwright (npm i -D playwright && npx playwright install chromium).
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { loadPlaywright, launch, toUrl, slug, parseArgs, settle, dismissConsent, ensureDir, INSTALL_HINT } from './_lib.mjs';
 
-const args = parseArgs(process.argv.slice(2), ['no-full', 'json', 'help', 'reduced-motion', 'video']);
+const args = parseArgs(process.argv.slice(2), ['no-full', 'json', 'help', 'reduced-motion', 'video', 'slices']);
 if (args.help || !args._.length) {
   console.log('Usage: node scripts/shoot.mjs <url|file.html|folder> [...] [--out dir] [--widths 1440,390] [--no-full] [--wait ms] [--json] [--scale 2] [--reduced-motion] [--video]');
   process.exit(args.help ? 0 : 2);
+}
+// ffprobe check: a recording that is empty, black or 0 s long is worse than none. Needs ffprobe on PATH; skipped otherwise.
+function checkVideo(file) {
+  try {
+    const out = execFileSync('ffprobe', ['-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_frames,width,height:format=duration,size', '-of', 'json', file], { encoding: 'utf8' });
+    const j = JSON.parse(out); const st = (j.streams || [])[0] || {}; const dur = +((j.format || {}).duration || 0); const frames = +(st.nb_read_frames || 0);
+    const ok = dur >= 2 && frames >= 30 && +(j.format || {}).size > 20000;
+    return { ok, seconds: +dur.toFixed(1), frames, size: `${st.width}x${st.height}`, note: ok ? 'video looks valid' : 'video is too short, empty or broken: re-record before handing it over' };
+  } catch (e) { return { ok: null, note: 'ffprobe not found or failed; open the video once yourself before sharing it' }; }
 }
 const outDir = ensureDir(path.resolve(args.out || '.unslopsite/shots'));
 const widths = String(args.widths || '1440,390').split(',').map(Number).filter(Boolean);
@@ -154,6 +166,16 @@ for (const target of args._) {
         const height = Math.min(pageHeight, 16000);
         await page.screenshot({ path: full, fullPage: height === pageHeight, clip: height === pageHeight ? undefined : { x: 0, y: 0, width: w, height } });
         vp.files.fullPage = full;
+        if (args.slices) {
+          vp.files.slices = [];
+          const n = Math.min(12, Math.ceil(pageHeight / h));
+          for (let i = 0; i < n; i++) {
+            await page.evaluate(y => window.scrollTo(0, y), i * h); await page.waitForTimeout(450);
+            const f = path.join(outDir, `${name}-${w}${sfx}-slice-${String(i + 1).padStart(2, '0')}.png`);
+            await page.screenshot({ path: f }); vp.files.slices.push(f);
+          }
+          await page.evaluate(() => window.scrollTo(0, 0));
+        }
       }
     } catch (e) {
       vp.error = e.message.split('\n')[0];
@@ -189,6 +211,7 @@ for (const target of args._) {
     } catch (e) { pageReport.videoError = e.message.split('\n')[0]; }
     const video = page.video(); await ctx.close();
     if (video) { const dest = path.join(outDir, `${name}${sfx}-motion.webm`); try { await video.saveAs(dest); pageReport.video = dest; } catch (e) { pageReport.videoError = e.message; } }
+    if (pageReport.video) pageReport.videoCheck = checkVideo(pageReport.video);
     fs.rmSync(vdir, { recursive: true, force: true });
   }
   report.pages.push(pageReport);
@@ -215,10 +238,11 @@ else {
       console.log(`  ${v.width}px  ${issues.length ? 'CHECK:' : 'OK'}`);
       for (const i of issues) console.log(`     - ${i}`);
       if (v.deviceScaleFactor > 1) console.log(`     note: ${v.width}px shots are saved at ${v.deviceScaleFactor}x (${v.width * v.deviceScaleFactor}px wide), like a real phone screen.`);
-      console.log(`     files: ${Object.values(v.files).map(f => path.relative(process.cwd(), f)).join(', ')}`);
+      console.log(`     files: ${Object.values(v.files).flat().map(f => path.relative(process.cwd(), f)).join(', ')}`);
     }
     if (p.video) console.log(`  video: ${path.relative(process.cwd(), p.video)}`);
     if (p.videoError) console.log(`  video failed: ${p.videoError}`);
+    if (p.videoCheck) console.log(`  video check: ${p.videoCheck.note}${p.videoCheck.seconds ? ` (${p.videoCheck.seconds}s, ${p.videoCheck.frames} frames, ${p.videoCheck.size})` : ''}`);
   }
   console.log(`\nReport: ${path.relative(process.cwd(), path.join(outDir, 'shoot-report.json'))}`);
   console.log('Next: open the screenshots and review them with references/qa-checklist.md §2.');

@@ -1,4 +1,4 @@
-# Self-critique loop (v2.0)
+# Self-critique loop (v2.0, taste benchmark and slices added in v2.1)
 
 v1.x scored its own Craft bar and handed over at ≥ 90. Pages still shipped that strangers recognised as generated,
 because the builder grades its own homework. v2 adds a loop with **evidence, fresh eyes and a hard gate**.
@@ -9,7 +9,7 @@ superdesign (critique-and-fix over named tells), Krebs (count distinct tells). M
 ## Each round
 1. **Shoot and lint in one command:**
    `node scripts/critique.mjs <url-or-file> --round 1`
-   → `.unslopsite/shots/round-1/*.png` (1440 and 390, first screen and full page) and `.unslopsite/critique.md`
+   → `.unslopsite/shots/round-1/*.png` (1440 and 390: first screen, full page and **one slice per screen height**) and `.unslopsite/critique.md`
    (flags table, the questions the lint can't answer, a hostile-reviewer prompt).
 2. **Open every screenshot** (Read the PNG files). Fill the *evidence* column: confirm or reject each flag from what
    you see. A flag you can't see in the shot gets "not visible; check code".
@@ -22,11 +22,22 @@ superdesign (critique-and-fix over named tells), Krebs (count distinct tells). M
    in the H1/sub → rhythm → polish. Change the direction (not just the CSS) if 4+ tells remain after round 2.
 6. Next round. Stop when the gate passes or after round 3.
 
+## v2.1: look at slices, then benchmark
+- **Open the slices, not only the full page.** A full-page PNG shrinks to a thumbnail when you view it; spacing, tracking,
+  ring and density problems only show at real size. Open every `*-slice-NN.png` at 1440 and the first three at 390.
+- **Taste benchmark** after the lint is clean: `node scripts/benchmark.mjs <target> --subtype <type> --round N --phone`
+  and score yourself against two references (`taste-benchmark.md`). The lint finds what looks generated; the benchmark
+  finds what looks mediocre.
+- **Craft questions** (answer from the slices): Does one focal object own the first screen? Is the H1 tracked tight and
+  ending in 2–4 lines? Do two text tones show in each section? Does every surface have a ring and only one a lift? Is any
+  area of the page empty for more than one screen? (`premium-craft.md` §8)
+
 ## The gate (hand-over is blocked until it passes)
 - `node scripts/lint-slop.mjs <target> --strict` exits 0: **no open BAN-tier tell**, no `[[CONFIRM]]` left for a launch
   build (a preview may keep them, listed), weighted level not high.
 - **Distinct tells ≤ 1** (0–1 = low on Krebs' scale). 2–3 means keep fixing; 4+ means go back to `direction.md` §4a.
 - The fresh reviewer's top 3 have been fixed or answered.
+- **Taste benchmark** (v2.1): every axis ≥ 3, average ≥ 4.0, no axis more than 1 below the weaker reference (`taste-benchmark.md` §4).
 - Craft bar scored **after** this loop, with the caps in `craft.md` §8 (open BAN → max 80; 4+ tells → max 70).
 
 ## Waivers (when the brief asked for a "tell")

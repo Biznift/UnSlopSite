@@ -60,6 +60,10 @@ Steal the **decision**, not a look. Pair with a real row above when you can.
 | Comparison-table pricing | Feature diffs people care about; one recommended plan; FAQ beside billing | Three identical cards that only change the price |
 | Calm trust (fintech / health / B2B) | Tinted neutrals, one accent, written empty/error states | Neon accents; stock handshake photos as "trust" |
 
+## Measured values and side-by-side (v2.1)
+Type sizes, tracking, radii, shadow styles and section padding measured from these sites on 2026-12-01 are in
+`premium-craft.md` §9. Put your first screen next to two of them with `scripts/benchmark.mjs` (`taste-benchmark.md`).
+
 ## How to use a reference without copying it
 1. Write the quality in one line: "Linear: one huge real product window directly under a plain H1."
 2. Apply it with this product's own subject (`direction.md` §2a): its screen, its scene, its words.

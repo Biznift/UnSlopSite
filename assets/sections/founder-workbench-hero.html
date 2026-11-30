@@ -1,0 +1,56 @@
+<!-- Founder hero H1 "Split workbench" (compositions.md §2). Use when there is no real portrait:
+     the flagship product is the focal object, the other ventures sit in its sidebar.
+     Values: premium-craft.md §1, §4, §6. Fill every [[...]] from the brief; never invent facts. -->
+<section class="fh" aria-labelledby="fh-title">
+  <div class="fh__wrap">
+    <div class="fh__copy">
+      <p class="fh__who"><b>[[Name]]</b> · [[Role, Company]], [[Place]]</p>
+      <h1 id="fh-title">[[One sentence in their voice: what they build and for whom]]</h1>
+      <p class="fh__lede">I run <b>[[Company]]</b>, [[role]] <b>[[Product]]</b> … [[one fact about where they came from]].</p>
+      <div class="fh__ctas">
+        <a class="btn btn--primary" href="#work">See what I run</a>
+        <a class="btn btn--secondary" href="[[main channel URL]]" rel="me noopener">[[Watch / Read / Message]]</a>
+      </div>
+    </div>
+    <div class="fh__stage">
+      <div class="fh__app" aria-hidden="true" inert>
+        <div class="fh__top"><span class="fh__dots"></span><span class="fh__crumb">[[Company]] / <b>[[Flagship]]</b></span></div>
+        <div class="fh__body">
+          <aside class="fh__side">
+            <small>Ventures</small>
+            <a class="on"><i style="background:oklch(55% .12 155)"></i>[[Flagship]]<span>[[role]]</span></a>
+            <a><i style="background:oklch(55% .13 250)"></i>[[Venture 2]]<span>[[role]]</span></a>
+            <a><i style="background:oklch(60% .15 40)"></i>[[Venture 3]]<span>[[role]]</span></a>
+          </aside>
+          <div class="fh__main">
+            <!-- The flagship's core object with 8–12 rows of realistic sample data, real states (running / done / error),
+                 counters that agree with the rows. ≥ 12 readable items. -->
+          </div>
+        </div>
+      </div>
+      <p class="fh__caption">Illustration with sample data, [[Flagship]] <button type="button" class="fh__replay">Run it again</button></p>
+    </div>
+  </div>
+</section>
+<style>
+.fh{padding:72px 0 0}
+.fh__wrap{max-width:var(--container);margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,5.3fr) minmax(0,6.7fr);gap:48px;align-items:start}
+.fh__copy{padding-top:40px}
+.fh__who{color:var(--muted);font-size:14px;margin:0 0 28px}.fh__who b{color:var(--text)}
+.fh h1{font-size:clamp(2.5rem,1.4rem + 3.2vw,3.875rem);line-height:1.02;letter-spacing:var(--tracking-display);font-weight:650;margin:0}
+.fh__lede{margin-top:24px;font-size:18px;color:var(--text-2);max-width:31em}.fh__lede b{color:var(--text);font-weight:600}
+.fh__ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.fh__stage{margin-right:-120px}
+.fh__app{border-radius:14px;background:var(--surface-raised);box-shadow:var(--ring),var(--lift);overflow:hidden;font-size:13px}
+.fh__top{display:flex;align-items:center;gap:12px;height:44px;padding:0 14px;border-bottom:1px solid var(--border);background:var(--surface)}
+.fh__body{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:440px}
+.fh__side{background:var(--surface);border-right:1px solid var(--border);padding:12px 10px}
+.fh__side a{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:7px}
+.fh__side a.on{background:var(--surface-raised);box-shadow:var(--ring)}
+.fh__side i{width:18px;height:18px;border-radius:5px}.fh__side span{margin-left:auto;color:var(--faint);font-size:11.5px}
+.fh__main{padding:18px 20px}
+.fh__caption{display:flex;justify-content:space-between;margin-top:14px;padding-right:120px;font-size:12.5px;color:var(--muted)}
+@media (max-width:1100px){.fh__stage{margin-right:0}.fh__caption{padding-right:0}}
+@media (max-width:920px){.fh__wrap{grid-template-columns:1fr}.fh__copy{padding-top:0}}
+@media (max-width:560px){.fh__body{grid-template-columns:1fr}.fh__side{display:none}}
+</style>

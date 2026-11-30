@@ -40,6 +40,14 @@ Open the 1440 and 390 PNGs and answer honestly:
 11. **Product truth** (`product-truth.md`): counts agree everywhere; meta matches live vs planned; auth CTAs correct;
     full name or safe fallback; nav has no empty/coming-soon items; no duplicate tool lists; content visible with motion off.
 
+### v2.1 premium checks (from the slices, not the full-page thumbnail)
+- [ ] One focal object owns the first screen (≥ 35%), dense (≥ 12 items) and labelled if it is a mock.
+- [ ] H1 tracked −0.02 to −0.045em, 2–4 lines, ≥ 3.3× body; two text tones in every section.
+- [ ] Rings on surfaces, one layered lift, 44px buttons with an inset highlight.
+- [ ] No slice that is mostly empty background; no sentence about the page or the brief.
+- [ ] Taste benchmark run; every axis ≥ 3, average ≥ 4.0 (`taste-benchmark.md`).
+- [ ] Fonts self-hosted or inlined; CLS ≤ 0.1; works offline when handed over as a file.
+
 ## 3. Finish basics (lint covers most)
 Title · meta description · favicon · OG image · `lang` · one H1 · alt text · canonical · 404 · privacy/terms links ·
 footer year · no console errors · no broken images · no horizontal scroll at 390 · title ≤ ~60 chars · description 120–160 ·

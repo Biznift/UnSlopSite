@@ -49,6 +49,12 @@ Supporting patterns (2–4, from motion.md P1–P13): …
 Still sections (≥ 1/3): …
 Reduced-motion behaviour: …
 
+## Focal object and brand shape (v2.1, compositions.md §1)
+Focal object (what owns the first screen, ≥ 35%): … · Kind: product UI / working tool / DOM mock / real photo / artefact / type-led (`data-focal`, reason: …)
+Density plan (≥ 12 readable items, real states): …
+Brand shape (one recurring shape from the subject's world, used in hero + one section + favicon): …
+Hero (H1–H6) and spine (S1–S5) from compositions.md: …
+
 ## Composition (from references/ui-modern.md)
 Recipe: R1 Asymmetric · R2 Stacked · R3 Tool-hero · R4 Chapters · R5 Sticky story · R6 Bento · R7 Editorial (pick one)
 Approved treatments (0–2): light nav blur · brand wash · grain · product chrome · dark band · hairlines · none (say why)
@@ -88,6 +94,10 @@ hype words (unlock, seamless, supercharge, revolutionize), "It's not X, it's Y",
 ## Verify: critique rounds (references/self-critique.md)
 | Round | BAN open | Distinct tells | Fresh-eyes top issue | Fixed |
 |---|---|---|---|---|
+
+## Verify: taste benchmark (references/taste-benchmark.md; gate: every axis ≥ 3, average ≥ 4.0)
+| Round | References | Hierarchy | Spacing | Type | Focal | Detail | Biggest gap |
+|---|---|---|---|---|---|---|---|
 
 ## Verify: Craft bar (references/craft.md §8; open BAN caps at 80, 4+ tells at 70)
 | Area | Score | Missing |

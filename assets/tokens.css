@@ -13,6 +13,15 @@
   --signal-warn: oklch(70% 0.14 75);
   --signal-err:  oklch(55% 0.18 25);
 
+  /* v2.1 premium roles (premium-craft.md §2, §4): two text tones, raised cards, rings, one lift */
+  --surface-raised: oklch(99.5% 0.002 90);  /* cards and the focal window: lighter than --bg */
+  --text-2:   oklch(36% 0.012 260);         /* body you want read; --muted for meta */
+  --faint:    oklch(68% 0.01 260);          /* captions, table heads */
+  --ring:     0 0 0 1px oklch(22% 0.01 260 / 0.08);
+  --lift:     0 1px 1px oklch(22% 0.02 260 / .04), 0 2px 4px oklch(22% 0.02 260 / .04),
+              0 8px 16px -4px oklch(22% 0.02 260 / .06), 0 24px 48px -12px oklch(22% 0.02 260 / .14); /* ONE element */
+  --highlight: inset 0 1px 0 oklch(100% 0 0 / .14); /* dark buttons and tiles */
+
   /* Type */
   --font-display: ui-sans-serif, system-ui, sans-serif;
   --font-body:    ui-sans-serif, system-ui, sans-serif;
@@ -24,6 +33,8 @@
   --step-3:  clamp(1.95rem, 1.55rem + 2vw, 2.75rem);
   --step-4:  clamp(2.25rem, 1.6rem + 3.5vw, 4.25rem);
   --leading-tight: 1.1;
+  --tracking-display: -0.035em;  /* H1; H2 -0.03em; never on Bangla */
+  --tracking-h2: -0.03em;
   --leading-body: 1.6;
   --measure: 65ch;
 
@@ -54,6 +65,8 @@
   --leading-body: 1.8;
   --leading-tight: 1.35;
   letter-spacing: 0;
+  --tracking-display: 0;
+  --tracking-h2: 0;
 }
 
 /* Optional dark theme: only if DESIGN.md says so */

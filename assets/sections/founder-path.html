@@ -1,0 +1,20 @@
+<!-- Founder "path on a rule" (compositions.md §4). 3–4 dated steps; years only if real. The current step in accent ink. -->
+<section class="fp" id="path" aria-labelledby="fp-title">
+  <h2 id="fp-title">[[From X to Y.]]</h2>
+  <ol class="fp__steps">
+    <li><span class="fp__yr">[[2017]]</span><h3>[[What they did]]</h3><p>[[One plain sentence]]</p></li>
+    <li><span class="fp__yr">[[2018]]</span><h3>[[Next step]]</h3><p>[[One plain sentence]]</p></li>
+    <li><span class="fp__yr fp__yr--now">Now</span><h3>[[Today]]</h3><p>[[One plain sentence]]</p></li>
+  </ol>
+</section>
+<style>
+.fp{max-width:var(--container);margin:0 auto;padding:128px 32px}
+.fp h2{font-size:clamp(2rem,1.3rem + 2vw,3rem);letter-spacing:var(--tracking-h2);margin:0 0 56px}
+.fp__steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);position:relative}
+.fp__steps::before{content:"";position:absolute;left:0;right:0;top:2rem;height:1px;background:var(--border)}
+.fp__steps li{position:relative;padding-right:40px}
+.fp__yr{display:inline-block;background:var(--bg);padding-right:16px;font-size:clamp(2.5rem,1.5rem + 2.6vw,4rem);font-weight:650;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.fp__yr--now{color:var(--accent)}
+.fp h3{font-size:19px;margin:28px 0 0}.fp p{color:var(--muted);margin:8px 0 0;max-width:24em}
+@media (max-width:920px){.fp__steps{grid-template-columns:1fr;gap:40px}.fp__steps::before{display:none}.fp{padding:88px 20px}}
+</style>

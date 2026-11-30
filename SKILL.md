@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works in any agent that reads Agent Skills. Optional scripts need Node.js 18+ and Playwright (npm i -D playwright; npx playwright install chromium). Without them, use the manual checklists.
 metadata:
   author: Al Amin
-  version: "2.0.0"
+  version: "2.1.0"
   homepage: https://github.com/Biznift/UnSlopSite
 ---
 
@@ -23,6 +23,13 @@ floating pill nav, card kit, "it isn't just X, it's Y"):
 2. Nothing from the **BAN list** (`slop-tells.md`) ships unless the brief asked for it and a waiver records why.
 3. Hand-over only when `lint-slop.mjs --strict` passes and the **self-critique loop** found ≤ 1 distinct tell (`self-critique.md`).
 4. Every ban comes with a positive move: show the product, the subject's own world, real proof, one signature move.
+
+**v2.1: not-slop is the floor, premium is the bar.** A page with zero tells can still look like a careful template.
+5. Every page has **one focal object** owning the first screen (≥ 35%; ≥ 55% for a product hero), dense and honest,
+   plus a **brand shape** (`compositions.md`). No portrait? Use the *Split workbench* hero, never a text-only page.
+6. Build from **exact values**, not adjectives: tracked display type, two text tones, rings, one lift (`premium-craft.md`).
+7. Brief instructions never become page copy (`brief-leak`, `copy-tells.md` §5a).
+8. Before hand-over, put the first screen **next to two real reference sites** and score it honestly (`taste-benchmark.md`).
 
 ## Three modes: pick one first
 
@@ -77,7 +84,8 @@ it anyway with the 3 biggest assumptions, then continue unless they object.
 ## Step 4: Direction (`references/direction.md`), mandatory and written
 
 0. **Subject inventory** (5 lines: core object, scene, real artefacts, brand facts as values, buyer's words) and the
-   **default twin** (first-wave and second-wave) in DESIGN.md. Then **three directions** that differ on ≥ 3 axes, each
+   **default twin** (first-wave and second-wave) in DESIGN.md, then the **focal object + brand shape** (§2b; hero H1–H6 and
+   spine S1–S5 from `references/compositions.md`). Then **three directions** that differ on ≥ 3 axes, each
    borrowing one named quality from `references/reference-sites.md`; check `.unslopsite/history.json` so this project
    doesn't repeat the last one's palette, display font or hero. Pick one and record why.
 1. Write a **concept sentence** that names the product's own world (not "modern SaaS landing page").
@@ -97,6 +105,8 @@ it anyway with the 3 biggest assumptions, then continue unless they object.
 
 - **Existing project:** build in its stack and conventions. **New:** plain HTML/CSS unless the user or host
   tool already uses a framework (Next.js, React, Astro, Lovable/Bolt projects…). State the choice in one line.
+- **Premium values first:** set type, tracking, text tones, spacing, rings, lift and controls from `premium-craft.md`;
+  founder pages start from the `assets/sections/founder-*.html` partials.
 - **Modern UI first:** read `ui-modern.md` and `components.md`. In DESIGN.md name one composition recipe (R1–R7)
   and 0–2 approved treatments. Start section markup from `assets/sections/` (adapt; don't ship empty scaffolds).
   Anti-slop still wins — modern ≠ purple glow or fake proof.
@@ -128,22 +138,25 @@ it anyway with the 3 biggest assumptions, then continue unless they object.
 
 1. `node scripts/critique.mjs <url-or-file> --round N` → screenshots at 1440 and 390 plus the lint, written to
    `.unslopsite/critique.md` (flags table, questions the lint can't answer, a hostile-reviewer prompt).
-   `shoot.mjs` alone adds overflow, console-error, broken-image and "still invisible" checks; `--video` records the
-   motion, `--reduced-motion` checks the calm version.
+   `shoot.mjs` alone adds overflow, console-error, broken-image and "still invisible" checks; `--slices` saves one shot per
+   screen height (open these: full-page shots hide detail), `--video` records the motion and checks it with ffprobe,
+   `--reduced-motion` checks the calm version.
 2. `lint-slop.mjs` reports **BAN-tier tells**, the **distinct-tell count** (0–1 low, 2–3 medium, 4+ high), copy tells,
    lab speed and page weight, finish gaps and open `[[CONFIRM]]` placeholders.
 3. **Open every screenshot** and fill the evidence column. Give the screenshots and the hostile-reviewer prompt to a
    **fresh sub-agent** if you can (not your reasoning); otherwise answer it cold yourself. Fix ≤ 5 things per round,
    biggest first; change the direction, not just CSS, if 4+ tells remain after round 2.
 4. **Gate:** `lint-slop.mjs --strict` passes (no open BAN, waivers have reasons), distinct tells ≤ 1, fresh-eyes top 3
-   handled. Then score the **Craft bar** (`craft.md` §8): an open BAN caps it at 80, 4+ tells at 70. Hand over at ≥ 90.
+   handled, and the **taste benchmark** passes: `node scripts/benchmark.mjs <target> --subtype <type> --phone` puts your
+   first screen beside two reference sites; every axis ≥ 3, average ≥ 4.0 (`taste-benchmark.md`). Then score the
+   **Craft bar** (`craft.md` §8): open BAN caps it at 80, 4+ tells at 70, benchmark < 4.0 at 85. Hand over at ≥ 90.
 5. Lint flags are evidence, not verdicts. A flag that the brief explicitly asked for is fine; waive it and say so.
 No Node/Playwright? Use the manual pass in `references/qa-checklist.md` and say the checks were manual.
 
 ## Step 7: Hand over
 
 Plain-language summary: what was built, **how to see it**, decisions made, the critique result (rounds, BAN/tell
-count, waivers), the Craft score, every `[[CONFIRM]]` still open with its unlock, assets the user must supply, and the
+count, waivers, taste-benchmark scores and the side-by-side image), the Craft score, every `[[CONFIRM]]` still open with its unlock, assets the user must supply, and the
 **launch checklist** from `references/a11y-perf-seo.md`. Scope ends at
 *code ready + launch checklist*; the user does publishing, domain, and account steps.
 **Serve & share the preview:**
@@ -187,6 +200,9 @@ help with visual polish if the user wants, but BRIEF.md and the facts rule still
 | Questions, levels, decide-for-me | `references/intake.md`, `references/question-bank.md` |
 | Redesign, audit, review report, keep/change, redirects | `references/redesign.md` |
 | Subject inventory, default twin, 3 directions, history, token plan | `references/direction.md`, `assets/directions.json` |
+| Exact craft values: type scale, tracking, text tones, rings, lift, controls, measured reference table | `references/premium-craft.md` |
+| Focal object rule, brand shape, named heroes H1–H6 and page spines S1–S5 (incl. founder without a portrait) | `references/compositions.md`, `assets/sections/founder-*.html` |
+| Side-by-side taste benchmark against reference sites | `references/taste-benchmark.md`, `scripts/benchmark.mjs` |
 | Modern UI recipes, approved treatments | `references/ui-modern.md`, `references/components.md`, `assets/sections/` |
 | What looks AI-made: BAN/CAP tiers with fixes, lint ids | `references/slop-tells.md` |
 | Real sites to steer by, what to take from each | `references/reference-sites.md` |
