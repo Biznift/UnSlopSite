@@ -92,6 +92,19 @@ taste-skill copy-tells (T), marketingskills copywriting (M), and community threa
 | Brief or process words on the page ("not an agency", "this page is") | BAN | `brief-leak` | Cut, or state the fact (`copy-tells.md` §5a) |
 | Untracked display type, third-party font CDN | note | `loose-display`, `font-cdn` | −0.02 to −0.045em; self-host (`typography.md` §Loading) |
 
+### v3.1 web floor and "alive" flags (`scripts/_floor.mjs`, `hand-made.md`)
+| Flag | Tier | What it means |
+|---|---|---|
+| `zoom-disabled`, `focus-removed`, `clickable-div`, `placeholder-label` | FLOOR (blocks like BAN; not counted as AI-look) | Some visitors cannot use the page. Human sites fail these too (Linear, Stripe, Vercel did on 2026-12-05), so they never count toward "looks AI-made". |
+| `sparkle-icon` | BAN | ✨ or a sparkles icon for "AI". |
+| `icon-tiles` | CAP (2) | ≥ 3 same-size tinted squares holding one icon each: the 2026 tasteful default. Notion uses them; fine once with intent. |
+| `status-dot` | CAP (1) | A pulsing dot outside a product mock with nothing live behind it. |
+| `subtitle-reflex` | CAP (1) | ≥ 85% of section headings carry a one-line subtitle. |
+| `no-hover-states` / `no-press-state` | CAP (2) / note | Controls never answer the pointer or the press: the page feels like a mock-up. |
+| `word-wall` | CAP (2) | ≥ 3 screens and not one real picture, product frame or diagram ("anti-slop slop"). |
+| `radius-nesting` | note | Inner boxes as round as the box around them. |
+| `botsplaining`, `reassurance-stack`, `staccato` | CAP | Copy that narrates the screen; stacked "No card · Cancel anytime"; "Simple. Fast. Secure." |
+
 ## Copy tells (details and rewrites: `copy-tells.md`)
 
 | Tell | Tier | Lint id |

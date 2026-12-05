@@ -33,6 +33,10 @@ Output: `COPY.md` from `assets/COPY.template.md` (or straight into the page when
 - `node scripts/copy-lint.mjs COPY.md --strict` (contrast frames, negation runs, virtue and hype words, stock lines,
   default names, fragment headings, generic CTA pairs, unsourced proof, brief leaks, placeholders). Fix every FIX line.
 - Three tests per key line (`copy.md` §3): can you picture it? could it be false? could a competitor sign it unchanged?
+  **Competitor swap:** put the closest competitor's name in; every line that still fits gets a mechanism, number, place or
+  decision (`hand-made.md` §5). **Mechanism over feeling:** "fast" → what happens and how long it takes, from the facts.
+- v3.1 lint also catches: text that narrates the screen ("Click the button below", `botsplaining`), stacked reassurance
+  lines (`reassurance-stack`), and staccato slogans ("Simple. Fast. Secure.", `staccato`).
 - Read the H1 + subhead aloud. Every number, name and quote has a source or a `[[CONFIRM]]` with what unlocks it.
 - Bangla: the lint is English-only; check `copy-tells.md` §6 (Bangla) by hand and say so.
 

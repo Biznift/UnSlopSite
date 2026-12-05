@@ -25,7 +25,9 @@ commands (github.com/pbakaus/impeccable, Apache-2.0) and Hallmark's polish depth
 | "colours are dull / wrong" | **colour** | Derive from the brand colour in OKLCH; tint neutrals; one accent with a job. | `color-tokens.md` |
 | "add animation", "feels static" / "too much movement" | **motion** / **calm** | One signature motion + 2–4 small ones; transform/opacity only; reduced-motion safe. Or remove motion without a job. | `motion.md` |
 | "looks AI-made", "remove the slop" | **de-slop** | Fix only the lint and visual tells (BAN first), each with its positive move. Layout stays. | `slop-tells.md`, `copy-tells.md` |
-| "broken on mobile", "not finished", "edge cases" | **harden** | 390/768/1440 layouts, focus, contrast, tap targets ≥ 24px, empty/loading/error states, overflow-x clip. | `qa-checklist.md`, `product-truth.md` §6 |
+| "broken on mobile", "not finished", "edge cases" | **harden** | Web floor first (real links/buttons, focus ring, zoom on, labels), then 390/768/1440 layouts, contrast, tap targets ≥ 24px, empty/loading/error states, overflow-x clip. | `hand-made.md` §2, `qa-checklist.md`, `product-truth.md` §6 |
+| "feels dead", "too flat", "looks like a mock-up", "nothing happens when I hover" | **alive** | Hover (pointer devices only), press and focus states on every control and linked card in the site's own colours; ::selection, favicon, tabular numbers. No new motion beyond 90–240ms feedback. | `hand-made.md` §3, §7 |
+| "too empty", "too plain", "only text" | **picture** | Add the focal object or real pictures by the ladder (owner material → product in HTML → diagram → licensed photo); never a fake product or person. | `hand-made.md` §4, `visuals.md` |
 | "make this section better" | **section** | Rebuild one section with a better shape from `compositions.md` §4 in the site's own system. | `compositions.md`, `components.md` |
 
 ## 3. Check and hand over

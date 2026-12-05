@@ -3,7 +3,7 @@
 For: "make me a website / landing page / homepage / pricing page", docs or a PRD, or a clear product description.
 Coming from Idea mode? `RESEARCH.md` and the approved plan replace Steps 1–3: start at Step 4.
 Load as you go: `references/intake.md` + `question-bank.md` (Step 2) · `direction.md`, `page-anatomy.md`,
-`compositions.md` (Step 4) · `premium-craft.md`, `ui-modern.md`, `components.md`, `copy.md`, `copy-tells.md`,
+`compositions.md`, `hand-made.md` §8 (Step 4) · `hand-made.md` §2–5, `premium-craft.md`, `ui-modern.md`, `components.md`, `copy.md`, `copy-tells.md`,
 `seo-copy.md` (Step 5) · `self-critique.md`, `taste-benchmark.md` (Step 6). Others only when the step names them.
 
 ## Step 1. Look (no questions yet)
@@ -35,8 +35,10 @@ Feature demos only if the content warrants them (`feature-demos.md` §1). Show a
    if yes. Score the plan on six axes; anything < 3 is revised before code.
 4. Token plan in `DESIGN.md` (`assets/DESIGN.template.md`): palette from the brand colour (OKLCH, `color-tokens.md`), type
    chosen by criteria (`typography.md`), spacing, radius/shadow policy, one signature motion (`motion.md`).
-5. Optional, when the user wants to see options: build 2–3 **hero variants** as small HTML files side by side
-   (`.unslopsite/variants/`) and let them pick. Refine the chosen one; don't blend them.
+5. **Choose by looking** (default when the brand look is not fixed; `hand-made.md` §8): build 2–3 hero-only directions as
+   small HTML files (`.unslopsite/variants/`) that differ on ≥ 2 of composition, type voice, colour/material; run
+   `node scripts/compare.mjs` on them and show `compare.html` with one line each and a recommendation. "You decide" or no
+   answer → the recommended one. Refine it; never blend. Skip only if the user said "just build it".
 
 ## Step 5. Build: hero first
 - **Stack:** existing project → its stack. New → plain HTML/CSS unless a framework is already in use. Say it in one line.
@@ -49,15 +51,20 @@ Feature demos only if the content warrants them (`feature-demos.md` §1). Show a
 - **Product truth** when there are counts, plans, auth or tools: one data source, meta matches the page, auth-aware CTAs,
   nav sized to working routes (`product-truth.md`).
 - **Words first** with Copy mode's method (`modes/copy.md` §2–4); SEO copy per page (`seo-copy.md`).
-- Every interactive state (hover, focus-visible, press; empty/loading/error where needed). Content visible without JS;
-  the H1 is never hidden or typed out; reveals never leave opacity 0.
-- Visuals: real screenshots if given; otherwise a dense, honest mock labelled "Illustration" (`visuals.md`).
+- **Floor and alive layer** (`hand-made.md` §2–3): real links and buttons, visible focus, zoom on, labelled fields; every
+  control answers hover (pointer devices only), press and focus; empty/loading/error states where needed. Content
+  visible without JS; the H1 is never hidden or typed out; reveals never leave opacity 0.
+- **Pictures by the ladder** (`hand-made.md` §4): the owner's real material first, then the product rebuilt in HTML,
+  a mechanism diagram, licensed photos, generated atmosphere last (never a fake product, person or place). One real
+  picture on the first screen; no 3-screen stretch of only words.
+- **Proof of research** (`hand-made.md` §5): three owner-only details per page (a dated number, a place, a decision with
+  its reason, an admission, the buyer's own words). Competitor-swap test on the H1, subhead and every section heading.
 - Speed and SEO built in: ≤ 500 KB first load, JS ≤ 100 KB (≤ 30 KB static), CSS ≤ 60 KB, ≤ 4 font files, titles, meta,
   JSON-LD, OG, sitemap (`a11y-perf-seo.md`).
 - Host tools (Lovable, v0, Bolt, Cursor): paste DESIGN.md's *Project instructions* block into the tool's persistent rules.
 
 ## Step 6. Verify: critique loop (max 3 rounds, `self-critique.md`)
-`node scripts/critique.mjs <target> --round N` (or your browser tool + `qa-checklist.md`). Open every slice. Fresh reviewer
+`node scripts/critique.mjs <target> --round N` (or your browser tool + `qa-checklist.md` + `hand-made.md` §9). Hover, press and tab through the page yourself: screenshots cannot show states. Open every slice. Fresh reviewer
 answers first word **ship / fix / rebuild**. Fix ≤ 5 things per round, biggest first. Gate: SKILL.md §3. Then
 `node scripts/benchmark.mjs <target> --subtype <type> --phone` and score honestly; then the Craft bar (`craft.md` §8).
 

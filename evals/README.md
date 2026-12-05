@@ -8,9 +8,11 @@
 | `briefs.json` | End-to-end builds/redesigns/reviews to compare **with vs without** the skill |
 | `rubric.md` | AI-look, Quality and Intake scores |
 | `dry-runs.md` | Two simulated non-coder intakes (Bangla new build, English redesign) and the gaps they fixed |
-| `fixtures/` | Sample pages for testing the scripts: `slop/` (many tells), `motion-slop/` (AI motion slop), `second-wave/` (the 2026 "tasteful" template: cream + serif + terracotta, pill nav, card kit, copy tells), `good/`, `good-bn/` (Bangla), `old-site/` (redesign audit), `pale-empty/` (v2.1: the "too empty" founder page: no focal object, pale-on-pale, a brief leak), `copy/` (v3.0: `slop.md` and `good.md` copy decks for `copy-lint.mjs`) |
+| `fixtures/` | Sample pages for testing the scripts: `slop/` (many tells), `motion-slop/` (AI motion slop), `second-wave/` (the 2026 "tasteful" template: cream + serif + terracotta, pill nav, card kit, copy tells), `good/`, `good-bn/` (Bangla), `old-site/` (redesign audit), `pale-empty/` (v2.1: the "too empty" founder page: no focal object, pale-on-pale, a brief leak), `copy/` (v3.0: `slop.md` and `good.md` copy decks for `copy-lint.mjs`), `tasteful-default/` (v3.1: broken web floor + icon tiles, live dot, sparkle, subtitle reflex, botsplaining, reassurance stack, staccato) |
+| `selftest.mjs` | v3.1: runs every checker on the fixtures and compares with the expected result. `node evals/selftest.mjs` (exit 1 on any failure; browser rows skipped without Playwright) |
 
 ## Script self-test
+One command: `node evals/selftest.mjs`. The individual checks:
 ```bash
 npm i -D playwright && npx playwright install chromium     # once
 node scripts/lint-slop.mjs evals/fixtures/slop     # expect HIGH, ~8 flags, 1 placeholder
@@ -34,6 +36,10 @@ node scripts/copy-lint.mjs evals/fixtures/copy/good.md --strict   # expect exit 
 node scripts/kept.mjs --before evals/fixtures/old-site && node scripts/kept.mjs --after evals/fixtures/old-site   # expect passed, exit 0
 node scripts/kept.mjs --after evals/fixtures/good       # expect exit 4: form, email field, GA script and tracking ID missing
 node scripts/audit-report.mjs evals/fixtures/second-wave # expect AI-look HIGH, P1 list of BAN tells, AUDIT.md written
+# v3.1
+node scripts/lint-slop.mjs evals/fixtures/tasteful-default   # expect WEB FLOOR: zoom-disabled, focus-removed, clickable-div, placeholder-label; icon-tiles, status-dot, subtitle-reflex, sparkle-icon
+node scripts/compare.mjs evals/fixtures/second-wave evals/fixtures/good   # writes .unslopsite/compare/compare.html
+node scripts/audit-report.mjs evals/fixtures/tasteful-default --no-shots  # run twice: the second report opens with "Since the last audit"
 ```
 
 ## Comparing with and without the skill

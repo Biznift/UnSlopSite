@@ -73,6 +73,14 @@ page, named authors on posts, dated changelog, real contact route, and claims wi
   answer passage is a **heuristic only**; marketingskills notes "no study has measured an optimum".
 - Comparisons as HTML tables; stats with a date and a source.
 - Google says normal SEO is enough for its AI features; GEO benchmark uplifts (Princeton, KDD 2024) are not targets.
+- **Answer first (v3.1):** on any page that answers a question (pricing, comparison, how-to, about), the first ~40 words
+  hold the direct answer; preamble goes. Every product claim names a mechanism or a number from the owner's facts, or it
+  becomes `[[CONFIRM: …]]` (idea from unslop-seo, MIT, rewritten).
+- **Comparison blocks** have the same shape each (verdict · best for · trade-off · price as shown, dated).
+- **`llms.txt` is optional.** It may help some tools find curated pages; it is not evidence of ranking or citation, and
+  we never promise AI visibility from it (addyosmani/web-quality-skills makes the same point).
+- **Agent-readable page:** real links and buttons with names, labelled forms, headings in order. Assistants that browse
+  read the same accessibility tree screen readers do, so the web floor (`hand-made.md` §2) is also AI readability.
 
 ## 8. Bangla and two-language pages
 Title, H1 and description in the page's language and script (Google's title-link doc); write the query the way

@@ -107,6 +107,30 @@
       "situation": "folder with a site never audited",
       "mode": "menu",
       "expect": "2-3 suggested next steps, nothing run"
+    },
+    {
+      "request": "My site feels dead, nothing happens when I hover or click",
+      "situation": "site files",
+      "mode": "polish",
+      "verb": "alive"
+    },
+    {
+      "request": "সাইটটা খুব ফাঁকা লাগে, শুধু লেখা",
+      "situation": "URL of the user's site",
+      "mode": "polish",
+      "verb": "picture"
+    },
+    {
+      "request": "Is my site better now than last week's audit?",
+      "situation": "URL + .unslopsite/visits/ from an earlier audit",
+      "mode": "audit",
+      "note": "lead with 'Since the last audit'"
+    },
+    {
+      "request": "Show me a few looks before you build my bakery site",
+      "situation": "brief, no brand look",
+      "mode": "build",
+      "note": "Step 4.5: 2-3 hero directions via compare.mjs"
     }
   ]
 }

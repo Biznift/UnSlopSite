@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Paperline: contracts for small agencies</title>
+<meta name="description" content="Paperline drafts, sends and tracks client contracts for small agencies, with e-signatures and reminders built in.">
+<link rel="icon" href="data:,">
+<!-- Fixture (v3.1): the 2026 "tasteful default" + a broken web floor. Neutral palette, one blue accent, no purple,
+     no gradients, so the first-wave checks stay quiet; the floor and alive checks should fire. -->
+<style>
+*{box-sizing:border-box} *:focus{outline:none}
+body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#1f2328;background:#fff}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:700}
+.navlink{cursor:pointer;margin-left:20px;color:#444}
+h1{font-size:56px;line-height:1.08;letter-spacing:-.02em;margin:56px 0 16px;max-width:760px}
+h2{font-size:32px;margin:0 0 8px}
+.sub{color:#59636e;margin:0 0 32px}
+.cta{display:inline-block;background:#2563eb;color:#fff;padding:12px 20px;border-radius:8px;cursor:pointer}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#59636e;margin-top:16px}
+.dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.35}}
+section{padding:72px 0;border-top:1px solid #eaeef2}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.item{border:1px solid #e5e7eb;border-radius:12px;padding:20px;background:#fff}
+.tile{width:44px;height:44px;border-radius:10px;background:#eff6ff;display:grid;place-items:center;margin-bottom:14px}
+.tile svg{width:20px;height:20px}
+.inner{border-radius:12px;background:#f6f8fa;padding:12px}
+form{display:flex;gap:8px;margin-top:20px}
+input{padding:12px;border:1px solid #d0d7de;border-radius:8px;width:280px}
+@media (max-width:700px){.grid{grid-template-columns:1fr}h1{font-size:40px}}
+</style></head><body>
+<div class="wrap">
+<header><span class="logo">Paperline</span><nav><span class="navlink" onclick="location.href='#features'">Features</span><span class="navlink" onclick="location.href='#pricing'">Pricing</span><div class="cta" onclick="location.href='#start'">Try it</div></nav></header>
+<main>
+<h1>Contracts that send, sign and chase themselves</h1>
+<p class="sub">Simple. Fast. Secure. Paperline drafts the contract from your proposal and reminds clients until it is signed.</p>
+<div class="cta" onclick="location.href='#start'">Start drafting</div>
+<p class="status"><span class="dot"></span> All systems operational</p>
+<p class="status">No credit card required · Cancel anytime · Set up in minutes</p>
+
+<section id="features"><h2>Features</h2><p class="sub">Click the button below to see every feature in detail.</p>
+<div class="grid">
+<div class="item"><div class="tile"><svg viewBox="0 0 20 20" class="lucide-sparkles"><circle cx="10" cy="10" r="6" fill="#2563eb"/></svg></div><h3>Drafts from proposals</h3><p>Turns an accepted proposal into a contract.</p></div>
+<div class="item"><div class="tile"><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" fill="#2563eb"/></svg></div><h3>E-signatures</h3><p>Clients sign on a phone.</p></div>
+<div class="item"><div class="tile"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6" fill="#2563eb"/></svg></div><h3>Reminders</h3><p>Polite nudges on day 3 and 7.</p></div>
+<div class="item"><div class="tile"><svg viewBox="0 0 20 20"><rect x="4" y="4" width="12" height="12" fill="#2563eb"/></svg></div><h3>Audit trail</h3><p>Every view and signature logged.</p></div>
+</div></section>
+
+<section><h2>How it works</h2><p class="sub">This section shows how a contract moves from draft to signed.</p>
+<div class="item"><div class="inner"><p>Draft → Send → Sign → File</p></div></div></section>
+
+<section id="pricing"><h2>Pricing</h2><p class="sub">One plan for small teams.</p><p>$[[CONFIRM: price]] per month.</p></section>
+
+<section id="start"><h2>Get started</h2><p class="sub">Join the waitlist in seconds.</p>
+<form><input type="email" placeholder="Work email"><button type="submit" class="cta">Join</button></form></section>
+</main>
+<footer><p>© 2026 Paperline</p></footer>
+</div></body></html>

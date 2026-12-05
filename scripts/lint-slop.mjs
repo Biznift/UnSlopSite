@@ -11,13 +11,17 @@
 //       --strict: also exit 4 if open placeholders, a "high" AI-look level, or any unwaived BAN-tier tell remain.
 // Waivers: .unslopsite/waivers.json  {"flag-id": "reason the brief asked for it"}  (in the cwd or the target folder).
 // v2.0: second-wave tells (scripts/_tells.mjs), copy tells, page-weight budgets, distinct-tell tier (Krebs: 4+ = high).
+// v3.1: web floor + alive layer (scripts/_floor.mjs): zoom-disabled, focus-removed, clickable-div, placeholder-label,
+//       sparkle-icon (BAN), icon-tiles, status-dot, subtitle-reflex, no-hover-states, word-wall; botsplaining, staccato.
 // v2.1: premium-craft checks (scripts/_craft.mjs): small-focal, thin-focal, pale-on-pale, flat-hierarchy, poster-h1, brief-leak.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { loadPlaywright, launch, toUrl, parseArgs, settle, INSTALL_HINT } from './_lib.mjs';
 import { FILLER, PLACEHOLDER_RE, PROOF_RE } from './_tells.mjs';
-import { BANS, copyTells, visualTellsInPage, scoreVisual, staticVisual, htmlParts, perfInPage, scorePerf, tellTier } from './_tells.mjs';
+import { BANS, FLOOR, copyTells, visualTellsInPage, scoreVisual, staticVisual, htmlParts, perfInPage, scorePerf, tellTier } from './_tells.mjs';
 import { craftInPage, scoreCraft, briefLeak } from './_craft.mjs';
+import { floorInPage, scoreFloor, staticFloor } from './_floor.mjs';
 
 const args = parseArgs(process.argv.slice(2), ['json', 'strict', 'static', 'help']);
 if (args.help || !args._.length) {
@@ -39,6 +43,14 @@ function staticLint(target) {
   };
   walk(path.resolve(target));
   const all = files.map(f => [f, fs.readFileSync(f, 'utf8')]);
+  // Linked local stylesheets outside the folder (e.g. a shared tokens.css) are part of the page too.
+  for (const [f, src] of all.filter(([f]) => /\.html?$/i.test(f))) {
+    for (const m of src.matchAll(/<link[^>]+rel=["']?stylesheet["']?[^>]*href=["']([^"'#?]+\.css)["']|<link[^>]+href=["']([^"'#?]+\.css)["'][^>]*rel=["']?stylesheet/gi)) {
+      const href = m[1] || m[2]; if (/^(https?:)?\/\//i.test(href)) continue;
+      const p = path.resolve(path.dirname(f), href);
+      if (fs.existsSync(p) && !all.some(([x]) => x === p)) all.push([p, fs.readFileSync(p, 'utf8')]);
+    }
+  }
   const text = all.map(([, s]) => s).join('\n');
   const html = all.filter(([f]) => /\.html?$/i.test(f)).map(([, s]) => s).join('\n');
   const strip = s => s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ');
@@ -88,7 +100,7 @@ function staticLint(target) {
     const noAlt = (html.match(/<img(?![^>]*\balt=)[^>]*>/gi) || []).length; if (noAlt) finish.push(`${noAlt} <img> without alt`);
   }
   const parts = htmlParts(html || '');
-  for (const f of [...staticVisual(text), ...copyTells(visible, parts.headings, parts.buttons, parts.h1), ...briefLeak(visible)]) if (!flags.some(x => x.id === f.id)) flags.push(f);
+  for (const f of [...staticVisual(text), ...staticFloor(text, html), ...copyTells(visible, parts.headings, parts.buttons, parts.h1), ...briefLeak(visible)]) if (!flags.some(x => x.id === f.id)) flags.push(f);
   return { mode: 'static', files: files.length, flags, filler: fill, placeholders, finish, h1: parts.h1 };
 }
 
@@ -385,6 +397,15 @@ function score(desk, phone, overflow) {
   return { flags, total, level, finish };
 }
 
+/** Replace <link rel=stylesheet href="file:..."> with <style> holding the same text (same cascade, now readable). */
+async function inlineLocalCss(page) {
+  const hrefs = await page.evaluate(() => [...document.querySelectorAll('link[rel~=stylesheet]')].map(l => l.href).filter(h => h.startsWith('file:'))).catch(() => []);
+  const css = {};
+  for (const h of hrefs) { try { css[h] = fs.readFileSync(fileURLToPath(h), 'utf8'); } catch { /* missing file: leave the link */ } }
+  if (!Object.keys(css).length) return;
+  await page.evaluate(map => { for (const l of document.querySelectorAll('link[rel~=stylesheet]')) { if (map[l.href] === undefined) continue; const st = document.createElement('style'); st.textContent = map[l.href]; st.dataset.inlinedFrom = l.getAttribute('href'); l.replaceWith(st); } }, css).catch(() => {});
+}
+
 async function browserLint(target) {
   const pw = await loadPlaywright();
   if (!pw) { console.error(INSTALL_HINT + '\nTip: run with --static for source-only checks.'); process.exit(3); }
@@ -396,6 +417,7 @@ async function browserLint(target) {
     await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
     await page.waitForTimeout(700); // a short entrance (≤ ~500ms) is fine; still hidden or half-typed after 700ms is not
     const early = await page.evaluate(() => { const h = document.querySelector('h1'); if (!h) return null; const cs = getComputedStyle(h); return { opacity: +cs.opacity, len: h.innerText.trim().length, clip: cs.clipPath }; }).catch(() => null);
+    if (url.startsWith('file:')) await inlineLocalCss(page); // file:// sheets are unreadable to scripts; inline them so CSS checks see them
     await settle(page, 1000);
     const r = await page.evaluate(pageChecks, { FILLER, PLACEHOLDER_SRC: PLACEHOLDER_RE.source, PROOF_SRC: PROOF_RE.source });
     r.overflow = await page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - innerWidth));
@@ -404,6 +426,7 @@ async function browserLint(target) {
     r.text = await page.evaluate(() => ({ body: document.body.innerText, headings: [...document.querySelectorAll('h1,h2,h3')].map(h => h.innerText), buttons: [...document.querySelectorAll('a,button')].map(b => b.innerText).filter(t => t && t.length < 40) })).catch(() => ({ body: '', headings: [], buttons: [] }));
     if (!mobile) r.perf = await page.evaluate(perfInPage).catch(() => null);
     if (!mobile) r.craft = await page.evaluate(craftInPage).catch(() => null);
+    if (!mobile) r.floor = await page.evaluate(floorInPage).catch(e => ({ error: String(e).slice(0, 200) }));
     await ctx.close();
     return r;
   };
@@ -411,7 +434,9 @@ async function browserLint(target) {
     const desk = await run(1440, 900, false);
     const phone = await run(390, 844, true);
     const s = score(desk, phone, phone.overflow > 1 ? phone.overflow : 0);
-    const extra = [...(desk.v2 ? scoreVisual(desk.v2, phone.v2) : []), ...copyTells(desk.text.body, desk.text.headings, desk.text.buttons, desk.h1), ...scorePerf(desk.perf), ...scoreCraft(desk.craft), ...briefLeak(desk.text.body)];
+    const fl = desk.floor && !desk.floor.error ? scoreFloor(desk.floor) : { flags: [], finish: desk.floor?.error ? [`floor checks failed to run: ${desk.floor.error}`] : [] };
+    s.finish.push(...fl.finish);
+    const extra = [...(desk.v2 ? scoreVisual(desk.v2, phone.v2) : []), ...copyTells(desk.text.body, desk.text.headings, desk.text.buttons, desk.h1), ...scorePerf(desk.perf), ...scoreCraft(desk.craft), ...fl.flags, ...briefLeak(desk.text.body)];
     for (const f of extra) {
       if (s.flags.some(x => x.id === f.id)) continue;
       if (f.id === 'aurora-blobs' && s.flags.some(x => x.id === 'orb')) continue;
@@ -442,15 +467,17 @@ try {
 } catch (e) { console.error('Could not lint: ' + e.message.split('\n')[0]); process.exit(1); }
 const waivers = loadWaivers(args._[0]);
 for (const f of result.flags) if (waivers[f.id] && f.weight > 0) { f.waived = String(waivers[f.id]); f.weight = 0; f.msg += ` (waived: ${f.waived})`; }
-result.total = result.flags.reduce((a, f) => a + f.weight, 0);
+result.total = result.flags.filter(f => !FLOOR.has(f.id)).reduce((a, f) => a + f.weight, 0);
 result.level = result.total >= 8 ? 'high' : result.total >= 4 ? 'medium' : 'low';
-result.tells = result.flags.filter(f => f.weight > 0).map(f => f.id);
+result.floor = result.flags.filter(f => f.weight > 0 && FLOOR.has(f.id)).map(f => f.id);
+result.tells = result.flags.filter(f => f.weight > 0 && !FLOOR.has(f.id)).map(f => f.id);
 result.tellTier = tellTier(result.tells.length);
-result.bans = result.tells.filter(id => BANS.has(id));
+result.bans = [...result.tells.filter(id => BANS.has(id)), ...result.floor];
 
 if (args.json) console.log(JSON.stringify(result, null, 2));
 else {
   console.log(`\nGATE: ${result.bans.length ? 'OPEN BANS ' + result.bans.length : 'no BAN-tier tells'} · distinct tells ${result.tells.length} (${result.tellTier.toUpperCase()}; 4+ = high) · weighted ${result.total} (${result.level.toUpperCase()})  [${result.mode} mode]`);
+  if (result.floor.length) console.log(`WEB FLOOR (never ships; not counted as AI-look): ${result.floor.join(', ')}`);
   if (result.bans.length) console.log(`BAN-tier (fix, or waive with the brief's reason in .unslopsite/waivers.json): ${result.bans.join(', ')}`);
   if (result.h1) console.log(`H1: "${result.h1}"`);
   const shown = result.flags.filter(f => f.weight > 0).sort((a, b) => b.weight - a.weight);

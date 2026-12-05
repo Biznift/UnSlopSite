@@ -48,6 +48,11 @@ Open the 1440 and 390 PNGs and answer honestly:
 - [ ] Taste benchmark run; every axis ≥ 3, average ≥ 4.0 (`taste-benchmark.md`).
 - [ ] Fonts self-hosted or inlined; CLS ≤ 0.1; works offline when handed over as a file.
 
+### v3.1 hand-made checks (`hand-made.md` §9)
+- `lint-slop` prints **WEB FLOOR**: must be empty (real links/buttons, focus ring, zoom on, labelled fields).
+- Hover, press and tab through the page yourself: every control answers. Screenshots cannot show this.
+- One real picture on the first screen; no 3-screen stretch of only words; three owner-only details; competitor swap passed.
+
 ## 3. Finish basics (lint covers most)
 Title · meta description · favicon · OG image · `lang` · one H1 · alt text · canonical · 404 · privacy/terms links ·
 footer year · no console errors · no broken images · no horizontal scroll at 390 · title ≤ ~60 chars · description 120–160 ·

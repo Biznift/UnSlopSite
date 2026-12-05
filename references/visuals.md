@@ -31,7 +31,8 @@ Mascots, orbs, robots, glass spheres as the *only* visual mostly appeared on wea
 
 ## Photos
 Real team/office/customer photos only. No stock photos passed off as real people or places.
-If none: no people photos. Product visuals do the work.
+If none: no people photos. Product visuals do the work. Licensed category photos (credited) and generated atmosphere
+are allowed only as labelled stand-ins, in the order of the picture ladder (`hand-made.md` §4).
 
 ## Logos and badges
 Customer logos only with permission, shown monochrome. Security/compliance badges only if held (with honest status).
@@ -39,6 +40,8 @@ App store badges only for live stores. A broken logo wall is worse than none.
 
 ## Icons
 One icon set, one stroke width, used for function (navigation, status), not decoration. No emoji as icons.
+No icon-in-a-tinted-square above every feature (`icon-tiles`), no ✨ for AI (`sparkle-icon`, BAN). Stroke matches the text
+weight beside it; `currentColor` (`hand-made.md` §7).
 
 ## Images: technical
 - Formats: AVIF/WebP with fallbacks; SVG for logos and diagrams.

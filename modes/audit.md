@@ -17,9 +17,13 @@ Several pages? Audit the homepage plus the 2–3 pages that matter most (pricing
 2. **Specificity first:** does it feel made for this product, or could a competitor swap their logo in? Answer with where.
 3. Confirm or reject each flag from what you see ("not visible; check code" is allowed). Remove false positives.
 4. Fill every `[judge]` cell with evidence (a place on the page, a quote, a measurement). Don't invent a weakness to fill a cell.
-5. Answer the 7 judged checks (squint, mirror, focal, signature, rhythm, screen budget, phone).
+5. Answer the 9 judged checks (squint, mirror + competitor swap, focal, signature, rhythm, screen budget, phone, alive,
+   hand-made). For *alive*, hover, press and tab through the page in your browser tool (`hand-made.md` §3).
+6. **Audited before?** `audit-report.mjs` keeps every run in `.unslopsite/visits/` and opens the report with what got
+   better or worse since the last one. Lead with that when the user asks "is it better now?".
 
-Severity: **P0** broken, untrue or blocking (invented or unsourced proof, sideways scroll, broken images, invisible content,
+Severity: **P0** broken, untrue or blocking (web floor: clickable divs, removed focus, zoom off, unlabelled fields;
+invented or unsourced proof, sideways scroll, broken images, invisible content,
 missing H1/title, placeholders live, failing contrast) · **P1** makes the site look generated or slow (BAN-tier tells, weak
 focal object, generic H1, over speed budget, console errors) · **P2** polish (CAP tells, finish gaps, small a11y).
 

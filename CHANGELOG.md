@@ -5,6 +5,41 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-05
+Why: Al Amin asked for a wider market study (at least 50 top-rated related skills) and a skill whose sites are top-notch in
+UI/UX with no trace of AI slop, and that feel hand-made after research. We read 59 skill repos + 7 lists (stars verified via
+the GitHub API on 2026-12-05); findings and the full table are in `docs/research.md`. Main gaps: no web floor checks, the
+"anti-slop slop" failure (stripped, dead pages; our own starter CSS had no hover or press states), the 2026 tasteful default
+only partly detected, looks chosen by reading instead of looking, audits without memory.
+### Added
+- `references/hand-made.md`: the two failures side by side; web floor; the alive layer (hover on pointer devices, press,
+  focus, small finishes); the picture ladder (owner material → product in HTML → diagram → licensed photo → generated
+  atmosphere, never a fake product/person/place); proof of research (three owner-only details, competitor-swap and
+  reference-collision tests); the second-wave tasteful default; studio details (nested radius, icon stroke, optical
+  alignment, token names); choosing a direction by looking; a done checklist.
+- `scripts/_floor.mjs` (browser + static): FLOOR flags `zoom-disabled`, `focus-removed`, `clickable-div`,
+  `placeholder-label` (block the gate, reported apart from the AI-look count); BAN `sparkle-icon`; CAP `icon-tiles`,
+  `status-dot`, `subtitle-reflex`, `no-hover-states`, `word-wall`; notes `no-press-state`, `radius-nesting`; finish items for
+  ungated hover and heading skips.
+- Copy tells in `_tells.mjs` (also used by `copy-lint.mjs`): `botsplaining`, `reassurance-stack`, `staccato`.
+- `scripts/compare.mjs`: 2–3 directions or before/after side by side at 1440 and 390 → `.unslopsite/compare/compare.html`.
+- `audit-report.mjs`: web-floor failures go to P0; every run saved in `.unslopsite/visits/`; the report opens with
+  "Since the last audit"; judged checks 8 (alive) and 9 (hand-made); competitor swap in the mirror check.
+- `evals/selftest.mjs`: runs every checker on the fixtures with expected results (17 rows); `evals/fixtures/tasteful-default/`;
+  4 new routing cases (alive, picture, follow-up audit, show looks first).
+- `docs/research.md`: the 59-skill study with verified stars, what we took and what we rejected.
+### Changed
+- `assets/tokens.css`: ships the alive layer (button hover/press, link underline colour, linked-card lift, image zoom in a
+  frame), all hover inside `@media (hover: hover) and (pointer: fine)`.
+- `lint-slop.mjs`: inlines local `file://` stylesheets before browser checks (they were unreadable to scripts, so CSS checks
+  silently passed); static mode reads linked local stylesheets outside the folder; prints a WEB FLOOR line.
+- Build: Step 4.5 "choose by looking" is the default when the brand look isn't fixed; Step 5 adds floor + alive layer,
+  picture ladder, proof of research. Redesign: compare.mjs before/after; the new site must pass the floor. Polish: new verbs
+  `alive` and `picture`; `harden` starts with the floor. Audit: 9 judged checks, follow-up comparison. Copy: competitor swap,
+  mechanism over feeling. Idea: owner-only material. `seo-copy.md` §7: answer first, comparison blocks, honest `llms.txt`,
+  agent-readable = accessible. `visuals.md`, `slop-tells.md`, `copy-tells.md` §4a, `qa-checklist.md` updated.
+- SKILL.md gate: empty WEB FLOOR, controls answer hover/press/focus, a real picture on the first screen, three owner-only details.
+
 ## [3.0.0] - 2026-12-01
 Why: Al Amin asked for one skill that can redesign, rebuild, build from scratch, audit, write web copy and turn a bare idea
 into a researched site, after a deep read of Impeccable, Superdesign, "hawlmark" (Hallmark, Nutlope/hallmark) and the other

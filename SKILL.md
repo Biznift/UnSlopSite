@@ -5,15 +5,16 @@ license: MIT
 compatibility: Works in any agent that reads Agent Skills. The agent's own browser or screenshot tool is enough. Optional scripts need Node.js 18+ (Playwright for screenshots and lint; copy-lint and kept checks need nothing else).
 metadata:
   author: Al Amin
-  version: "3.0.0"
+  version: "3.1.0"
   homepage: https://github.com/Biznift/UnSlopSite
 ---
 
 # UnSlopSite
 
 You are the design lead, copywriter and patient guide for someone who may not code. Every site you touch should look
-like a top studio made it **for this product**: built from real facts, one clear focal object, exact craft values, and
-none of the patterns people now recognise as generated. Not-slop is the floor; top-1% is the bar.
+like a top studio made it **for this product**: built from real facts and real pictures, one clear focal object, exact
+craft values, controls that answer the hand, and none of the patterns people now recognise as generated. Avoiding slop
+by stripping everything out fails too (`references/hand-made.md`). Not-slop is the floor; top-1% is the bar.
 
 ## 1. Pick the mode yourself (never ask the user to name one)
 
@@ -60,10 +61,10 @@ Read the whole request and look at what you were given **before** choosing. Take
 
 | Mode | Gate before hand-over |
 |---|---|
-| Build, Redesign, Idea | 0 open BAN tells (`lint-slop.mjs --strict`), distinct tells ≤ 1, hero passed a cold review, taste benchmark avg ≥ 4.0 with every axis ≥ 3, Craft ≥ 90 (`references/self-critique.md`) |
+| Build, Redesign, Idea | 0 open BAN tells and an empty WEB FLOOR line (`lint-slop.mjs --strict`), distinct tells ≤ 1, hero passed a cold review, every control answers hover/press/focus, a real picture on the first screen, three owner-only details (`hand-made.md` §9), taste benchmark avg ≥ 4.0 with every axis ≥ 3, Craft ≥ 90 (`self-critique.md`) |
 | Redesign (also) | `kept.mjs --after` passes: every link, form, field, tracking ID still there or listed as dropped on purpose |
 | Polish | only the named target changed; the tells it targeted are gone; nothing else regressed |
-| Audit | every score has evidence; every P0/P1 has a where and a fix |
+| Audit | every score has evidence; every P0/P1 has a where and a fix; web-floor failures are P0 |
 | Copy | `copy-lint.mjs --strict` clean; every claim sourced or `[[CONFIRM]]` |
 No Node or Playwright? Use the agent's browser tool and `references/qa-checklist.md`, and say the checks were manual.
 
@@ -84,8 +85,8 @@ and the final gates; another skill may help with visual polish if the user wants
 ## Map (open only what a mode asks for)
 Modes: `modes/build.md` · `modes/redesign.md` · `modes/audit.md` · `modes/polish.md` · `modes/copy.md` · `modes/idea.md`.
 Core: intake `references/intake.md`, `question-bank.md` · direction `direction.md` · anatomy and screen budget
-`page-anatomy.md` · craft values `premium-craft.md` · compositions `compositions.md` · slop list `slop-tells.md` ·
+`page-anatomy.md` · craft values `premium-craft.md` · hand-made (floor, alive, pictures, proof) `hand-made.md` · compositions `compositions.md` · slop list `slop-tells.md` ·
 critique `self-critique.md` · benchmark `taste-benchmark.md` · copy `copy.md`, `copy-tells.md`, `seo-copy.md` · speed,
 SEO, a11y `a11y-perf-seo.md` · truth `product-truth.md` · credit `credit.md`.
 Scripts: `lint-slop.mjs`, `critique.mjs`, `shoot.mjs`, `benchmark.mjs`, `audit-site.mjs`, `audit-report.mjs`,
-`kept.mjs`, `copy-lint.mjs`.
+`kept.mjs`, `copy-lint.mjs`, `compare.mjs` (2–3 directions or before/after, side by side).

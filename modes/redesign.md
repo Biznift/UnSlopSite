@@ -1,7 +1,7 @@
 # Redesign mode: same business, a site that looks made for it
 
 For: a URL or existing site files + "redesign / rebuild / refresh / modernise / make it professional / less AI-made".
-Load: `references/redesign.md` (levels, keep/change matrix, builder sites, redirects) · then Build mode's Steps 4–6
+Load: `references/redesign.md` (levels, keep/change matrix, builder sites, redirects) · `references/hand-made.md` · then Build mode's Steps 4–6
 (`modes/build.md`) with the old site as the material.
 
 ## 1. Read the old site (change nothing)
@@ -29,6 +29,7 @@ the feeling you want instead? 3. Anything new to show: screenshots, photos, numb
 ## 4. Rebuild on a copy
 - New folder or git branch; the live site is untouched. In a git project start from a clean tree (ask the user to commit;
   never do it for them). Name the files you will edit/create/delete first; delete nothing without approval.
+- Rebuild/Reimagine with no fixed brand look: 2–3 hero directions shown with `compare.mjs` first (`hand-made.md` §8).
 - Direction (`direction.md`): the old look is evidence and an anti-reference. The default twin includes *"the old page with
   newer fonts"*. Then Build mode Steps 4–6: hero first, cold hero review, critique loop.
 - **Keep the wiring:** edit markup inside the component that owns it; never rename a `name`, `id`, `href`, `data-testid`
@@ -39,7 +40,9 @@ the feeling you want instead? 3. Anything new to show: screenshots, photos, numb
 - `node scripts/kept.mjs --after <new-folder>` must pass. Anything dropped on purpose goes in `.unslopsite/dropped.json`
   with the owner's reason and in the hand-over.
 - `audit-site.mjs --compare old.json new.json` → *What changed / what stayed* (`references/redesign.md`).
-- Before/after side by side at 1440 and 390 (`shoot.mjs` both, or `benchmark.mjs` with the old URL as a reference).
+- Before/after side by side at 1440 and 390: `node scripts/compare.mjs <old> <new> --labels "Before,After"` → `.unslopsite/compare/compare.html`.
+- The web floor must be clean on the new site even if the old one failed it (`lint-slop` WEB FLOOR line): a redesign that keeps a
+  clickable `div` or a label-less form has not finished. Fix inside the owning component without renaming what scripts read.
 - The fresh reviewer also answers: **what did the old page do better?** Anything a visitor could do or find before that is
   harder now gets fixed or listed.
 - The project's own build, type check and tests still pass. Redirect map if any address changed.

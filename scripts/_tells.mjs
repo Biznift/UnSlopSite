@@ -19,7 +19,12 @@ export const BANS = new Set([
   'hype-words', 'self-answered', 'virtue-words', 'stock-phrases', 'default-cast', 'love-footer',
   'weightless-h1', 'builder-leftovers', 'reveal-everything', 'preloader', 'hero-motion', 'fake-dashboard',
   'brief-leak', 'small-focal',
+  // v3.1 web floor (scripts/_floor.mjs): never ships. FLOOR ids are gated but not counted as AI-look tells.
+  'zoom-disabled', 'focus-removed', 'clickable-div', 'placeholder-label', 'sparkle-icon',
 ]);
+
+/** v3.1: accessibility floor. Blocks the gate like a BAN, but is reported apart from the AI-look count (human sites fail it too). */
+export const FLOOR = new Set(['zoom-disabled', 'focus-removed', 'clickable-div', 'placeholder-label']);
 
 const HYPE = ['unlock', 'unleash', 'elevate', 'empower', 'supercharge', 'turbocharge', 'seamless', 'seamlessly', 'effortless',
   'effortlessly', 'revolutionize', 'revolutionise', 'revolutionary', 'cutting-edge', 'game-changer', 'game-changing',
@@ -72,6 +77,13 @@ export function copyTells(text, headings = [], buttons = [], h1 = '') {
   if (emDash >= 6 && emDash / words > 1 / 120) add('em-dash-cadence', 1, `${emDash} em dashes (~1 per ${Math.round(words / emDash)} words). Use commas, colons and full stops in short copy.`);
   const excl = (t.match(/[a-z]!\s/gi) || []).length;
   if (excl >= 3) add('exclamations', 1, `${excl} exclamation marks in body copy. Remove them.`);
+  // v3.1 (pass 7: unslop-ui U3/U4/U8, unslop-seo, stop-slop): botsplaining, reassurance stacks, staccato slogans.
+  const bots = t.match(/\b(click|tap|press) (the button|here|below|the link)\b|\bscroll down to\b|\bthis (chart|section|page|graph|table|form|card) (shows|displays|lets you|allows you|below)\b|\bbelow,? you(['’]ll| will) find\b|\buse the (form|button) below\b/gi) || [];
+  if (bots.length) add('botsplaining', bots.length >= 2 ? 2 : 1, `Text that narrates the screen (${bots.slice(0, 3).join(' | ')}). Visitors can see it; cut the line or say what they get.`);
+  const reassure = ['no credit card', 'cancel anytime', 'cancel any time', 'no spam', 'unsubscribe anytime', 'unsubscribe at any time', 'free forever', 'no strings attached', 'no setup required', 'set up in minutes', 'setup in minutes', 'no commitment'].filter(w => t.toLowerCase().includes(w));
+  if (reassure.length >= 2) add('reassurance-stack', reassure.length >= 3 ? 2 : 1, `Stacked reassurance lines: ${reassure.join(' · ')}. Keep the one true line a buyer worries about, next to the button.`);
+  const stac = (t.match(/(?<=^|\s)((?:[A-Z][\w’'-]*(?:\s[\w’'-]+)?[.!]\s+){3,})/g) || []).filter(m => m.split(/[.!]/).filter(x => x.trim()).every(x => x.trim().split(/\s+/).length <= 2));
+  if (stac.length) add('staccato', 1, `Staccato slogan run: "${stac[0].trim().slice(0, 60)}". Write one sentence that names the thing and what it does.`);
   // Headings
   const hs = headings.map(h => h.trim()).filter(h => h.length > 3);
   const tri = hs.filter(h => /^([A-Z][\w’'-]*\.?\s*){1,3}\.\s+([A-Z][\w’'-]*\.?\s*){1,3}\.\s+([A-Z][\w’'-]*\.?\s*){1,3}\.?$/.test(h));

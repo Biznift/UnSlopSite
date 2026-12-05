@@ -46,6 +46,17 @@ three in one screen reads as "a model wrote this". Fix the cluster first.
 | "Get Started" + "Learn More" pair [generic-cta-pair] | Verb + what they get: "Scan my site", "Start a free invoice"; secondary is lower commitment: "See a sample report" |
 | Four different CTA labels on one page | One primary label, repeated |
 
+## 4a. v3.1 additions (pass 7: unslop-ui, stop-slop, no-ai-slop, unslop-seo; rewritten)
+- **Botsplaining** (`botsplaining`): "Click the button below to get started", "This chart shows revenue". The visitor can
+  see it. Cut it, or say what they get ("Your first report arrives Monday").
+- **Reassurance stack** (`reassurance-stack`): "No credit card · Cancel anytime · Setup in minutes". Keep the one true
+  line the buyer actually worries about, beside the button.
+- **Staccato** (`staccato`): "Simple. Fast. Secure." One sentence that names the thing and what it does.
+- **Leaked design notes**: "(updates in real time)", "(powered by AI)". If a visitor needs it, it goes beside the control.
+- **Themed standard copy**: "Authenticate session" for "Log in". Standard actions get standard words.
+- **Competitor swap**: replace the brand with the closest competitor. Any line that still fits gets rewritten around a
+  mechanism, a number, a place or a decision (`hand-made.md` §5).
+
 ## 5. The over-correction trap
 Removing tells can produce a new tell: flat, list-like copy with no voice, or "honest" copy that apologises in every
 line ("We're just a small team, honestly"). The test is the same as for the original: can you picture it, could it
