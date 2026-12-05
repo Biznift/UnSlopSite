@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../../../assets/tokens.css">
 <style>
 :root{--accent:oklch(42% 0.09 165)}
-.hero{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center;padding-block:56px}
+.hero{display:grid;grid-template-columns:4fr 8fr;gap:48px;align-items:center;padding-block:40px}
 h1{letter-spacing:-0.035em;line-height:1.04}
 .mock{margin:0;border:1px solid var(--border);border-radius:var(--radius);background:#fff;padding:16px 18px;font-size:14px;box-shadow:0 1px 2px rgb(20 40 30/.05),0 24px 48px -16px rgb(20 40 30/.18)}
 .mock-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:600}
@@ -16,6 +16,7 @@ h1{letter-spacing:-0.035em;line-height:1.04}
 .tag{font-size:12px;color:var(--muted)}
 nav{display:flex;justify-content:space-between;align-items:center;padding-block:16px}
 nav a{margin-left:12px;display:inline-flex;align-items:center;min-height:32px;padding:0 4px}
+@media (min-width:701px){.hero{max-width:1360px}.mock{min-height:740px}.mock td{padding:14px 10px}}
 @media (max-width:700px){.hero{grid-template-columns:1fr;padding-block:32px}}
 </style><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Ledgerly","url":"https://example.com/"}</script>
 </head><body>

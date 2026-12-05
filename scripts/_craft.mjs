@@ -34,7 +34,9 @@ export function craftInPage() {
   cands.sort((x, y) => y.a - x.a);
   const f = cands[0];
   if (f) {
-    const items = f.kind === 'mock' || f.kind === 'declared' || f.kind === 'table' ? leafText(f.el).length : null;
+    // Count readable items in anything that is not a flat image (figure mocks, pre, svg diagrams, tables, declared focal).
+    const flat = /^(img|picture|video|canvas|iframe)$/.test(f.kind);
+    const items = flat ? null : leafText(f.el).length + (f.kind === 'svg' ? f.el : f.el).querySelectorAll('svg text').length;
     out.focal = { kind: f.kind, share: +(f.a / vArea).toFixed(3), textItems: items, tag: f.el.tagName.toLowerCase() + (f.el.className && typeof f.el.className === 'string' ? '.' + f.el.className.trim().split(/\s+/)[0] : '') };
   }
   out.smallTextFirstScreen = leafText(document.body).filter(e => { const r = e.getBoundingClientRect(); return r.top < vh && r.bottom > 0 && parseFloat(getComputedStyle(e).fontSize) <= 14; }).length;
@@ -54,6 +56,33 @@ export function craftInPage() {
   }
   out.surfaces = { minLum: lums.length ? +Math.min(...lums).toFixed(3) : null, darkShare: +(dark / docArea).toFixed(3), strongShare: +(strong / docArea).toFixed(3), mediaShare: +(media / docArea).toFixed(3) };
   out.rings = [...document.querySelectorAll('body *')].filter(e => /0px 0px 0px 1px/.test(getComputedStyle(e).boxShadow)).length;
+  // v4: section rhythm. Each big section gets a layout signature (stack / split / gridN) and a picture share, so a page
+  // made of the same split row again and again, or long runs of words with no picture, shows up as a number.
+  const secs = [...document.querySelectorAll('main > section, main > div > section, main > article, body > section, body > div > section')]
+    .filter((s, i, a) => vis(s) && s.getBoundingClientRect().height > 220 && !a.some(o => o !== s && o.contains(s)));
+  // The section's main structure = the side-by-side row that covers the most area (a small two-column heading above a
+  // big four-card row is a grid4 section, not a split).
+  const layoutOf = s => {
+    const W = s.getBoundingClientRect().width; const q = [[s, 0]]; let best = { area: 0, n: 1 };
+    while (q.length) {
+      const [el, d] = q.shift(); const kids = [...el.children].filter(k => vis(k) && k.getBoundingClientRect().width > W * 0.16);
+      // Side by side = vertical ranges overlap and horizontal ranges don't (works with align-items: center).
+      const rs = kids.map(k => k.getBoundingClientRect());
+      rs.forEach((a, i) => { const row = [a, ...rs.filter((b, j) => j !== i && b.top < a.bottom - 8 && b.bottom > a.top + 8 && (b.left >= a.right - 4 || b.right <= a.left + 4))];
+        const area = row.reduce((x, r) => x + r.width * r.height, 0); if (row.length >= 2 && area > best.area) best = { area, n: row.length }; });
+      if (d < 5) kids.forEach(k => q.push([k, d + 1]));
+    }
+    const sa = s.getBoundingClientRect(); if (best.area < sa.width * sa.height * 0.25) return 'stack';
+    return best.n === 2 ? 'split' : 'grid' + Math.min(best.n, 4);
+  };
+  out.sections = secs.slice(0, 24).map(s => {
+    const r = s.getBoundingClientRect(); const area = Math.max(1, r.width * r.height); let m = 0;
+    for (const e of s.querySelectorAll('img,picture,video,canvas,iframe,svg,figure,[data-focal],[role=img],pre,table')) {
+      if (e.parentElement && e.parentElement.closest('figure,[data-focal],picture') && e.parentElement.closest('figure,[data-focal],picture') !== e && s.contains(e.parentElement.closest('figure,[data-focal],picture'))) continue;
+      const er = e.getBoundingClientRect(); if (er.width * er.height > 4000) m += er.width * er.height;
+    }
+    return { layout: layoutOf(s), pic: +Math.min(1, m / area).toFixed(2), h: Math.round(r.height), id: s.id || (s.className && typeof s.className === 'string' ? s.className.trim().split(/\s+/)[0] : '') };
+  });
   out.fontCdn = !!document.querySelector('link[href*="fonts.googleapis.com"],link[href*="use.typekit"],link[href*="fonts.bunny"]');
   return out;
 }
@@ -63,8 +92,18 @@ export function scoreCraft(c) {
   const flags = []; if (!c) return flags;
   const add = (id, weight, msg) => flags.push({ id, weight, msg });
   if (c.focal && c.focal.share < 0.2) add('small-focal', 2, `The biggest visual in the first screen (${c.focal.tag}) covers ${Math.round(c.focal.share * 100)}% of it. Give one focal object ≥ 35% (≥ 55% for a product hero), or mark a type-led composition with data-focal and say why in DESIGN.md (compositions.md §1).`);
-  if (c.focal && (c.focal.kind === 'mock' || c.focal.kind === 'declared') && c.focal.textItems !== null && c.focal.textItems < 10 && c.focal.share >= 0.2)
+  if (c.focal && c.focal.kind !== 'table' && c.focal.textItems !== null && c.focal.textItems < 10 && c.focal.share >= 0.2)
     add('thin-focal', 1, `The focal object shows only ${c.focal.textItems} readable items. Premium mocks are dense and exact: ≥ 12 items, real states, counters that agree (premium-craft.md §6).`);
+  if (c.focal && c.focal.share >= 0.2 && c.focal.share < 0.4 && !/^(img|picture|video|canvas|iframe)$/.test(c.focal.kind))
+    add('modest-focal', 1, `The product object (${c.focal.tag}) covers ${Math.round(c.focal.share * 100)}% of the first screen. Reference product heroes measure 45–75% (linear.app 45%, stripe.com 74%, Dec 2026); aim for ≥ 55%: make it bigger, let it bleed off an edge, or move secondary text out of the hero (premium-craft.md §6).`);
+  if (c.sections && c.sections.length >= 4) {
+    const sig = c.sections.map(s => s.layout); let run = 1, best = 1;
+    for (let i = 1; i < sig.length; i++) { run = sig[i] === sig[i - 1] ? run + 1 : 1; best = Math.max(best, run); }
+    const splits = sig.filter(x => x === 'split').length;
+    if (best >= 3 || splits / sig.length >= 0.6) add('same-rhythm', 1, `Sections repeat one structure (${sig.join(' → ')}). ${best >= 3 ? `${best} in a row share a layout` : `${splits} of ${sig.length} are two-column splits`}. Break it: a full-bleed picture, a wide table, a stacked editorial block or a band of a different colour (direction.md §7).`);
+    let words = 0, worst = 0; for (const s of c.sections) { words = s.pic < 0.06 ? words + 1 : 0; worst = Math.max(worst, words); }
+    if (worst >= 3) add('word-stretch', 1, `${worst} sections in a row have no picture, mock or diagram (< 6% of their area). Every major section needs a visual anchor (hand-made.md §4).`);
+  }
   if (c.ratio && c.ratio < 2.4) add('flat-hierarchy', 1, `H1 is only ${c.ratio}× the body size. Premium pages run ≥ 3.3× (premium-craft.md §1).`);
   if (c.h1 && !/^bn/i.test(c.h1.lang) && c.h1.size >= 40 && c.h1.trackingEm > -0.01) add('loose-display', 0, `H1 at ${c.h1.size}px is tracked ${c.h1.trackingEm}em. Track display type −0.02 to −0.045em (premium-craft.md §1).`);
   if (c.h1 && c.h1.lines >= 5) add('poster-h1', 1, `H1 wraps to ${c.h1.lines} lines at 1440. End it in 2–4 lines: shorter words or a smaller size (premium-craft.md §1).`);

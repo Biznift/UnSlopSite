@@ -164,8 +164,23 @@ for (const target of args._) {
         });
         const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
         const height = Math.min(pageHeight, 16000);
+        // A full-page capture stretches the viewport, so fixed/sticky bars would float mid-page. Pin them to where a visitor
+        // first sees them (top bars at the top, bottom bars hidden), capture, then restore so the slices stay true.
+        const pinned = await page.evaluate(() => {
+          const changed = [];
+          for (const el of document.querySelectorAll('body *')) {
+            const cs = getComputedStyle(el); if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+            const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
+            changed.push([el, el.getAttribute('style')]);
+            if (cs.position === 'sticky') el.style.setProperty('position', 'relative', 'important');
+            else if (r.top < window.innerHeight / 2) { el.style.setProperty('position', 'absolute', 'important'); el.style.setProperty('top', (r.top + window.scrollY) + 'px', 'important'); el.style.setProperty('bottom', 'auto', 'important'); }
+            else el.style.setProperty('visibility', 'hidden', 'important');
+          }
+          window.__shootPinned = changed; return changed.length;
+        });
         await page.screenshot({ path: full, fullPage: height === pageHeight, clip: height === pageHeight ? undefined : { x: 0, y: 0, width: w, height } });
-        vp.files.fullPage = full;
+        await page.evaluate(() => { for (const [el, s] of window.__shootPinned || []) { if (s === null) el.removeAttribute('style'); else el.setAttribute('style', s); } delete window.__shootPinned; });
+        vp.files.fullPage = full; vp.pinnedBars = pinned;
         if (args.slices) {
           vp.files.slices = [];
           const n = Math.min(12, Math.ceil(pageHeight / h));

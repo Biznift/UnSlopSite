@@ -1,4 +1,4 @@
-# Taste benchmark (v2.1): your page next to the best, scored honestly
+# Taste benchmark (v2.1, gate raised in v4.0): your page next to the best, scored honestly
 
 v2.0's loop asked one question: "does this look AI-made?". A page can answer "no" and still be mediocre. The v2.0
 showcase passed the lint with 1 tell and its owner still said "the UI isn't that good". The benchmark adds the
@@ -25,6 +25,15 @@ No Node? Put your screenshot and two reference screenshots side by side by hand 
 | Dev tool | vercel.com, resend.com | Type-led, rings not borders, code as proof |
 | Founder / personal | brittanychiang.com, rauno.me (+ linear.app for a founder with products) | Identity hierarchy; one bold idea |
 | Consumer | raycast.com, framer.com | Polish, motion, product shots |
+| Clinic / healthcare | parsleyhealth.com, dentologie.com | Calm trust, real people and rooms, booking up front |
+| Fintech | mercury.com, wise.com | Fees and product shown plainly; confident restraint |
+| Commerce | allbirds.com, glossier.com | Product photography, price and delivery clarity |
+| Hospitality | sweetgreen.com, acehotel.com | Atmosphere from own photography |
+| Education / nonprofit | khanacademy.org, charitywater.org | Mission clarity, real people, sourced impact |
+
+**v4 rule for any niche site:** one reference is the strongest *local competitor* from `TEARDOWN.md` (the page your
+visitor would really compare), the other is best-in-class from anywhere. Beating the median competitor is not the bar;
+beating the best one is. `--refs https://best-local.example,https://best-in-class.example`.
 
 Use the user's references when they gave any. Never pick a reference because it shares your palette.
 
@@ -47,8 +56,13 @@ axis, say what is equal, concretely, or lower it. If you can, give the side-by-s
 > You are a design director. Score each screenshot 1–5 on hierarchy, spacing, type, imagery and detail. The first one
 > is the candidate. Name the single biggest gap between it and the best reference. No praise.
 
-## 4. Gate (part of the hand-over gate in `self-critique.md`)
-- Every axis ≥ 3, average ≥ 4.0, and no axis more than 1 point below the weaker reference.
+## 4. Gate (part of the hand-over gate in `self-critique.md`; raised in v4.0)
+v3.1's gate (avg ≥ 4.0, every axis ≥ 3) let the BulkListCleaner sample pass with straight 4s while its owner called it
+"okay". Self-scores drift up; the gate now asks for more and for an outside verdict:
+- Every axis ≥ 3.5, **Imagery ≥ 4**, average **≥ 4.3**, and no axis below the weaker reference.
+- **Hostile verdict:** a fresh reviewer answers *okay / good / best in its niche* and names the one thing that makes it
+  look like a template. "Okay" fails, whatever the numbers say. Paste the verdict into `benchmark.md`.
+- The critique flags `modest-focal`, `same-rhythm` and `word-stretch` are closed or explained in `DESIGN.md`.
 - Otherwise fix the **single biggest gap** first (usually the focal object: size, density, or honesty), then re-run.
 - Max 3 rounds. Report the final scores and the remaining gap at hand-over, e.g. "Benchmark 4.2 vs Linear 4.8; gap: no
   real product screenshots yet, the mock carries the page."

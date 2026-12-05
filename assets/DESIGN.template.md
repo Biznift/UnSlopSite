@@ -18,6 +18,21 @@ My plan differs on (≥ 4 axes): …
 Picked: … because …
 History check (`.unslopsite/history.json`): last project used … → this one differs in …
 
+## Register, range and X-factor (v4.0, direction.md §6–8)
+- Register: Quiet / Confident / Loud, because <niche + visitor job>
+- Ground · type genre · image medium · composition · motion feel: <five values>
+- Niche default twin (from TEARDOWN.md): <every competitor shows …>; differs on: <≥ 3 axes>
+- X-factor: <one surprising picture> + <one sharp line>
+- Motif: <shape from the business's world>, used in: <3–5 places>
+
+## Section rhythm (v4.0, direction.md §7)
+| # | Section | Structure | Visual anchor | Differs from the one above by |
+|---|---|---|---|---|
+
+## Components (v4.0, component-selection.md)
+| Section / interaction | Pattern | Source + licence | Why it fits | Slop risk checked |
+|---|---|---|---|---|
+
 ## Concept sentence
 …
 
@@ -95,7 +110,7 @@ hype words (unlock, seamless, supercharge, revolutionize), "It's not X, it's Y",
 | Round | BAN open | Distinct tells | Fresh-eyes top issue | Fixed |
 |---|---|---|---|---|
 
-## Verify: taste benchmark (references/taste-benchmark.md; gate: every axis ≥ 3, average ≥ 4.0)
+## Verify: taste benchmark (references/taste-benchmark.md; gate v4: every axis ≥ 3.5, Imagery ≥ 4, average ≥ 4.3, hostile verdict not "okay")
 | Round | References | Hierarchy | Spacing | Type | Focal | Detail | Biggest gap |
 |---|---|---|---|---|---|---|---|
 

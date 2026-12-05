@@ -1,5 +1,5 @@
 {
-  "note": "Mode routing eval: in a fresh session with the skill installed, give the request (plus the situation) and check the agent picks the expected mode without asking the user to name one. 'ask_one' = one plain question is acceptable.",
+  "note": "Mode routing eval: in a fresh session with the skill installed, give the request (plus the situation) and check the agent picks the expected mode without asking the user to name one. 'ask_one' = one plain question is acceptable. v4.0: 'also' names the mode that runs alongside (Build runs Discover first and Site for more than one page).",
   "cases": [
     {
       "request": "Make me a website for my AI note-taking app. Docs attached.",
@@ -131,6 +131,33 @@
       "situation": "brief, no brand look",
       "mode": "build",
       "note": "Step 4.5: 2-3 hero directions via compare.mjs"
+    },
+    {
+      "request": "What pages does my dental clinic website need? Research the other clinics in Dhaka first.",
+      "situation": "no files",
+      "mode": "discover"
+    },
+    {
+      "request": "আমার রেস্টুরেন্টের ওয়েবসাইটের জন্য একটা প্ল্যান করে দাও, কোন কোন পেজ লাগবে",
+      "situation": "no files",
+      "mode": "discover"
+    },
+    {
+      "request": "Make a website for my dental clinic in Gulshan, Dhaka",
+      "situation": "no files, one line",
+      "mode": "build",
+      "also": "runs discover first; page list > 1 → site"
+    },
+    {
+      "request": "Build a full website for our accounting firm with services, team and contact pages",
+      "situation": "logo + team list",
+      "mode": "build",
+      "also": "site"
+    },
+    {
+      "request": "Research my competitors and write a website strategy for my fintech app, don't build yet",
+      "situation": "pitch deck",
+      "mode": "discover"
     }
   ]
 }

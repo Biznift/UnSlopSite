@@ -145,3 +145,57 @@ Show the three directions from §4a as two lines each (concept sentence + "light
 big product screenshot, plain bold headings"), mark one *(recommended)*, and ask which, with **You decide** as an option.
 Add the default twin in one line so they see what you are steering away from.
 In Quick/Decide-everything mode, include it in the playback instead of asking.
+
+## 6. Register, range and the X-factor (mandatory, v4.0)
+
+**Why this exists.** The BulkListCleaner sample (v3.1) passed lint, scored 4.0 on its own benchmark and still got "okay,
+but the UI could have been better". Diagnosis from its screenshots: the default quiet "Linear/Stripe light" look, seven
+two-column split sections in a row, the last three sections with no picture at all, a product mock at 50% of the first
+screen, and nothing a visitor would remember tomorrow. It was correct and forgettable. The fix is to choose a register
+and an X-factor on purpose. Ideas below come from studio-grade (arjunkshah12345-hash/studio-grade, MIT; 99 studio sites
+measured), rewritten.
+
+**Register:** how loud the page is allowed to be. Pick one from the niche and the visitor's job:
+- *Quiet*: trust first, low contrast of motion, generous space (clinic, law, finance, nonprofit, luxury).
+- *Confident*: clear opinion, strong type, one bold picture or device (most SaaS, local services, education).
+- *Loud*: big type, colour fields, kinetic moments (events, creators, agencies, youth brands, launches).
+Quiet is not empty: a quiet page still needs a picture that only this business could show.
+
+**Five range axes** (write a value for each in `DESIGN.md`; at least two must differ from the niche's default twin):
+1. Ground: light paper · white · tinted · dark · photographic.
+2. Type genre: grotesk · humanist sans · serif/editorial · mono-led · display/expressive (Bangla: Hind Siliguri, Anek,
+   Tiro or Noto Serif Bengali pairings).
+3. Image medium: real photography · product UI · diagram/data · illustration from the subject · typography only.
+4. Composition: centred · split · editorial asymmetry · full-bleed · grid/catalogue · scroll scene.
+5. Motion feel: still · precise · calm · tactile · kinetic.
+
+**Direction families** (studio-grade's names, as vocabulary): Engineered Dark, Ledger Light, Warm Paper, Editorial Motion,
+Quiet Luxury Commerce, Cinematic Place, Institutional, Deep-Tech Spec, Playful System, Immersive, Bright Product.
+Ledger Light is where agent-made SaaS pages land by default; choosing it needs a reason in `DESIGN.md`.
+
+**X-factor (one per site):** one surprising picture plus one sharp line that only this business could own. Examples:
+a clinic's real chair-side view with the day's real open slots; a fintech's fee table set as big as a hero; a bakery's
+4 a.m. oven with the bake schedule. Never dress the page as the metaphor (no tooth-shaped buttons, no coin confetti).
+
+**Motif:** one shape from the subject's world, used 3–5 times in changing roles (hero detail, section divider, list
+marker, favicon, empty state). Not a decorative blob; a thing from the business (a slot chip, a ticket stub, a tooth
+chart cell, a receipt edge).
+
+## 7. Section rhythm: break the template (mandatory, v4.0)
+
+Agent pages repeat one block (split row, split row, split row) because each section is written alone. Plan the page as a
+sequence instead. In the homepage outline, every section names **its structure** and **how it differs from the one
+above** (lotfb86 local-business-rebuild has the same rule; idea only):
+- No two sections in a row share a structure (`split`, `grid`, `stack`, `full-bleed`, `table`, `scroll scene`).
+- At most 40% of sections are two-column splits.
+- At least one full-bleed moment after the hero (a real photo band, a wide table, a big diagram, a dark band).
+- Every major section has a visual anchor (photo, product UI, diagram, map, table); no three text-only sections in a row.
+- Density changes on purpose: a dense section (price table, schedule) next to an airy one (one quote, one photo).
+`lint-slop.mjs` and `critique.mjs` measure this (`same-rhythm`, `word-stretch`); the plan should make the flags impossible.
+
+## 8. Default twin of the niche (from the teardown)
+
+The generic AI twin in §4 is not enough for a real niche. Write a second line from `TEARDOWN.md` screenshots: *"Every
+competitor in this niche shows: …"* (Dhaka dental, Dec 2026: blue/teal on white, a smiling-patient or clinic-room hero,
+"perfect smile" headlines, stat strips of years and patients, icon grids of treatments, no prices). Differ from it on at
+least 3 of the five range axes, while keeping the table stakes (hours, map, doctors, contact) that visitors expect.

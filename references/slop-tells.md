@@ -87,6 +87,10 @@ taste-skill copy-tells (T), marketingskills copywriting (M), and community threa
 | Biggest first-screen visual covers < 20% of the screen | BAN | `small-focal` | One focal object ≥ 35% (≥ 55% product hero), dense and labelled |
 | Focal mock with < 10 readable items (4 rows and white space) | CAP | `thin-focal` | ≥ 12 items, real states, counters that agree |
 | Whole page light-on-light, no dark band, imagery or strong fill | CAP | `pale-on-pale` | Focal object, one dark band, or real imagery |
+| Product object 20–39% of the first screen (v4) | CAP | `modest-focal` | Bigger, bleed off an edge, or move text out of the hero; references measure 45–75% |
+| 3+ sections in a row with one structure, or ≥ 60% two-column splits (v4) | CAP | `same-rhythm` | Full-bleed band, wide table, stacked editorial block; plan rhythm in `direction.md` §7 |
+| 3+ sections in a row with no picture, mock or diagram (v4) | CAP | `word-stretch` | A visual anchor per major section (`hand-made.md` §4) |
+| Shimmer/rainbow buttons, meteors, spotlight, border beams, globe without data (v4) | CONTEXT | (read the page) | `component-selection.md` §3 slop list |
 | H1 under 2.4× the body size | CAP | `flat-hierarchy` | H1:body ≥ 3.3 |
 | H1 wraps to 5+ lines at 1440 | CAP | `poster-h1` | 2–4 lines: shorter words or smaller size |
 | Brief or process words on the page ("not an agency", "this page is") | BAN | `brief-leak` | Cut, or state the fact (`copy-tells.md` §5a) |

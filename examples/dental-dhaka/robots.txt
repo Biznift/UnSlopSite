@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nirbhoy-dental.example/sitemap.xml

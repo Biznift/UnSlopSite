@@ -299,9 +299,11 @@ function pageChecks({ FILLER, PLACEHOLDER_SRC, PROOF_SRC }) {
   };
 
   // Bangla
-  const bnChars = (bodyText.match(/[\u0980-\u09FF]/g) || []).length;
+  // ৳ (U+09F3) and ৲ (U+09F2) are currency signs used in English text too; they are not Bangla script.
+  const BN = /[\u0980-\u09F1\u09F4-\u09FF]/;
+  const bnChars = (bodyText.match(/[\u0980-\u09F1\u09F4-\u09FF]/g) || []).length;
   if (bnChars > 20) {
-    const bnEls = [...document.querySelectorAll('h1,h2,h3,p,li,a,button')].filter(e => /[\u0980-\u09FF]/.test(ownText(e)));
+    const bnEls = [...document.querySelectorAll('h1,h2,h3,p,li,a,button')].filter(e => BN.test(ownText(e)));
     const fonts = new Set(bnEls.map(e => getComputedStyle(e).fontFamily));
     const known = /hind siliguri|noto sans bengali|noto serif bengali|anek bangla|tiro bangla|baloo da|atma|galada|alkatra|mina|solaimanlipi|kalpurush|bangla|bengali/i;
     res.bangla = {

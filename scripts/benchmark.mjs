@@ -3,7 +3,7 @@
 // three, and write a scoring worksheet. "No AI tells" is the floor; this step asks "does it hold up next to the best?".
 // See references/taste-benchmark.md.
 //
-// Usage: node scripts/benchmark.mjs <url | file.html | folder> [--refs url1,url2] [--subtype saas|ai|dev|founder|consumer]
+// Usage: node scripts/benchmark.mjs <url | file.html | folder> [--refs url1,url2] [--subtype saas|ai|dev|founder|consumer|clinic|fintech|commerce|hospitality|education|nonprofit|local]
 //          [--out .unslopsite] [--round N] [--phone]
 // Writes: <out>/benchmark/round-N/side-by-side-1440.png (+ -390 with --phone), one PNG per site, and <out>/benchmark.md.
 // Exit: 0 = written · 1 = your page failed · 3 = Playwright missing. A reference that fails to load is skipped and noted.
@@ -19,9 +19,17 @@ const REFS = {
   dev: ['https://vercel.com', 'https://resend.com'],
   founder: ['https://brittanychiang.com', 'https://rauno.me'],
   consumer: ['https://www.raycast.com', 'https://www.framer.com'],
+  // v4: niches beyond software. Best practice: --refs <strongest local competitor from TEARDOWN.md>,<one of these>.
+  clinic: ['https://www.parsleyhealth.com', 'https://www.dentologie.com'],
+  fintech: ['https://mercury.com', 'https://wise.com'],
+  commerce: ['https://www.allbirds.com', 'https://www.glossier.com'],
+  hospitality: ['https://www.sweetgreen.com', 'https://www.acehotel.com'],
+  education: ['https://www.khanacademy.org', 'https://www.masterclass.com'],
+  nonprofit: ['https://www.charitywater.org', 'https://www.khanacademy.org'],
+  local: ['https://www.parsleyhealth.com', 'https://wise.com'],
 };
 const args = parseArgs(process.argv.slice(2), ['help', 'phone']);
-if (args.help || !args._.length) { console.log('Usage: node scripts/benchmark.mjs <url|file.html|folder> [--refs url1,url2] [--subtype saas|ai|dev|founder|consumer] [--out .unslopsite] [--round N] [--phone]'); process.exit(args.help ? 0 : 2); }
+if (args.help || !args._.length) { console.log('Usage: node scripts/benchmark.mjs <url|file.html|folder> [--refs url1,url2] [--subtype saas|ai|dev|founder|consumer|clinic|fintech|commerce|hospitality|education|nonprofit|local] [--out .unslopsite] [--round N] [--phone]'); process.exit(args.help ? 0 : 2); }
 const out = ensureDir(path.resolve(args.out || '.unslopsite'));
 const round = Number(args.round || 1);
 const dir = ensureDir(path.join(out, 'benchmark', `round-${round}`));
@@ -84,8 +92,14 @@ Targets (premium-craft.md): tracking −0.02 to −0.045em · H1:body ≥ 3.3 ·
 | Imagery / focal object (specific, dense, honest) | | ${ok.filter(s => !s.mine).map(() => '|').join(' ')} |
 | Detail (rings, shadows, states, small text) | | ${ok.filter(s => !s.mine).map(() => '|').join(' ')} |
 
-## Gate
-- Every axis of yours ≥ 3, average ≥ 4.0, and no axis more than 1 point below the weaker reference.
+## Verdict from a hostile reviewer (required, v4)
+Give the side-by-side image to a fresh reviewer (a sub-agent, or yourself after a break) with: "You are a design director
+who rejects 9 of 10 pages. Is the first site *okay*, *good* or *best in its niche*? Name the one thing that makes it look
+like a template." Paste the answer here verbatim. "Okay" fails the gate whatever the scores say.
+
+## Gate (v4)
+- Every axis of yours ≥ 3.5 (Imagery ≥ 4), average ≥ 4.3, no axis below the weaker reference, and the verdict is not "okay".
+- A score of 4 or 5 needs evidence a stranger could check in the shot; "looks clean" is not evidence.
 - If not: name the single biggest gap ("their focal object is 60% of the screen and dense; mine is 17% and has 4 rows"),
   fix it, re-run with --round ${round + 1}. Max 3 rounds; report the final scores honestly at hand-over.
 - Never copy the reference: borrow the *quality* (density, restraint, depth), not its layout, words or images.

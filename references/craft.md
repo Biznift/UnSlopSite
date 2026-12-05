@@ -75,7 +75,7 @@ Score each line honestly from screenshots, the lint output and a keyboard pass. 
 **v2.0 gates on the score:** any open BAN-tier tell from `lint-slop.mjs` (not waived with a reason) caps the total at
 **80**, and 4+ distinct tells cap it at **70**, whatever the other lines say. v1.x let self-scored "92/100" pages ship
 with a recognisable template; the cap stops that. Score after the fresh-eyes critique (`self-critique.md`), not before. **v2.1:** also cap at **85** when the taste
-benchmark (`taste-benchmark.md`) average is below 4.0; exact values for every line are in `premium-craft.md`. At < 90, fix the lowest lines first (max 3 loops), then report the remaining gaps.
+benchmark (`taste-benchmark.md`) average is below 4.3 (v4.0); exact values for every line are in `premium-craft.md`. At < 90, fix the lowest lines first (max 3 loops), then report the remaining gaps.
 
 | # | Area | Points | Full marks when |
 |---|---|---|---|

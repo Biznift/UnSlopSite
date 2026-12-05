@@ -51,7 +51,8 @@ review (github.com/Nutlope/hallmark, MIT).
   build (a preview may keep them, listed), weighted level not high.
 - **Distinct tells ≤ 1** (0–1 = low on Krebs' scale). 2–3 means keep fixing; 4+ means go back to `direction.md` §4a.
 - The fresh reviewer's top 3 have been fixed or answered.
-- **Taste benchmark** (v2.1): every axis ≥ 3, average ≥ 4.0, no axis more than 1 below the weaker reference (`taste-benchmark.md` §4).
+- **Taste benchmark** (v4.0): every axis ≥ 3.5, Imagery ≥ 4, average ≥ 4.3, no axis below the weaker reference, and a hostile verdict that is not "okay" (`taste-benchmark.md` §4).
+- **Rhythm and focal** (v4.0): `same-rhythm`, `word-stretch` and `modest-focal` closed, or the reason written in DESIGN.md (`direction.md` §7).
 - Craft bar scored **after** this loop, with the caps in `craft.md` §8 (open BAN → max 80; 4+ tells → max 70).
 
 ## Waivers (when the brief asked for a "tell")

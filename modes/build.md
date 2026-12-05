@@ -1,7 +1,10 @@
 # Build mode: a new site or page from facts
 
 For: "make me a website / landing page / homepage / pricing page", docs or a PRD, or a clear product description.
-Coming from Idea mode? `RESEARCH.md` and the approved plan replace Steps 1–3: start at Step 4.
+Coming from Idea or Discover? `RESEARCH.md` and the approved plan replace Steps 1–3: start at Step 4.
+**No `RESEARCH.md` yet? Run `modes/discover.md` first** (light for a one-page site, standard otherwise). Its prompt
+analysis, teardown, inferred requirements and site plan feed Steps 1–3. If its page list has more than one page, follow
+`modes/site.md` alongside this file.
 Load as you go: `references/intake.md` + `question-bank.md` (Step 2) · `direction.md`, `page-anatomy.md`,
 `compositions.md`, `hand-made.md` §8 (Step 4) · `hand-made.md` §2–5, `premium-craft.md`, `ui-modern.md`, `components.md`, `copy.md`, `copy-tells.md`,
 `seo-copy.md` (Step 5) · `self-critique.md`, `taste-benchmark.md` (Step 6). Others only when the step names them.
@@ -27,13 +30,17 @@ Feature demos only if the content warrants them (`feature-demos.md` §1). Show a
 (Decide-everything: show it with the 3 biggest assumptions and continue unless they object).
 
 ## Step 4. Direction: written before any code (`references/direction.md`)
-1. Subject inventory, **default twin** (what any AI would make for this prompt), surface type, focal object + brand
-   shape (hero H1–H6, spine S1–S5 in `compositions.md`), the **signature** (`page-anatomy.md` §2).
+1. Subject inventory, **default twin** (what any AI would make for this prompt) **and the niche's default twin** from
+   the teardown (`direction.md` §8), surface type, focal object + brand shape (hero H1–H6, spine S1–S5 in
+   `compositions.md`), the **signature** (`page-anatomy.md` §2).
+   **Register, five range axes, X-factor and motif** (`direction.md` §6), and the section rhythm plan (§7): every
+   homepage section names its structure and how it differs from the one above.
 2. **Three directions** that differ on ≥ 3 axes; check `.unslopsite/history.json` so this project doesn't repeat the last
    one's palette, display font or hero. Pick one, say why.
 3. **Mirror test + plan critique** (`direction.md` §4b): would a neighbouring prompt get this exact page? Change one decision
    if yes. Score the plan on six axes; anything < 3 is revised before code.
-4. Token plan in `DESIGN.md` (`assets/DESIGN.template.md`): palette from the brand colour (OKLCH, `color-tokens.md`), type
+4. Components from `RESEARCH.md` §8 (`component-selection.md`: pattern first, licence checked, slop list passed).
+   Token plan in `DESIGN.md` (`assets/DESIGN.template.md`): palette from the brand colour (OKLCH, `color-tokens.md`), type
    chosen by criteria (`typography.md`), spacing, radius/shadow policy, one signature motion (`motion.md`).
 5. **Choose by looking** (default when the brand look is not fixed; `hand-made.md` §8): build 2–3 hero-only directions as
    small HTML files (`.unslopsite/variants/`) that differ on ≥ 2 of composition, type voice, colour/material; run
@@ -66,7 +73,9 @@ Feature demos only if the content warrants them (`feature-demos.md` §1). Show a
 ## Step 6. Verify: critique loop (max 3 rounds, `self-critique.md`)
 `node scripts/critique.mjs <target> --round N` (or your browser tool + `qa-checklist.md` + `hand-made.md` §9). Hover, press and tab through the page yourself: screenshots cannot show states. Open every slice. Fresh reviewer
 answers first word **ship / fix / rebuild**. Fix ≤ 5 things per round, biggest first. Gate: SKILL.md §3. Then
-`node scripts/benchmark.mjs <target> --subtype <type> --phone` and score honestly; then the Craft bar (`craft.md` §8).
+`node scripts/benchmark.mjs <target> --refs <best local competitor>,<best-in-class> --phone` (or `--subtype <niche>`),
+score honestly and get the hostile verdict (`taste-benchmark.md` §4: avg ≥ 4.3, Imagery ≥ 4, verdict not "okay");
+then the Craft bar (`craft.md` §8).
 
 ## Step 7. Hand over
 SKILL.md §4, plus the side-by-side benchmark image, the launch checklist (`a11y-perf-seo.md`), and for founder sites the

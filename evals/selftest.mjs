@@ -42,6 +42,20 @@ if (havePw) {
     const a = node('audit-report.mjs', [fx('tasteful-default'), '--no-shots'], tmp);
     const md = fs.existsSync(path.join(tmp, '.unslopsite/audit/AUDIT.md')) ? fs.readFileSync(path.join(tmp, '.unslopsite/audit/AUDIT.md'), 'utf8') : '';
     check('audit-report: floor in P0 + visit saved', a.status === 0 && /web floor/.test(md) && fs.readdirSync(path.join(tmp, '.unslopsite/visits')).length === 1, a.stdout.split('\n')[0]); }
+  // v4.0 rows
+  { const r = lint(fx('split-rhythm')); const d = r.details?.desktop || {};
+    check('v4 split-rhythm: same-rhythm + word-stretch', has(r, 'same-rhythm', 'word-stretch'), (d.craft?.sections || []).map(s => s.layout).join(' '));
+    check('v4 ৳ in English text is not Bangla', !d.bangla && !(r.finish || []).some(f => /Bangla/.test(f)), d.bangla ? `bangla chars ${d.bangla.chars}` : 'no Bangla block'); }
+  { const r = lint(fx('good')); const f = r.details?.desktop?.craft?.focal;
+    check('v4 figure mock reports items in focal', f && f.kind === 'figure' && f.textItems >= 12, f ? `${f.kind} ${Math.round(f.share * 100)}%, ${f.textItems} items` : 'no focal'); }
+  { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'unslop-shoot-'));
+    const r = node('shoot.mjs', [fx('split-rhythm'), '--out', tmp, '--widths', '1440', '--json']);
+    let pinned = 0; try { pinned = JSON.parse(r.stdout).pages[0].viewports[0].pinnedBars; } catch {}
+    check('v4 shoot: sticky bar pinned for the full-page shot', r.status === 0 && pinned >= 1, `pinned ${pinned}`); }
+  { const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'unslop-td-'));
+    const r = node('teardown.mjs', [fx('good'), fx('slop'), '--no-phone', '--niche', 'fixture'], tmp);
+    const md = fs.existsSync(path.join(tmp, '.unslopsite/research/teardown/TEARDOWN.md')) ? fs.readFileSync(path.join(tmp, '.unslopsite/research/teardown/TEARDOWN.md'), 'utf8') : '';
+    check('v4 teardown.mjs: matrix + 2 sites + shots', r.status === 0 && /## Matrix/.test(md) && /Table stakes/.test(md) && fs.readdirSync(path.join(tmp, '.unslopsite/research/teardown')).filter(f => f.endsWith('.png')).length >= 4, r.stdout.trim().split('\n').pop()); }
 }
 
 // Copy + kept (no browser)

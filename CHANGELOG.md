@@ -5,6 +5,46 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-05
+Why: Al Amin found the BulkListCleaner v3.1 sample "okay, the UI could have been better" and asked for a skill that, from
+any client prompt in any niche, analyses the prompt, researches the niche and real competitors, infers what the client did
+not say, researches UI components, writes copy with no AI slop, and builds a modern professional site. Research (pass 8)
+is in `docs/research.md` § v4.0. Measured diagnosis of "okay": 6 of 7 BLC sections were the same side-by-side split, the
+last 3 had no picture, the register stayed Quiet with no X-factor, and the self-score had no hostile reading.
+### Added
+- `modes/discover.md` (light / standard / deep): prompt analysis → niche research → competitor teardown → inferred
+  requirements → page plan → component plan → copy platform → direction brief, one checkpoint, a gate. Build, Site, Idea
+  and Redesign run it first when there is no `RESEARCH.md`.
+- `modes/site.md`: multi-page sites (information architecture, one shell plus page types, content model, SEO per page,
+  build order, sitemap/robots/hreflang, hand-over per page).
+- `scripts/teardown.mjs`: loads 3–6 competitor URLs, saves 1440 / 390 / full-page screenshots, writes `teardown.json`
+  and `TEARDOWN.md` (23-signal matrix, table stakes ≥ 60%, gaps ≤ 34%, per-site facts, failed/blocked sites). Retries
+  once, detects Cloudflare/HTTP blocks, ignores consent buttons.
+- `references/discovery.md`, `references/niche-playbooks.md` (method + 12 archetypes), `references/inferred-requirements.md`
+  (universal, per archetype, Bangladesh specifics incl. the Personal Data Protection Act 2026), `references/component-selection.md`
+  (decision order, 20 libraries with stars and licences, 14-row component slop list, niche fit).
+- `direction.md` §6 register (Quiet / Confident / Loud), five ranges, X-factor and motif (vocabulary adapted from
+  studio-grade, MIT); §7 section rhythm; §8 niche default twin.
+- CAP flags: `modest-focal` (product hero focal 20–40% of the first screen), `same-rhythm` (≥ 3 same layouts in a row or
+  ≥ 60% splits), `word-stretch` (≥ 3 sections in a row with picture share < 6%). The craft report now lists each section's
+  layout and picture share.
+- `benchmark.mjs` niche reference sets (clinic, fintech, commerce, hospitality, education, nonprofit, local); worksheet
+  adds a hostile verdict and the v4 gate (average ≥ 4.3, every axis ≥ 3.5, Imagery ≥ 4, no axis below the weaker reference,
+  verdict not "okay").
+- `examples/dental-dhaka/`: eight-page sample (incl. Bangla home) built from a one-line prompt; fictional clinic, real
+  competitor teardown; BRIEF, TEARDOWN, RESEARCH, DESIGN and benchmark score included.
+- Evals: 5 routing cases (discover / site), fixture `split-rhythm`, 5 selftest rows (22 total).
+### Changed
+- `SKILL.md` router: Discover row, "Discover runs first", Discover / Build / Site gates. `modes/build.md` and
+  `modes/idea.md` call Discover; `assets/RESEARCH.template.md` rewritten (12 sections); `assets/DESIGN.template.md` gains
+  register, rhythm and components. Self-critique, craft, taste-benchmark and slop-tells updated for the new gate and flags.
+- Good fixtures enlarged so their product focal clears 40% (linear.app measures 45%, stripe.com 74%).
+### Fixed
+- `৳` (U+09F3) and `৲` no longer count as Bangla script, so taka prices on English pages do not trigger Bangla checks.
+- "Items in focal" was blank for figure mocks; text items are now counted for every non-flat focal (SVG text included).
+- Sticky or fixed navs no longer float mid-page in full-page screenshots: `shoot.mjs` pins them for the capture and
+  restores them after (`pinnedBars` in the report).
+
 ## [3.1.1] - 2026-12-05
 Why: make the GitHub README enough for a first-time visitor to understand the skill, every feature, and how to install it; add a sample landing page they can open in a browser.
 ### Added

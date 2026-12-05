@@ -1,6 +1,6 @@
-# Skills research: 59 skill repos + 7 lists, read on 2026-12-05
+# Skills research: 59 skill repos + 7 lists (v3.1), plus discovery and component research (v4.0), 2026-12-05
 
-This is the research behind UnSlopSite v3.1.0. It answers one question: **what do the most-starred website, UI/UX,
+The v4.0 additions are in [§ v4.0](#v40-discovery-niches-components-and-the-okay-diagnosis) at the end. This is the research behind UnSlopSite v3.1.0. It answers one question: **what do the most-starred website, UI/UX,
 copy, SEO and anti-slop skills do that we don't, and what do they get wrong?** It is written for anyone deciding which
 skill to use, and for contributors.
 
@@ -139,3 +139,66 @@ copy (web-designer's "invent product names"): our facts rule wins.
 - 19 repos were read in depth; the rest from SKILL.md and structure. Large collections were sampled, not read in full.
 - Our lint results on other sites are heuristics: one signal on a human site means nothing alone.
 - Skills that ship only on skills.sh without public source (e.g. uizze `ui-taste`, 1.17M installs) could not be read.
+
+## v4.0: discovery, niches, components, and the "okay" diagnosis
+
+Read 2026-12-05 (Asia/Dhaka). Question: **from one client prompt in any niche, how does a professional studio get to a
+site that is specific to that business, and what stops an agent's output from being merely "okay"?**
+
+### Why the v3.1 sample was "okay" (measured with the new checks)
+The BulkListCleaner sample had 7 sections: split, split, split, stack, split, split, split. The last three had no picture.
+The register was Quiet with no X-factor, and the self-score (4.0) had no hostile reading and no niche reference. v4 makes
+each of these measurable (`same-rhythm`, `word-stretch`, `modest-focal`) or a gate (register, X-factor, hostile verdict).
+
+### Discovery methods we built on
+| Source | What we took |
+|---|---|
+| [NN/g: discovery phase](https://www.nngroup.com/articles/discovery-phase/), [competitive evaluations](https://www.nngroup.com/articles/competitive-usability-evaluations/), [stakeholder interviews](https://www.nngroup.com/articles/stakeholder-interviews/) | Discovery before design; compare competitors on the same tasks; ask about the business, not the look |
+| [GOV.UK service manual: discovery](https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works), [18F comparative analysis](https://methods.18f.gov/discover/comparative-analysis/) | Find the real problem and constraints first; a time-boxed comparison grid |
+| [GV design sprint](https://www.gv.com/sprint/), [thoughtbot product design sprint](https://thoughtbot.com/playbook/our-company/product-design-sprint) | One checkpoint with the client, then build |
+| [NN/g homepage principles](https://www.nngroup.com/articles/homepage-design-principles/), [trustworthy design](https://www.nngroup.com/articles/trustworthy-design/), [pricing pages](https://www.nngroup.com/articles/pricing-pages/), [photos as content](https://www.nngroup.com/articles/photos-as-web-content/) | What a homepage must answer; trust from real facts, prices, real photos |
+| [Baymard homepage research](https://baymard.com/research/homepage-and-category-usability), [checkout UX](https://baymard.com/blog/current-state-of-checkout-ux) | Commerce archetype requirements |
+| [Google: helpful content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content), [LocalBusiness data](https://developers.google.com/search/docs/appearance/structured-data/local-business), [schema.org/Dentist](https://schema.org/Dentist), [WCAG 2.2](https://www.w3.org/TR/WCAG22/) | Inferred SEO and accessibility requirements per archetype |
+
+### Skills read for v4.0 (stars from the GitHub API, 2026-12-05)
+| Repo | Stars | Licence | Taken / rejected |
+|---|---|---|---|
+| [affaan-m/ecc](https://github.com/affaan-m/ecc) | 316,816 | MIT | Research-first agent flow (idea); too general for sites |
+| [bmad-code-org/bmad-method](https://github.com/bmad-code-org/bmad-method) | 56,213 | NOASSERTION | Analyst → PM → architect hand-offs (idea for discover → site); not copied |
+| [every-app/open-seo](https://github.com/every-app/open-seo) | 29,688 | MIT | Per-page SEO checklist ideas for Site mode |
+| [phuryn/pm-skills](https://github.com/phuryn/pm-skills) | 28,539 | MIT | Positioning and competitor framing |
+| [wondelai/skills](https://github.com/wondelai/skills) | 2,960 | MIT | Marketing frameworks; heavy on frameworks, light on evidence |
+| [freshtechbro/claudedesignskills](https://github.com/freshtechbro/claudedesignskills) | 1,499 | MIT | Component and motion catalogues; pushes effects (rejected as default) |
+| [kostja94/marketing-skills](https://github.com/kostja94/marketing-skills) | 1,167 | MIT | Page-type lists for multi-page sites |
+| [jezweb/claude-skills](https://github.com/jezweb/claude-skills) | 1,135 | MIT | Local-business site checklists |
+| [inference-sh/skills](https://github.com/inference-sh/skills) | 832 | none | Ideas only (no licence, nothing copied) |
+| [minhnv0807/ai-business-skills](https://github.com/minhnv0807/ai-business-skills) | 732 | MIT | Market-research prompts |
+| [julianoczkowski/designer-skills](https://github.com/julianoczkowski/designer-skills) | 620 | Apache-2.0 | Brief and critique structure |
+| [firecrawl/firecrawl-workflows](https://github.com/firecrawl/firecrawl-workflows) | 246 | ISC | Competitor-scrape workflow (idea for teardown.mjs; our own code) |
+| [squirrelscan/skills](https://github.com/squirrelscan/skills) | 110 | MIT | Rule-based site audit (already in v3.1) |
+| [mattbx/shadcn-skills](https://github.com/mattbx/shadcn-skills) | 26 | MIT | shadcn usage rules |
+| [lotfb86/web-design-skills](https://github.com/lotfb86/web-design-skills) | 26 | none | Ideas only |
+| [arjunkshah12345-hash/studio-grade](https://github.com/arjunkshah12345-hash/studio-grade) | 4 | MIT | Register / range / X-factor vocabulary (adapted, credited) |
+
+Gap they share: none runs a measured competitor teardown and turns the gaps into positioning; none checks section rhythm;
+component skills add effects without a slop list or a licence check.
+
+### Component libraries (licences checked 2026-12-05)
+Full table in `references/component-selection.md`. Notable: shadcn/ui 130,005 stars, MIT; React Bits 53,507, **MIT + Commons
+Clause** (fine inside a client site, never resell or repackage); Magic UI 23,985, MIT; coss ui (ex Origin UI) 11,295, MIT;
+Motion Primitives 7,118, MIT; Aceternity: [own licence](https://ui.aceternity.com/licence) (free in end products, no
+redistribution); Tailwind Plus: [commercial, per seat](https://tailwindcss.com/plus/license); 21st.dev: each component has its
+own author and licence.
+
+### Niche evidence used in the dental sample
+- MyAdvice, *2024 Dental Patient Survey Report* (450 US patients; vendor survey): easy contact/booking 51%, staff photos and
+  bios 49%, clean design 43%, testimonials 41%.
+- [Press Ganey, Mar 2025](https://www.pressganey.com/resources/blog/online-appointment-scheduling-last-mile/): 80% say online
+  scheduling influences their choice of provider; 89% say up-to-date online information does.
+- [Bangladesh Personal Data Protection Act 2026](https://bdlaws.minlaw.gov.bd/act-details-1692.html) (Act No. 63).
+- `teardown.mjs` on 7 dental sites (6 in Dhaka + dentologie.com; hellotend.com blocked): prices 0/7, booking form 1/7,
+  WhatsApp 2/7, JSON-LD 2/7, Bangla content 1/7. See `examples/dental-dhaka/TEARDOWN.md`.
+
+### Limits
+US survey data is used as direction, not as a Bangladesh fact. The teardown reads one load of each home page. Benchmark
+scores are self-scored from screenshots. The sample has no real photographs; its imagery is working UI.

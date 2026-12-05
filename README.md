@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/Biznift/UnSlopSite/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-0d9488?style=flat-square" alt="MIT License"></a>
-  <a href="https://github.com/Biznift/UnSlopSite/blob/main/VERSION"><img src="https://img.shields.io/badge/version-3.1.1-0f766e?style=flat-square" alt="Version 3.1.1"></a>
+  <a href="https://github.com/Biznift/UnSlopSite/blob/main/VERSION"><img src="https://img.shields.io/badge/version-4.0.0-0f766e?style=flat-square" alt="Version 4.0.0"></a>
   <a href="https://agentskills.io"><img src="https://img.shields.io/badge/format-Agent%20Skills-111827?style=flat-square" alt="Agent Skills format"></a>
   <a href="#quick-start"><img src="https://img.shields.io/badge/install-one%20command-14b8a6?style=flat-square" alt="One-command install"></a>
 </p>
@@ -23,7 +23,7 @@
 
 - [Why it exists](#why-it-exists)
 - [Quick start](#quick-start)
-- [The six modes](#the-six-modes)
+- [The eight modes](#the-eight-modes)
 - [Features](#features)
 - [What you get](#what-you-get)
 - [Demo](#demo)
@@ -53,7 +53,7 @@ In a review of **68 AI-built** SaaS sites and **20 human-built** benchmarks (Nov
 
 A second, newer failure showed up in 2026: the **“tasteful default”** — cream background, serif headline, terracotta accent, floating pill nav, “A · B · C” labels, icons in rounded squares, a ✨ for anything AI, a subtitle under every heading. And the opposite failure too: a page so stripped of tells that it feels empty and dead — no pictures, nothing that answers the mouse.
 
-UnSlopSite turns that research into a process the agent follows every time. One skill, six modes, picked from plain words. It never invents a customer, a number, or a photo.
+UnSlopSite turns that research into a process the agent follows every time. One skill, eight modes, picked from plain words. Before it builds, it researches the niche and the real competitors and works out what the client did not say. It never invents a customer, a number, or a photo.
 
 ---
 
@@ -67,7 +67,7 @@ npx skills add Biznift/UnSlopSite -g       # all your projects
 npx skills add Biznift/UnSlopSite -a cursor   # pick an agent (cursor, claude-code, codex, …)
 ```
 
-It is **one skill**. All six modes come with it, so there is nothing else to pick or install. Then just ask, in English or Bangla — you never type a mode name:
+It is **one skill**. All eight modes come with it, so there is nothing else to pick or install. Then just ask, in English or Bangla — you never type a mode name:
 
 ```text
 Build a website for my app. It sends automatic payment reminders for freelancers' invoices.
@@ -175,13 +175,15 @@ Your agent’s own browser or screenshot tool is enough without these scripts.
 
 ---
 
-## The six modes
+## The eight modes
 
 You never type a mode name. Say what you want in plain words (English or Bangla). The skill picks the mode from your request and what you gave it — a link, files, a doc, or just an idea. If two modes fit, it asks one plain question.
 
 | Mode | When it kicks in | What it does |
 |---|---|---|
-| **Build** | “Build a website for my app” + docs | Reads everything → one question batch → `BRIEF.md` → a distinctive direction → **hero first, cold review** → full page → lint, screenshots and a taste benchmark → launch checklist |
+| **Discover** | “Research my niche and competitors before we build” (runs first inside Build and Idea anyway) | Reads the prompt like a strategist → niche research → `teardown.mjs` on 3–6 real competitor sites (screenshots + a 23-signal matrix of table stakes and gaps) → inferred requirements → page plan → component plan → copy platform → direction brief. One checkpoint, then it builds |
+| **Build** | “Build a website for my app” + docs | Runs Discover first, then reads everything → one question batch → `BRIEF.md` → a distinctive direction → **hero first, cold review** → full page → lint, screenshots and a taste benchmark → launch checklist |
+| **Site (multi-page)** | “Build the whole site: home, services, about, contact” | Information architecture, one shell (nav, footer, head) plus page types, a content model, SEO per page, build order, sitemap/robots/hreflang, and a hand-over per page |
 | **Idea → site** | “I want to build a content-writing tool” | Researches buyers, 5–10 competitors, features, pricing and search intent **with sources** → `RESEARCH.md` + a plan → **one approval** → builds the site |
 | **Redesign** | “Redesign my site” / a link | Records every link, form and tracking ID first → works on a **copy** → refresh, rebuild or reimagine → proves nothing was lost (`kept.mjs`) → before/after |
 | **Audit** | “Review / roast my site” | A scored report: AI-look verdict, 8 scores, **P0 / P1 / P2 fixes with evidence**, what already works. No files are changed |
@@ -284,6 +286,12 @@ The hand-over target is **0 open BAN tells, a clean web-floor line, and at most 
 
 **Audit with history.** Audit mode writes `.unslopsite/audit/AUDIT.md` with an AI-look verdict, 8 scores, and P0 / P1 / P2 fixes with evidence. Each visit is saved. The next audit opens with what got better or worse. Floor issues are P0. Audit does not change your files.
 
+**Discovery and teardown (v4).** `teardown.mjs` loads 3–6 competitor sites, saves desktop, phone and full-page screenshots, and writes `TEARDOWN.md`: a 23-signal matrix (call and WhatsApp links, booking, prices, hours, map, reviews, named team, JSON-LD, Bangla content, AI-look tells…), the table stakes most of them have, and the gaps almost nobody fills. Gaps become the positioning. `references/niche-playbooks.md` gives 12 starting archetypes (clinic, restaurant, SaaS, shop, school, nonprofit…); `references/inferred-requirements.md` lists what clients forget (legal pages, data-protection notices including Bangladesh's 2026 Act, local payment and contact habits).
+
+**Components without the slop.** `references/component-selection.md` compares shadcn/ui, Radix, Base UI, coss ui (ex Origin UI), Magic UI, Aceternity, React Bits, Motion Primitives, 21st.dev and others: stars, licence (React Bits has a Commons Clause; Aceternity and Tailwind Plus have their own terms) and a 14-row list of effects that now read as AI-made, with when each is still allowed.
+
+**Register and rhythm (v4).** Every direction names a register (Quiet, Confident or Loud), five range settings and one X-factor a visitor would describe later. New checks catch the "okay" page: `same-rhythm` (the same side-by-side layout three times in a row), `word-stretch` (three sections in a row with no picture) and `modest-focal` (the product hero under 40% of the first screen). The taste benchmark now uses niche references (clinic, fintech, commerce, hospitality, education, nonprofit, local) and needs a hostile verdict that is not "okay".
+
 **Idea research.** Idea mode looks up buyers, 5–10 competitors, features, pricing and search intent, and writes `RESEARCH.md` **with sources**. You approve one plan. Then it builds. Anything not built yet is labelled as planned or sits behind a waitlist — never shown as live.
 
 **No invented facts.** Missing proof, quotes, counts, logos or photos become a visible `[[CONFIRM: what is needed]]`, or the section is left out. The agent will not invent a testimonial, a user count, or a picture of a person who does not exist.
@@ -313,6 +321,10 @@ The agent stops at **code ready + a launch checklist**. It does not publish, buy
 ---
 
 ## Demo
+
+A full multi-page sample built from a one-line prompt ("a dental clinic in Dhaka"; the clinic is fictional, the competitor research is real) lives at [`examples/dental-dhaka/`](examples/dental-dhaka/): eight pages including a Bangla home, a working booking board as the hero, every price on the page, plus its `BRIEF.md`, `TEARDOWN.md`, `RESEARCH.md`, `DESIGN.md` and benchmark score.
+
+![Dental sample, first screen](examples/dental-dhaka/shots/home-1440.png)
 
 A sample landing page for this skill — built from the same facts as this README, with no invented metrics or testimonials — lives at [`examples/unslopsite/index.html`](examples/unslopsite/index.html). Clone the repo and open that file in a browser.
 
@@ -352,17 +364,18 @@ UnSlopSite is the skill that keeps a **facts rule**, a **usability floor** separ
 ```text
 unslopsite/
 ├── SKILL.md              # lean router: picks the mode, shared rules, gates
-├── modes/                # build · idea · redesign · audit · polish · copy (one loaded per task)
+├── modes/                # discover · build · site · idea · redesign · audit · polish · copy (one loaded per task)
 ├── references/           # shared core, loaded on demand (direction, anatomy, craft, slop, copy, SEO, critique…)
 ├── assets/               # BRIEF/DESIGN/COPY/RESEARCH templates, tokens, motion, section starters
-├── scripts/              # audit-report · kept · copy-lint · lint-slop · compare · critique · shoot · benchmark · audit-site
+├── scripts/              # teardown · audit-report · kept · copy-lint · lint-slop · compare · critique · shoot · benchmark · audit-site
 ├── evals/                # triggers, routing, briefs, fixtures, rubric, selftest.mjs
+├── examples/dental-dhaka/ # v4 multi-page sample from a one-line prompt (fictional clinic, real research)
 ├── examples/unslopsite/  # sample landing page you can open in a browser
-├── docs/research.md      # the 59-skill research behind v3.1 (verified stars, what we took and rejected)
+├── docs/research.md      # the research behind v3.1 and v4.0 (skills, discovery methods, components, niche evidence)
 └── .claude-plugin/       # Claude Code marketplace manifests
 ```
 
-Optional scripts: `audit-report`, `kept`, `copy-lint`, `lint-slop`, `compare`, `critique`, `shoot`, `benchmark`, `audit-site`. `node evals/selftest.mjs` proves they work.
+Optional scripts: `teardown`, `audit-report`, `kept`, `copy-lint`, `lint-slop`, `compare`, `critique`, `shoot`, `benchmark`, `audit-site`. `node evals/selftest.mjs` proves they work.
 
 ---
 
@@ -381,7 +394,7 @@ No. Missing facts become `[[CONFIRM: …]]`, or that section is left out.
 Node.js is needed for the one-line installer. Playwright is optional, and only for the screenshot and lint scripts. The agent’s own browser tool is enough to work.
 
 **Is it only for SaaS?**
-It is optimised for SaaS, tech and founder sites. Shops, local businesses and events are covered in the page anatomy, but the examples are SaaS-first.
+No longer. Since v4.0 it researches any niche first (12 archetype playbooks to start from, a competitor teardown, inferred requirements). SaaS, tech and founder sites still have the deepest references; the dental clinic sample shows a local business.
 
 **Can it publish my site or buy a domain?**
 No. It stops at code ready plus a launch checklist.
@@ -396,7 +409,9 @@ Paste the URL and say “review this, don’t change anything” (Audit), or “
 
 ## Limits (honest)
 
-- Optimised for **SaaS, tech, and founder** sites. Other types work, but examples are SaaS-first.
+- Any niche works since v4.0, but SaaS, tech and founder sites still have the deepest measured references; niche playbooks are starting points, and the teardown is what makes them specific.
+- `teardown.mjs` reads one load of each home page; some sites block automated browsers (Cloudflare), and those are listed as failed, not guessed.
+- Benchmark scores are self-scored by the agent from screenshots; the measured numbers (lint, focal share, rhythm) are the objective part.
 - Idea mode needs an agent with web search; without it, research is limited to links you give.
 - Lint gives **flags, not verdicts** — good human sites trip some signals too. Screenshots still matter.
 - The lint cannot feel hover or press states, or judge a photograph; the agent must try the page itself. Floor checks were tested on fixtures and 8 real sites.
