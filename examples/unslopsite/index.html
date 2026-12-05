@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UnSlopSite: websites that look designed, not generated</title>
+  <meta name="description" content="One agent skill that builds, redesigns and audits websites so they look designed, not generated. It never invents facts. English or Bangla.">
+  <meta name="theme-color" content="#0f766e">
+  <meta property="og:title" content="UnSlopSite: websites that look designed, not generated">
+  <meta property="og:description" content="One agent skill for Cursor, Claude Code, Codex and other agents. It never invents facts.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Biznift/UnSlopSite/main/assets/readme-cover.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/Biznift/UnSlopSite">
+  <link rel="canonical" href="https://github.com/Biznift/UnSlopSite">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f766e'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='system-ui,sans-serif' font-size='20' font-weight='700' fill='%23fff'%3EU%3C/text%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"SoftwareApplication","name":"UnSlopSite","applicationCategory":"DeveloperApplication","operatingSystem":"Any","license":"https://github.com/Biznift/UnSlopSite/blob/main/LICENSE","url":"https://github.com/Biznift/UnSlopSite","description":"An agent skill that builds, redesigns, audits, polishes and writes websites so they look designed, not generated. It never invents facts.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <style>
+    :root {
+      --bg: #f4f4ef;
+      --ink: #161616;
+      --muted: #5c5c56;
+      --line: #d4d4cc;
+      --paper: #fffcf7;
+      --accent: #0f766e;
+      --accent-ink: #08514c;
+      --danger: #9f2d2d;
+      --ok: #0f766e;
+      --mono: ui-monospace, "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+      --max: 1120px;
+      --radius: 6px;
+      --dur: 180ms;
+      --ease: cubic-bezier(.23, 1, .32, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; color-scheme: light; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+      text-wrap: pretty;
+    }
+    :lang(bn) { font-family: "Noto Sans Bengali", "Hind Siliguri", "Anek Bangla", var(--sans); line-height: 1.8; letter-spacing: 0; }
+    ::selection { background: #0f766e; color: #fff; }
+    a { color: var(--accent-ink); text-underline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .skip {
+      position: absolute; left: 12px; top: -40px;
+      background: var(--ink); color: #fff; padding: 8px 12px; z-index: 20;
+    }
+    .skip:focus { top: 12px; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    header {
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 16px 0; flex-wrap: wrap;
+    }
+    .wordmark {
+      display: flex; align-items: center; gap: 10px;
+      color: inherit; text-decoration: none; font-weight: 600; letter-spacing: -0.02em;
+    }
+    .mark {
+      width: 28px; height: 28px; background: var(--accent); color: #fff;
+      display: grid; place-items: center; font-weight: 700; font-size: 15px;
+      border-radius: 4px;
+    }
+    .nav-links { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+    .nav-links a { color: var(--ink); text-decoration: none; font-size: 0.95rem; padding: 8px 6px; min-height: 44px; display: inline-flex; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px; border: 1px solid var(--ink); background: var(--ink); color: #fff;
+      font: inherit; font-weight: 550; font-size: 0.95rem;
+      padding: 10px 16px; border-radius: var(--radius);
+      text-decoration: none; cursor: pointer;
+      transition: background var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    }
+    .btn-ghost { background: transparent; color: var(--ink); }
+    @media (hover: hover) and (pointer: fine) {
+      .nav-links a:hover { text-decoration: underline; }
+      a:hover { text-decoration-thickness: 2px; }
+      .btn:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .btn-ghost:hover { background: var(--ink); color: #fff; }
+      .wordmark:hover .mark { background: var(--accent-ink); }
+    }
+    .btn:active, .btn-ghost:active { transform: translateY(1px); }
+    .hero {
+      display: grid; grid-template-columns: 0.9fr 1.15fr; gap: 40px;
+      padding: 56px 0 72px; align-items: stretch;
+      min-height: min(78vh, 760px);
+    }
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; gap: 36px; padding: 40px 0 56px; min-height: 0; }
+      .panel pre { font-size: 12px; white-space: pre-wrap; min-height: 0; overflow-x: hidden; }
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      line-height: 1.12; letter-spacing: -0.035em;
+      margin: 0 0 18px; font-weight: 700; max-width: 16ch;
+    }
+    .lede { font-size: 1.125rem; color: var(--muted); margin: 0 0 16px; max-width: 42ch; }
+    .bn { font-size: 1.05rem; color: var(--ink); margin: 0 0 28px; max-width: 42ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .panel {
+      background: var(--paper); border: 1px solid var(--line);
+      border-radius: 8px; overflow: hidden;
+      box-shadow: 0 1px 0 var(--line), 0 24px 40px -28px rgba(0,0,0,.35);
+    }
+    .panel-bar {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 14px; border-bottom: 1px solid var(--line);
+      font-family: var(--mono); font-size: 12px; color: var(--muted);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #c9c9c0; }
+    .panel pre {
+      margin: 0; padding: 16px 18px 20px;
+      font-family: var(--mono); font-size: 13.5px; line-height: 1.75; min-height: 420px;
+      overflow: auto; color: var(--ink);
+    }
+    .t-ban { color: var(--danger); font-weight: 500; }
+    .t-ok { color: var(--ok); font-weight: 500; }
+    .t-dim { color: var(--muted); }
+    section { padding: 72px 0; }
+    section + section { border-top: 1px solid var(--line); }
+    h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); letter-spacing: -0.03em; margin: 0 0 12px; }
+    .intro { color: var(--muted); max-width: 62ch; margin: 0 0 32px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+    th, td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); }
+    th { font-weight: 600; }
+    .modes { display: grid; gap: 0; }
+    .mode {
+      display: grid; grid-template-columns: 140px 1fr; gap: 24px;
+      padding: 20px 0; border-top: 1px solid var(--line);
+    }
+    @media (max-width: 640px) { .mode { grid-template-columns: 1fr; gap: 6px; } }
+    .mode h3 { margin: 0; font-size: 1.05rem; }
+    .mode p { margin: 0; color: var(--muted); }
+    .feats { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 40px; }
+    @media (max-width: 720px) { .feats { grid-template-columns: 1fr; } }
+    .feats article h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .feats article p { margin: 0; color: var(--muted); }
+    .install {
+      background: var(--ink); color: #f4f4ef; padding: 72px 0;
+      border-top: 0;
+    }
+    .install h2 { color: #fff; }
+    .install .intro { color: #c8c8bf; }
+    .cmd {
+      display: flex; align-items: stretch; gap: 0;
+      background: #0b0b0b; border: 1px solid #333; border-radius: var(--radius);
+      overflow: hidden; margin: 20px 0 16px; max-width: 640px;
+    }
+    .cmd code {
+      flex: 1; font-family: var(--mono); font-size: 0.92rem;
+      padding: 14px 16px; color: #e8e8e0; overflow-x: auto;
+    }
+    .cmd .btn { border-radius: 0; border: 0; border-left: 1px solid #333; }
+    @media (hover: hover) and (pointer: fine) {
+      .install a { color: #7dd3c7; }
+      .install .btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+    }
+    .install a { color: #7dd3c7; }
+    .note { font-size: 0.95rem; color: #c8c8bf; max-width: 62ch; }
+    footer {
+      padding: 28px 0; border-top: 1px solid var(--line);
+      font-size: 0.9rem; color: var(--muted);
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      align-items: center;
+    }
+    footer a { color: inherit; padding: 8px 4px; min-height: 44px; display: inline-flex; align-items: center; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap nav">
+      <a class="wordmark" href="#main">
+        <span class="mark" aria-hidden="true">U</span>
+        UnSlopSite
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#modes">Modes</a>
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/Biznift/UnSlopSite">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap hero">
+      <div>
+        <h1>Websites that look designed, not generated.</h1>
+        <p class="lede">UnSlopSite is one agent skill for Cursor, Claude Code, Codex and other agents. You describe the site; it builds, redesigns, audits, polishes or writes the copy. Missing facts show up as a CONFIRM note naming what is needed, never as a fake testimonial or a made-up user count.</p>
+        <p class="bn" lang="bn">ইংরেজি বা বাংলায় বলুন। মোডের নাম লেখার দরকার নেই।</p>
+        <div class="hero-actions">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-ghost" href="https://github.com/Biznift/UnSlopSite">View the repo</a>
+        </div>
+      </div>
+      <aside class="panel" data-focal="product" aria-label="Example output from the anti-slop checker">
+        <div class="panel-bar">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="dot" aria-hidden="true"></span>
+          <span class="dot" aria-hidden="true"></span>
+          lint-slop.mjs: a typical AI-built page
+        </div>
+        <pre><span class="t-dim">WEB FLOOR   (blocks hand-over; not an AI-look score)</span>
+<span class="t-ban">BAN</span>  zoom-disabled          viewport locks pinch-zoom
+<span class="t-ban">BAN</span>  placeholder-label      email field has no &lt;label&gt;
+
+<span class="t-dim">AI-LOOK     HIGH: 6 distinct tells</span>
+<span class="t-ban">BAN</span>  purple-accent          hue 262° on the primary button
+<span class="t-ban">BAN</span>  hero-badge             “AI-powered” badge above the H1
+<span class="t-ban">BAN</span>  identical-cards        six icon tiles, same layout
+<span class="t-ban">BAN</span>  unsourced-proof        a “Trusted by” line with no source
+<span class="t-dim">CAP</span>  subtitle-reflex        a tagline under every heading
+<span class="t-dim">CAP</span>  no-hover-states        buttons are dead on pointer
+
+<span class="t-ok">NEXT</span>  0 BAN, clean floor, then hand over.</pre>
+      </aside>
+    </div>
+
+    <section aria-labelledby="why-title">
+      <div class="wrap">
+        <h2 id="why-title">AI-made sites look the same</h2>
+        <p class="intro">In a review of 68 AI-built SaaS sites and 20 human-built benchmarks (November 2026), the gap was rarely a font. It was content and restraint. A second failure showed up the same year: the “tasteful default” (cream, serif, terracotta, pill nav, icons in rounded squares), and pages so stripped of tells they feel empty.</p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Strong sites</th>
+              <th scope="col">Generated sites</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Show the product in the first screen</td>
+              <td>Abstract orbs, stock art, empty cards</td>
+            </tr>
+            <tr>
+              <td>Use real proof, or omit it</td>
+              <td>Invented logos, counts, five-star stacks</td>
+            </tr>
+            <tr>
+              <td>Name a specific job for a specific person</td>
+              <td>Slogans that still work if you swap the product name</td>
+            </tr>
+            <tr>
+              <td>Ship one signature idea</td>
+              <td>A stack of glow, glass, pills and motion</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="modes" aria-labelledby="modes-title">
+      <div class="wrap">
+        <h2 id="modes-title">Six modes, picked from what you say</h2>
+        <p class="intro">You never type a mode name. If two modes fit, the skill asks one plain question.</p>
+        <div class="modes">
+          <div class="mode">
+            <h3>Build</h3>
+            <p>“Build a website for my invoicing app.” Reads your docs, asks one batch of questions, writes a brief, chooses a direction, builds the first screen alone, then the rest.</p>
+          </div>
+          <div class="mode">
+            <h3>Idea → site</h3>
+            <p>“I want to build a content-writing tool.” Researches buyers, competitors, pricing and search intent with sources. You approve one plan. Then it builds.</p>
+          </div>
+          <div class="mode">
+            <h3>Redesign</h3>
+            <p>“Redesign mysite.com, keep my text and links.” Records every link, form and tracking ID, works on a copy, and proves nothing was dropped.</p>
+          </div>
+          <div class="mode">
+            <h3>Audit</h3>
+            <p>“Review my landing page. Don’t change anything.” A scored report: AI-look verdict, usability floor, P0/P1/P2 fixes with evidence. Later audits remember the last visit.</p>
+          </div>
+          <div class="mode">
+            <h3>Polish</h3>
+            <p>“The hero looks weak. Make it bolder, keep the rest.” One named change. Everything else stays.</p>
+          </div>
+          <div class="mode">
+            <h3>Copy</h3>
+            <p>“Write my homepage copy.” Positioning, the buyer’s words, headline options, SEO titles, and a copy lint that will not let unsourced claims through.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <h2 id="features-title">What the skill actually checks</h2>
+        <p class="intro">These are mechanisms, not slogans. The full list and how to install live in the GitHub README.</p>
+        <div class="feats">
+          <article>
+            <h3>Anti-slop checker</h3>
+            <p>About 50 visual and copy tells, in BAN, CAP, notes and finish tiers. Each ban has a positive move: what to do instead of leaving a hole.</p>
+          </article>
+          <article>
+            <h3>Usability floor</h3>
+            <p>Zoom stays on, focus is visible, buttons are real controls, fields have labels. Floor issues block hand-over but are scored apart from “AI look”, because real human sites trip them too.</p>
+          </article>
+          <article>
+            <h3>No invented facts</h3>
+            <p>A missing quote, count or photo becomes a CONFIRM note naming what is needed, or the section is left out. The skill will not invent a person, a logo or a number.</p>
+          </article>
+          <article>
+            <h3>Craft, compare, memory</h3>
+            <p>Hover, press and focus on every control. Directions shown side by side at 1440 and 390 before you choose. Audits keep a visit history. Redesigns prove the old wiring is still there.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="install" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <h2 id="install-title">Install in one command</h2>
+        <p class="intro">Works in Cursor, Claude Code, Codex, Copilot, Gemini, Windsurf, Lovable, Bolt and other agents that read the Agent Skills format. Manual paths for each agent are in the README.</p>
+        <div class="cmd">
+          <code id="install-cmd">npx skills add Biznift/UnSlopSite</code>
+          <button type="button" class="btn" id="copy-cmd" aria-describedby="copy-status">Copy</button>
+        </div>
+        <p class="note" id="copy-status">Then say what you want, in English or Bangla. MIT licensed. A static example, drawn from the same facts as the README. No invented metrics.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer>
+      <span>UnSlopSite v3.1.1 · MIT</span>
+      <span>
+        <a href="privacy.html">Privacy</a>
+        ·
+        <a href="https://github.com/Biznift/UnSlopSite/blob/main/LICENSE">Terms</a>
+        ·
+        <a href="https://github.com/Biznift/UnSlopSite">GitHub</a>
+      </span>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var btn = document.getElementById("copy-cmd");
+      var cmd = document.getElementById("install-cmd");
+      var status = document.getElementById("copy-status");
+      if (!btn || !cmd) return;
+      var idle = status ? status.textContent : "";
+      btn.addEventListener("click", function () {
+        var text = cmd.textContent;
+        function ok() {
+          btn.textContent = "Copied";
+          if (status) status.textContent = "Command copied to the clipboard.";
+          window.setTimeout(function () {
+            btn.textContent = "Copy";
+            if (status) status.textContent = idle;
+          }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(ok).catch(function () { window.prompt("Copy this command", text); });
+        } else {
+          window.prompt("Copy this command", text);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

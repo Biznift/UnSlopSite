@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works in any agent that reads Agent Skills. The agent's own browser or screenshot tool is enough. Optional scripts need Node.js 18+ (Playwright for screenshots and lint; copy-lint and kept checks need nothing else).
 metadata:
   author: Al Amin
-  version: "3.1.0"
+  version: "3.1.1"
   homepage: https://github.com/Biznift/UnSlopSite
 ---
 

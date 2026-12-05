@@ -5,6 +5,13 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [3.1.1] - 2026-12-05
+Why: make the GitHub README enough for a first-time visitor to understand the skill, every feature, and how to install it; add a sample landing page they can open in a browser.
+### Added
+- `examples/unslopsite/index.html`: a self-contained sample landing page built from README facts only (no invented metrics or testimonials).
+### Changed
+- Rewrote `README.md`: one-line pitch, table of contents, quick start (installer + manual paths), six modes with English and Bangla prompts, a full feature list (checker tiers, web floor, craft, copy lint, hand-made guide, compositions, compare, audit history, idea research, facts rule), output files, demo, a short comparison drawn from `docs/research.md`, folder map, and FAQ. Credit wording is unchanged.
+
 ## [3.1.0] - 2026-12-05
 Why: Al Amin asked for a wider market study (at least 50 top-rated related skills) and a skill whose sites are top-notch in
 UI/UX with no trace of AI slop, and that feel hand-made after research. We read 59 skill repos + 7 lists (stars verified via
